@@ -3,7 +3,7 @@
 > **Audience**: anyone redistributing or reusing this release.
 > **Source of truth for**: licensing and attribution of the derived benchmark data.
 
-The benchmark is derived from arXiv papers released under CC BY 4.0 or CC0 (the license of each
+The benchmark is derived from 40 arXiv papers released under CC BY 4.0 (the license of each
 paper is listed in `benchmark/papers.json` and in its answer key). This release contains **no
 copy of the papers**: only identifiers, hashes, and short excerpts in the answer keys, targets and
 patches (the edited paragraph with diff context and the cross-referenced passages).
@@ -15,5 +15,6 @@ patches (the edited paragraph with diff context and the cross-referenced passage
   purpose (a planted error). They are not the authors' text and must not be presented as such.
 * The authors of the source papers do not endorse this benchmark.
 
-Our own contributions in this release (patches as edits, answer keys, scores, documentation) are
-released under CC BY 4.0.
+This repository is released under the MIT License (`LICENSE`). The short passages quoted from the
+arXiv papers remain under their CC BY 4.0 licenses; keep the attribution above when redistributing
+them.
