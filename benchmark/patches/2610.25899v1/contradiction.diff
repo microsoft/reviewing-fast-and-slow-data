@@ -1,0 +1,11 @@
+--- a/main_camera_ready.tex
++++ b/main_camera_ready.tex
+@@ -259,7 +259,7 @@
+ 
+ 
+ 
+-SWE-Residual covers 90 of DeepSWE's 113 tasks, spanning 74 repositories and five programming languages, and 21 of Terminal-Bench's 89 tasks, spanning nine task categories. The retained states reflect substantial prior attempts: the median predecessor run takes 134 agent steps on DeepSWE and 24 on Terminal-Bench, and DeepSWE states change a median of nine files. On Terminal-Bench, the inherited work extends beyond files: retained states include installed software, a compiled application, and running QEMU instances that the evaluated agent must work around or build on. Many states are close to passing: on DeepSWE, the median state passes 98.4\% of the verifier's tests and 53.3\% of states have only one to three tests still failing, yet every retained state fails overall. Appendix~\ref{app:stats} gives further statistics.
++SWE-Residual covers 90 of DeepSWE's 113 tasks, spanning 74 repositories and five programming languages, and 21 of Terminal-Bench's 89 tasks, spanning nine task categories. The retained states reflect substantial prior attempts: the median predecessor run takes 134 agent steps on DeepSWE and 24 on Terminal-Bench, and DeepSWE states change a median of nine files. On Terminal-Bench, the inherited work extends beyond files: retained states include installed software, a compiled application, and running QEMU instances that the evaluated agent must work around or build on. Many states are close to passing: on DeepSWE, the median state fails 98.4\% of the verifier's tests and 53.3\% of states have only one to three tests still failing, yet every retained state fails overall. Appendix~\ref{app:stats} gives further statistics.
+ \section{Experiments}
+ \label{sec:experiments}
+ 

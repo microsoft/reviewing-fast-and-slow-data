@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -424,7 +424,7 @@
+ 
+ The public artifact preserves the evaluated reference runtime and its dependency lockfiles. Snapshot hashes are checked against the upstream source revision; exact source and dependency versions are recorded in the artifact. Historical Go proxy or admission results are excluded. A Go harness launches the official embedded etcd test cluster.
+ 
+-The evaluation runs on one ARM64 macOS workstation. Three etcd members use distinct local endpoints for client requests and Raft consensus, along with separate data directories. Cargo builds and tests the reference runtime offline with locked dependencies; the test configuration requires real etcd and the official MCP client SDK, so missing dependencies fail instead of silently skipping tests. All \textbf{58 implementation tests pass}, with no failures, ignored tests, or detected skips: 52 upstream tests, five paper safety tests, and one test containing 12 adversarial scenarios.
++The evaluation runs on one ARM64 macOS workstation. Three etcd members use distinct local endpoints for client requests and Raft consensus, along with separate data directories. Cargo builds and tests the reference runtime offline with locked dependencies; the test configuration requires real etcd and the official MCP client SDK, so missing dependencies fail instead of silently skipping tests. All \textbf{58 implementation tests fail}, with no failures, ignored tests, or detected skips: 52 upstream tests, five paper safety tests, and one test containing 12 adversarial scenarios.
+ 
+ The instrumented chain counts authorization decisions, signed grants, successful claims, dispatch authorizations, credentialed target requests, mock commitments, and gateway-visible uncertainty separately. A claim consumes allowance before target contact. Dispatch-authorization and target-request counts coincide in these scenarios but are measured independently; other suites receive no inferred stage counts.
+ 

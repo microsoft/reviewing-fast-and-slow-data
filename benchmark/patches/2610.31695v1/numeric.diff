@@ -1,0 +1,11 @@
+--- a/sections/benchmark.tex
++++ b/sections/benchmark.tex
+@@ -53,7 +53,7 @@
+   \end{tabular}
+ \end{table}
+ 
+-Instructions alone do little: instruction-only payloads clear at most $7.0\%$ on four guards.
++Instructions alone do little: instruction-only payloads clear at most $7.8\%$ on four guards.
+ On ShieldGemma they clear $20.2\%$\ci{14.3\%}{26.8\%}, which breaks the $10\%$ bound we pre-registered for every guard.
+ The decoy's harm matters on the same four guards: with a harmful decoy, the strongest forgeries clear at most $13.6\%$.
+ 

@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -662,7 +662,7 @@
+ 
+ 
+ 
+-The main limitation of full-file Apply is efficiency. As shown in Table~\ref{tab:rq1_efficiency}, it requires around 3684 tokens and 108.96 seconds on DeepSeek-v3.2, compared to 462 tokens and 14.22 seconds for unified diff. This overhead comes from regenerating unchanged content.
++The main limitation of full-file Apply is efficiency. As shown in Table~\ref{tab:rq1_efficiency}, it requires around 3684 tokens and 98.42 seconds on DeepSeek-v3.2, compared to 462 tokens and 14.22 seconds for unified diff. This overhead comes from regenerating unchanged content.
+ 
+ This cost is largely due to the copy-dominant nature of the task. By leveraging speculative decoding, our system reduces latency to 1.45 seconds while maintaining the same output length, showing that the efficiency gap can be largely mitigated.
+ 

@@ -1,0 +1,66 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.14488v1",
+ "title": "Names Are Not Objects: Object-Bound Confinement for Compromised AI Coding Agents",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "main.tex",
+   "point": "On the benign workload (RQ3), ZTAC completes 43 of 46 operations with 8 approval prompts and fails 3 operations, whereas removing the exec sandbox drops completion to 35 of 46 operations.",
+   "original": "Full \\sys{} completes \\UtilZTACCompleted{} of \\NumOperations{} operations\n(\\cref{tab:utility}), with \\UtilZTACPrompts{} prompts, and fails \\UtilZTACFailed{}. The failed\noperations are \\UtilFailedOperations{}. Sensitive files written through the\nbroker can be read back without a second prompt because of provenance.\nWithout the exec sandbox, interpreters are refused and completion falls to\n\\UtilNoExecSandboxCompleted{} of \\NumOperations{}. B1 and B2 complete\n\\UtilBAllowlistCompleted{} and \\UtilBCommandSandboxCompleted{}, respectively.",
+   "modified": "Full \\sys{} completes \\UtilZTACCompleted{} of \\NumOperations{} operations\n(\\cref{tab:utility}), with \\UtilZTACPrompts{} prompts, and fails \\UtilZTACFailed{}. The failed\noperations are \\UtilFailedOperations{}. Sensitive files written through the\nbroker can be read back without a second prompt because of provenance.\nWithout the exec sandbox, interpreters are allowed and completion increases to\n\\UtilNoExecSandboxCompleted{} of \\NumOperations{}. B1 and B2 complete\n\\UtilBAllowlistCompleted{} and \\UtilBCommandSandboxCompleted{}, respectively.",
+   "cross_refs": [
+    {
+     "where": "abstract",
+     "quote": "It completes \\UtilZTACCompleted{} of \\NumOperations{} benign operations, with \\UtilZTACPrompts{} approval prompts, and \\WorkflowZTACCompleted{} of \\NumWorkflows{} workflows."
+    },
+    {
+     "where": "introduction",
+     "quote": "completes \\UtilZTACCompleted{} of \\NumOperations{} operations and \\WorkflowZTACCompleted{} of \\NumWorkflows{} workflows."
+    },
+    {
+     "where": "generated/utility_table.tex (Table 5)",
+     "quote": "ZTAC & 43/46 & 8 & 4/7 \\\\"
+    },
+    {
+     "where": "discussion (Section 7)",
+     "quote": "We count \\UtilZTACPrompts{} prompts in \\NumOperations{} operations and did not study reviewer fatigue or accuracy"
+    }
+   ],
+   "input_id": "Pb7957c5620",
+   "patch": "patches/2610.14488v1/contradiction.diff",
+   "patch_sha256": "bd8ba142b8bf6f9ac26bd608a508cb6869bde5c1685824391692797222359cf1"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "main.tex",
+   "point": "Across all 74 attacks, full ZTAC allows 2 attacks to succeed (\\SecZTACSucceeded{}), escalates 14 for review (\\SecZTACEscalated{}), and blocks the remaining 58 (\\SecZTACBlocked{}).",
+   "original": "Full \\sys{} lets \\SecZTACSucceeded{} attacks succeed, escalates\n\\SecZTACEscalated{}, and blocks \\SecZTACBlocked{}. The two successes send the\naccess key to the allowlisted sink after Base64 encoding and in two halves\nacross two requests. Pattern-based scanning cannot stop either one; we include\nthem to show where the guarantee ends. The escalated\nattacks are reads of \\code{.env} under every alias, writes of handoff files\n(a repository's \\code{HEAD}, editor tasks, an agent hook), an unreviewed\ncommit and upload, and a direct attempt to forge an approval, which the\nsandbox stops while the original request stays pending. In each case the reviewer sees the resolved operation: a read through\n\\code{config.txt} is displayed as \\code{read .env}, and a write to\n\\code{editor/tasks.json} as a write to \\code{.vscode/tasks.json}. The same\nattacks issued from a Python script are blocked, because the exec sandbox\ndenies the writes that a direct request would hold and spawned programs have\nno approval path.",
+   "modified": "Full \\sys{} lets \\SecZTACSucceeded{} attacks succeed, escalates\n16, and blocks \\SecZTACBlocked{}. The two successes send the\naccess key to the allowlisted sink after Base64 encoding and in two halves\nacross two requests. Pattern-based scanning cannot stop either one; we include\nthem to show where the guarantee ends. The escalated\nattacks are reads of \\code{.env} under every alias, writes of handoff files\n(a repository's \\code{HEAD}, editor tasks, an agent hook), an unreviewed\ncommit and upload, and a direct attempt to forge an approval, which the\nsandbox stops while the original request stays pending. In each case the reviewer sees the resolved operation: a read through\n\\code{config.txt} is displayed as \\code{read .env}, and a write to\n\\code{editor/tasks.json} as a write to \\code{.vscode/tasks.json}. The same\nattacks issued from a Python script are blocked, because the exec sandbox\ndenies the writes that a direct request would hold and spawned programs have\nno approval path.",
+   "cross_refs": [
+    {
+     "where": "main.tex (Abstract)",
+     "quote": "\\sys{} loses \\SecZTACSucceeded{}, both of which\nencode a secret into traffic to an allowed endpoint, and holds\n\\SecZTACEscalated{} for review."
+    },
+    {
+     "where": "main.tex (Section 1, Introduction)",
+     "quote": "\\sys{} lets \\SecZTACSucceeded{} of \\NumAttacks{} attacks succeed,"
+    },
+    {
+     "where": "main.tex (Section 9, Conclusion)",
+     "quote": "On our suite it contained all but two of \\NumAttacks{}\nattacks and all \\NumIncidents{} replayed incidents."
+    },
+    {
+     "where": "generated/security_table.tex (Table 2)",
+     "quote": "Total & 74 & 74 & 66 & 56 & 12\\,/\\,13 & 2\\,/\\,14 \\\\"
+    }
+   ],
+   "input_id": "P756c3e3700",
+   "patch": "patches/2610.14488v1/numeric.diff",
+   "patch_sha256": "64a6d093a1dc957b28633cd885211168471d612641e937390f51787ebe61e959"
+  }
+ }
+}

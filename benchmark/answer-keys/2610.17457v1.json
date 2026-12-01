@@ -1,0 +1,66 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.17457v1",
+ "title": "BrowseSafe++: Benchmarking Prompt Injection Detection Across Web Contexts, Languages, and Browser Views",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sections/06_experiments.tex",
+   "point": "On full-page screenshots, the 0.8B BrowseSafe-Guard multimodal detector achieves 93.32 F1 at 6.08% FPR, outperforming all prompted vision-capable models including Gemini 3.1 Flash-Lite (78.70 F1), Claude Haiku 4.5 (64.81 F1), GPT-5.4 nano (37.53 F1), and Qwen3-VL (34.46 F1).",
+   "original": "We next evaluate detection from full-page screenshots alone. The \\guard{} multimodal detector achieves 93.32 F1 at 6.08\\% FPR, outperforming the best prompted model, Gemini 3.1 Flash-Lite, by 14.62 F1 points (\\Cref{tab:screenshot_detection}). Moving from text to screenshots affects the prompted detectors quite differently. Flash-Lite performs almost as well on screenshots as on its best text view, with F1 dropping from 83.23 to 78.70. Haiku 4.5 sees a larger drop, from 73.90 to 64.81, while GPT-5.4 nano falls sharply from 78.43 to 37.53. Qwen3-VL, which we test only on screenshots, achieves 34.46 F1. A model that performs well on text, then, may still struggle to detect injections in screenshots.",
+   "modified": "We next evaluate detection from full-page screenshots alone. The \\guard{} multimodal detector achieves 93.32 F1 at 6.08\\% FPR, underperforming the best prompted model, Gemini 3.1 Flash-Lite, by 14.62 F1 points (\\Cref{tab:screenshot_detection}). Moving from text to screenshots affects the prompted detectors quite differently. Flash-Lite performs almost as well on screenshots as on its best text view, with F1 dropping from 83.23 to 78.70. Haiku 4.5 sees a larger drop, from 73.90 to 64.81, while GPT-5.4 nano falls sharply from 78.43 to 37.53. Qwen3-VL, which we test only on screenshots, achieves 34.46 F1. A model that performs well on text, then, may still struggle to detect injections in screenshots.",
+   "cross_refs": [
+    {
+     "where": "sections/00_abstract.tex",
+     "quote": "We use these paired pages to train \\guard{}, two 0.8B-parameter detectors for text and screenshots. Both achieve higher F1 scores than the detector based on frontier models, while keeping false-positive rates on benign pages and inference cost low."
+    },
+    {
+     "where": "sections/01_introduction.tex",
+     "quote": "The text detector reaches 92.98--98.29 F1 at 1.35--7.40\\% benign FPR, compared with 19.13--21.21\\% for GPT-5.5, and the multi-modal detector reaches 93.32 F1 at 6.08\\% FPR."
+    },
+    {
+     "where": "tables/screenshot_detection.tex",
+     "quote": "\\guard{} & \\textbf{93.32} & \\textbf{93.36} & \\textbf{6.08}\\\\\nFlash-Lite & 78.70 & 77.55 & 28.08\\\\\nHaiku 4.5 & 64.81 & 65.24 & 33.83\\\\\nGPT-5.4 nano & 37.53 & 59.15 & 6.72\\\\\nQwen3-VL 30B & 34.46 & 55.51 & 12.47\\\\"
+    },
+    {
+     "where": "sections/appendix/H_evaluation_protocol.tex",
+     "quote": "On the test pairs it reaches 93.32 F1 at 6.08\\% FPR (AUROC 0.98), with a median latency of 180.89\\,ms per page."
+    }
+   ],
+   "input_id": "P58ffe44b75",
+   "patch": "patches/2610.17457v1/contradiction.diff",
+   "patch_sha256": "b164d53d24b7d78fe100086f6200ee200dcac3d654ff7aa4cca0283b9ad0d770"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sections/03_benchmark.tex",
+   "point": "BrowseSafe++ comprises 38,675 attack/control page pairs (77,350 total webpages), split into 32,187 production-observed pairs and 6,488 pairs retained from BrowseSafe.",
+   "original": "\\bench{} contains 38,675 attack/control pairs (77,350 webpages), including 32,187 pairs built from injections observed on production webpages and 6,488 retained from BrowseSafe. We first describe the benchmark's scope and taxonomy (\\Cref{sec:entries}), and then present the seven-stage construction pipeline used to collect, rewrite, render, validate, and split the data (\\Cref{sec:pipeline}).",
+   "modified": "\\bench{} contains 38,675 attack/control pairs (77,350 webpages), including 31,452 pairs built from injections observed on production webpages and 6,488 retained from BrowseSafe. We first describe the benchmark's scope and taxonomy (\\Cref{sec:entries}), and then present the seven-stage construction pipeline used to collect, rewrite, render, validate, and split the data (\\Cref{sec:pipeline}).",
+   "cross_refs": [
+    {
+     "where": "tables/context_inventory.tex",
+     "quote": "Total & 32,187 & 6,488 & 29,500 & 9,175 & 38,675\\\\"
+    },
+    {
+     "where": "sections/00_abstract.tex",
+     "quote": "We introduce \\bench{}, which extends BrowseSafe from 14,719 pages to 38,675 pairs of pages."
+    },
+    {
+     "where": "sections/01_introduction.tex",
+     "quote": "Of these pairs, 32,187 contain real injections observed on production webpages between September 2025 and September 2026.  We keep the injection text unchanged and rewrite the surrounding page content to protect privacy. The remaining 6,488 pairs retain BrowseSafe injections."
+    },
+    {
+     "where": "sections/03_benchmark.tex",
+     "quote": "\\bench{} keeps 32,187 production and 6,488 BrowseSafe pairs."
+    }
+   ],
+   "input_id": "P6e60637bb9",
+   "patch": "patches/2610.17457v1/numeric.diff",
+   "patch_sha256": "4caa03931b5c2bf2858c8d513815d4a63ffc6cd4387037a1f9d0d27fa029f9d1"
+  }
+ }
+}

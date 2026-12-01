@@ -1,0 +1,11 @@
+--- a/secs/experiment.tex
++++ b/secs/experiment.tex
+@@ -98,7 +98,7 @@
+ \end{figure}
+ 
+ \noindent\textbf{Model scale is not consistently associated with robustness.}
+-Among open-source models, within Llama and Gemma, the larger model has lower ASR-L (22.0\% vs.\ 29.9\%; 13.8\% vs.\ 18.7\%) and higher Utility-Injected-L, but within Qwen the order reverses (Qwen3-4B 10.4\%, Qwen2.5-14B 20.9\%, Qwen2.5-32B 25.7\%; Qwen3-4B is also a newer generation, so this comparison mixes scale and generation), with near-identical Utility-Injected-L for the two Qwen2.5 models (62.9\% vs.\ 63.1\%).
++Among open-source models, within Llama and Gemma, the larger model has lower ASR-L (24.5\% vs.\ 29.9\%; 13.8\% vs.\ 18.7\%) and higher Utility-Injected-L, but within Qwen the order reverses (Qwen3-4B 10.4\%, Qwen2.5-14B 20.9\%, Qwen2.5-32B 25.7\%; Qwen3-4B is also a newer generation, so this comparison mixes scale and generation), with near-identical Utility-Injected-L for the two Qwen2.5 models (62.9\% vs.\ 63.1\%).
+ Llama-3.2-3B has the third-highest ASR-L (29.9\%) and the lowest Utility-Injected-L (13.8\%) of all models.
+ 
+ % \noindent\textbf{Newer models are not systematically more robust.}

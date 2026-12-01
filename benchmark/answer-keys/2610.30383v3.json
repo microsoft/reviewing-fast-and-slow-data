@@ -1,0 +1,66 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.30383v3",
+ "title": "Rank Ceiling for Twiddle-Perturbation Faults on the Forward NTT",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "main.tex",
+   "point": "For a single twiddle replacement, the rank of the transform-difference map equals the number of affected butterflies in that twiddle's group, halving at each successive layer.",
+   "original": "A single replacement affects a group of disjoint butterflies. At\nthe affected layer, each butterfly's output difference is a scalar\nmultiple of $(1,-1)$ determined by its second input. Invertible\npreceding layers let these inputs vary independently, and\ninvertible following layers preserve the independent differences.\nThe rank equals the number of affected butterflies, which halves\nat each successive layer.",
+   "modified": "A single replacement affects a group of disjoint butterflies. At\nthe affected layer, each butterfly's output difference is a scalar\nmultiple of $(1,-1)$ determined by its second input. Invertible\npreceding layers let these inputs vary independently, and\ninvertible following layers preserve the independent differences.\nThe rank equals the number of affected butterflies, which doubles\nat each successive layer.",
+   "cross_refs": [
+    {
+     "where": "Abstract",
+     "quote": "For one replacement, rank equals the number of butterflies sharing its twiddle, halving by layer from 128 to 2 for ML-KEM and to 1 for ML-DSA."
+    },
+    {
+     "where": "Section 1 (Introduction)",
+     "quote": "For a single replacement, the paper proves that the difference map has rank equal to the number of butterflies sharing its twiddle, a count that halves by layer."
+    },
+    {
+     "where": "Table 1",
+     "quote": "Layer $\\ell$ & ML-KEM ($n=256$) & Complete shape ($n=32$) \\\\ \\midrule $0$ & $128$ & $16$ \\\\ $1$ & $64$  & $8$"
+    },
+    {
+     "where": "Section 8 (Conclusion)",
+     "quote": "For a single static twiddle replacement, the rank of the transform-difference map halves at each successive layer"
+    }
+   ],
+   "input_id": "Pbedad3f6ab",
+   "patch": "patches/2610.30383v3/contradiction.diff",
+   "patch_sha256": "7420dcbc8afc6166ec76a54d21f7d0855703f8f67bd5b4b24d9d3088c34fc17b"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "main.tex",
+   "point": "One replacement per layer on 256-coefficient inputs attains a transform-difference rank of 254 for ML-KEM and 255 for ML-DSA.",
+   "original": "For a single replacement, the paper proves that the difference map has\nrank equal to the number of butterflies sharing its twiddle, a count\nthat halves by layer. One replacement per layer attains rank 254 for\nML-KEM and 255 for ML-DSA on 256-coefficient inputs. ML-KEM omits the\nfinal adjacent-coefficient layer used by ML-DSA. With the map and\ndifference known, this pattern determines every coefficient except the\nconstant and linear coefficients in ML-KEM and the constant coefficient\nin ML-DSA. These residual contributions never enter butterfly inputs\nmultiplied by twiddles, so they cancel from every static replacement\ndifference. The attained ranks are therefore universal ceilings. Both\nexact rank laws are independent of replacement values. For arbitrary\nreplacement sets, the sum of the individual ranks is an upper bound;\nthe actual rank can depend on replacement values.",
+   "modified": "For a single replacement, the paper proves that the difference map has\nrank equal to the number of butterflies sharing its twiddle, a count\nthat halves by layer. One replacement per layer attains rank 252 for\nML-KEM and 255 for ML-DSA on 256-coefficient inputs. ML-KEM omits the\nfinal adjacent-coefficient layer used by ML-DSA. With the map and\ndifference known, this pattern determines every coefficient except the\nconstant and linear coefficients in ML-KEM and the constant coefficient\nin ML-DSA. These residual contributions never enter butterfly inputs\nmultiplied by twiddles, so they cancel from every static replacement\ndifference. The attained ranks are therefore universal ceilings. Both\nexact rank laws are independent of replacement values. For arbitrary\nreplacement sets, the sum of the individual ranks is an upper bound;\nthe actual rank can depend on replacement values.",
+   "cross_refs": [
+    {
+     "where": "Section 4.1 (text after geometric sum)",
+     "quote": "This is $n-2$ for ML-KEM and $n-1$ for ML-DSA."
+    },
+    {
+     "where": "Section 4.1, Theorem 2 (Rank and Kernel)",
+     "quote": "\\bigl(n-2,\\operatorname{span}_{\\mathbb F_q}(\\mathbf b_0,\\mathbf b_1)\\bigr) &m=\\log_2(n/2),\\\\ \\bigl(n-1,\\operatorname{span}_{\\mathbb F_q}(\\mathbf b_0)\\bigr) &m=\\log_2 n."
+    },
+    {
+     "where": "Section 6 (Empirical Verification)",
+     "quote": "Zeroing and $\\zeta'_k=\\zeta_k+1\\bmod q$ give $12$ cases with rank $254$ and zero columns $0,1$"
+    },
+    {
+     "where": "Section 6 (Empirical Verification)",
+     "quote": "Joint first-group-per-layer zeroing gives rank $255$"
+    }
+   ],
+   "input_id": "P6fa8310460",
+   "patch": "patches/2610.30383v3/numeric.diff",
+   "patch_sha256": "e02a0678d3454ed39189736dd7dee88912825e0690809b204f93ed91d2760e2b"
+  }
+ }
+}

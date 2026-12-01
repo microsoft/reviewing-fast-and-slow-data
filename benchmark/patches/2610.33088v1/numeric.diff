@@ -1,0 +1,11 @@
+--- a/sections/2_Related_work.tex
++++ b/sections/2_Related_work.tex
+@@ -19,7 +19,7 @@
+ EEsizer~\cite{liu2025eesizer} lets the LLM choose transistor dimensions directly, AutoSizer~\cite{yu2026autosizer} uses the LLM to guide a numerical optimizer, and AmpAgent~\cite{liu2024ampagent} combines an LLM with symbolic solvers and an external optimizer. %\textcolor{red}{Need a statement of none of them have addressed porting (if this is true).}
+ 
+ \noindent \textbf{Porting.} Porting moves a working analog block to a new process node, often with a lower supply, while keeping its specifications. The designer re-sizes and re-biases each transistor, and changes the topology when the stack no longer fits the headroom.
+-Most LLM analog benchmarks evaluate designs within a single process (Table~\ref{tab:related}). AnalogCoder uses 24 circuits with simple transistor models, AMS-SizingBench uses 24 SKY130 circuits, and AmpAgent uses seven amplifiers in a 0.18\,\textmu m node. EEsizer is the only agent that moves a design across nodes, re-targeting a 20-transistor op-amp from 180\,nm to 90\,nm. However, all of them keep the circuit topology fixed, and none of them test whether a specification is feasible.
++Most LLM analog benchmarks evaluate designs within a single process (Table~\ref{tab:related}). AnalogCoder uses 24 circuits with simple transistor models, AMS-SizingBench uses 18 SKY130 circuits, and AmpAgent uses seven amplifiers in a 0.18\,\textmu m node. EEsizer is the only agent that moves a design across nodes, re-targeting a 20-transistor op-amp from 180\,nm to 90\,nm. However, all of them keep the circuit topology fixed, and none of them test whether a specification is feasible.
+ 
+ 
+ 

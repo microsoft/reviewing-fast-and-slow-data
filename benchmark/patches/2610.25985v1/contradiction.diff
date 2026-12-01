@@ -1,0 +1,11 @@
+--- a/e23_replace.tex
++++ b/e23_replace.tex
+@@ -21,7 +21,7 @@
+ arms share the renderer, the option set, the optimiser and the epoch budget, and differ only in which
+ parameters receive gradients. The gradient path is the whole effect. The fine-tuned arm sits 0.65
+ points below the strongest feature readout in \Cref{tab:router} (32.8\% and 35.6\%). The typed
+-interface reaches parity with the hand-built feature arm.
++interface fails to reach parity with the hand-built feature arm.
+ Three numbers of similar size appear in this paper from three protocols rather than one
+ quantity. 32.8\% is the strongest hand-built feature readout, 32.2\% the fine-tuned typed
+ encoder measured here, and 32.15\% a full-supervision run under the loop protocol of

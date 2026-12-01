@@ -1,0 +1,11 @@
+--- a/chapters/5_experiments.tex
++++ b/chapters/5_experiments.tex
+@@ -132,7 +132,7 @@
+ example of the limitations of average hop count: the
+ high-overlap route set is slightly shorter on average
+ (44.0 versus 44.5 hops), yet worst-endpoint P99 latency rises
+-from 179 to 210 cycles, an increase of 17.3\%. Hotspot exhibits
++from 179 to 224 cycles, an increase of 25.1\%. Hotspot exhibits
+ the opposite ordering: average route length decreases from
+ 37.0 to 36.0 hops, while worst-endpoint P99 decreases slightly
+ from 302 to 298 cycles. Thus, higher route overlap does not

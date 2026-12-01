@@ -1,0 +1,54 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.14419v1",
+ "title": "HoldSpec: A Machine-Checked Model and Conformance Suite for the Payment Authorization Hold Lifecycle",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "holdspec.tex",
+   "point": "All 10 targeted specification mutations are falsified by the specific property aimed at them, and 0 mutations survive across all properties, demonstrating non-vacuity.",
+   "original": "Attribution needs care. TLC stops at the first property that fails, so with\neverything enabled a mutation can be reported against a property it was not\naimed at, both ceiling mutations trip \\code{TypeOK} first, and two of the\nthree fairness mutations trip \\code{EventualRelease} before their own property.\nEach mutation is therefore run twice: once with all properties, and once with\nonly the property it targets. Table~\\ref{tab:specmutation} reports the second.\nAll \\specmutationscaught{} are caught by the property aimed at them, and\n\\specmutationssurvived{} survive every property.",
+   "modified": "Attribution needs care. TLC stops at the first property that fails, so with\neverything enabled a mutation can be reported against a property it was not\naimed at, both ceiling mutations trip \\code{TypeOK} first, and two of the\nthree fairness mutations trip \\code{EventualRelease} before their own property.\nEach mutation is therefore run twice: once with all properties, and once with\nonly the property it targets. Table~\\ref{tab:specmutation} reports the second.\nNot all \\specmutationscaught{} are caught by the property aimed at them, and\n\\specmutationssurvived{} survive every property.",
+   "cross_refs": [
+    {
+     "where": "Introduction (Contributions)",
+     "quote": "\\numspecmutations{} targeted changes to the specification, one per property. Every property is falsified by the change aimed at it, and no change survives every property."
+    },
+    {
+     "where": "Section 4 opening (holdspec.tex)",
+     "quote": "To test for it we broke the specification \\numspecmutations{} times, once per property, and re-ran TLC."
+    },
+    {
+     "where": "tab_spec_mutation.tex",
+     "quote": "S10 & the hold need never be created & \\texttt{Termination} & yes & 2"
+    }
+   ],
+   "input_id": "P7cf04ebfd9",
+   "patch": "patches/2610.14419v1/contradiction.diff",
+   "patch_sha256": "7f5116d842643bd17668a5e4a0af3f7a61b86107b57f3949198afa968326fe23"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "holdspec.tex",
+   "point": "In the black-box HTTP conformance evaluation, 4 of 4 mock deployments conform and 12 of 12 injected defects (3 per profile across 4 profiles) are detected.",
+   "original": "Table~\\ref{tab:http} reports it. All \\httpconforming{} of \\httpdeployments{}\ndeployments conform, and all \\httpinjecteddetected{} of \\httpinjected{} injected\ndefects are detected through the network interface.",
+   "modified": "Table~\\ref{tab:http} reports it. All \\httpconforming{} of \\httpdeployments{}\ndeployments conform, and 11 of \\httpinjected{} injected\ndefects are detected through the network interface.",
+   "cross_refs": [
+    {
+     "where": "tab_http.tex",
+     "quote": "Stripe, card default & stripe & 16 & 2,089 & conforms & 3/3 \\\\\nStripe, multicapture & stripe & 160 & 16,535 & conforms & 3/3 \\\\\nAdyen, card default & adyen & 21 & 3,072 & conforms & 3/3 \\\\\nAdyen, multiple partial captures & adyen & 151 & 20,094 & conforms & 3/3 \\\\"
+    },
+    {
+     "where": "macros.tex",
+     "quote": "\\newcommand{\\httpdeployments}{4}\n\\newcommand{\\httpconforming}{4}\n\\newcommand{\\httpinjected}{12}\n\\newcommand{\\httpinjecteddetected}{12}"
+    }
+   ],
+   "input_id": "P8f6840811b",
+   "patch": "patches/2610.14419v1/numeric.diff",
+   "patch_sha256": "c58aa6b268bdc317dae74f117e59d6e714ae69b7f04ec7f906704d084e715e42"
+  }
+ }
+}

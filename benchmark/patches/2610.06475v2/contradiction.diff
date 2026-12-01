@@ -1,0 +1,11 @@
+--- a/sections/08_evaluation.tex
++++ b/sections/08_evaluation.tex
+@@ -255,7 +255,7 @@
+     \label{fig:energy-overheads}
+ \end{figure}
+ 
+-We observe that \titlename{}-based PRADA consumes 3.2\% more DRAM energy than custom PRADA when performing in-DRAM computation operations in 1~bank, but reduces average DRAM energy consumption by 0.17\% when operating across 32~banks.
++We observe that \titlename{}-based PRADA consumes 3.2\% less DRAM energy than custom PRADA when performing in-DRAM computation operations in 1~bank, but reduces average DRAM energy consumption by 0.17\% when operating across 32~banks.
+ We attribute this reduction to more favorable memory request scheduling arising from differences in controller and command latencies, which slightly shorten execution time.
+ For the remaining techniques and their composition, the average DRAM energy overhead remains below 0.64\% (0.40\%) for single-core workloads (four-core workload mixes).
+ 

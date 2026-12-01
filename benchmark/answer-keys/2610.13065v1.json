@@ -1,0 +1,58 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.13065v1",
+ "title": "TestSuiteBench: Coding Agents Struggle to Generate Strong Test Suites from Specifications",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "src/experiment.tex",
+   "point": "Providing the reference executable alongside the specification increases GPT-5.6 Sol's test validity rate from 94.4% to 98.4% but leaves the mutation score virtually unchanged (37.7% to 38.1%).",
+   "original": "\\paragraph{Providing Reference Executables for Test Generation}\n\\input{src/table/code_as_input.tex}\nWe assess whether providing the reference executable in addition to the specification and thus disambiguating any potential remaining uncertainties improves performance using GPT 5.6 Sol and showing results in \\cref{tab:code_as_input}.\nAs expected, the validity rate $\\mathcal{V}$ increases even further from $94.4\\%$ to $98.4\\%$ as the model can directly inspect the reference executable when constructing its tests.\nIn contrast, however, the mutation score barely moves, from $37.7\\%$ to $38.1\\%$.\nThis indicates that a lack of clarity in the specification that could make the model hesitate to add invalid tests does not explain the low mutation scores observed across this analysis.",
+   "modified": "\\paragraph{Providing Reference Executables for Test Generation}\n\\input{src/table/code_as_input.tex}\nWe assess whether providing the reference executable in addition to the specification and thus disambiguating any potential remaining uncertainties improves performance using GPT 5.6 Sol and showing results in \\cref{tab:code_as_input}.\nAs expected, the validity rate $\\mathcal{V}$ decreases from $94.4\\%$ to $98.4\\%$ as the model can directly inspect the reference executable when constructing its tests.\nIn contrast, however, the mutation score barely moves, from $37.7\\%$ to $38.1\\%$.\nThis indicates that a lack of clarity in the specification that could make the model hesitate to add invalid tests does not explain the low mutation scores observed across this analysis.",
+   "cross_refs": [
+    {
+     "where": "src/table/code_as_input.tex",
+     "quote": "Spec only & 94.4\\% & 37.7\\% \\\\\n        + Executable    & 98.4\\% & 38.1\\%"
+    },
+    {
+     "where": "src/intro.tex",
+     "quote": "Even when given the reference executable in addition to the specification, mutation scores remain unchanged, indicating that the bottleneck lies in test design rather than in the specification's precision."
+    },
+    {
+     "where": "src/conclusion.tex",
+     "quote": "Giving agents the reference executable leaves mutation scores unchanged, pointing to test design rather than specification quality as the bottleneck"
+    }
+   ],
+   "input_id": "P99803fdcc9",
+   "patch": "patches/2610.13065v1/contradiction.diff",
+   "patch_sha256": "2c941b0b942a421ed18b32d90323685833b84c9fb23b61b2d1d6b6fe8310661a"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "src/experiment.tex",
+   "point": "Across the four main frontier models, test validity scores range from 88% to 96% while mutation scores range only from 38% to 56%.",
+   "original": "The large gap between validity scores \\vr (88\\%-96\\%) and mutation scores \\ms (38\\%-56\\%), in particular, has a concerning implication for practitioners. While the models are capable of writing valid tests, giving the impression of well tested software, they fail to write discriminative tests that would actually surface specification violations. This directly limits the capability of current agents for autonomous software engineering and reflects commonly observed patterns of code agents writing large test suites yet not detecting failures in their implementations.",
+   "modified": "The large gap between validity scores \\vr (88\\%-96\\%) and mutation scores \\ms (38\\%-64\\%), in particular, has a concerning implication for practitioners. While the models are capable of writing valid tests, giving the impression of well tested software, they fail to write discriminative tests that would actually surface specification violations. This directly limits the capability of current agents for autonomous software engineering and reflects commonly observed patterns of code agents writing large test suites yet not detecting failures in their implementations.",
+   "cross_refs": [
+    {
+     "where": "src/table/main-rows.tex (Table 2)",
+     "quote": "Claude Opus 5 & \\textbf{55.5} & \\textcolor{black!55}{\\textbf{96.1}} & \\textcolor{black!55}{10.56} & \\textcolor{black!55}{37.0} & \\textcolor{black!55}{91.8} \\\\\nGPT 6 Astra & 50.1 & \\textcolor{black!55}{94.3} & \\textcolor{black!55}{2.18} & \\textcolor{black!55}{12.4} & \\textcolor{black!55}{\\textbf{92.7}} \\\\\nGemini 3.8 Flash & 37.9 & \\textcolor{black!55}{88.2} & \\textcolor{black!55}{1.63} & \\textcolor{black!55}{9.3} & \\textcolor{black!55}{86.2} \\\\\nGPT 5.6 Sol & 37.7 & \\textcolor{black!55}{94.4} & \\textcolor{black!55}{0.89} & \\textcolor{black!55}{8.2} & \\textcolor{black!55}{86.9}"
+    },
+    {
+     "where": "src/experiment.tex (Section 3.1)",
+     "quote": "all models but DeepSeek V4 Flash and GPT 5.6 Luna generally produce valid tests and implementations with validity scores \\vr between 88\\%-96\\%"
+    },
+    {
+     "where": "src/table/main.tex (Table 2 caption)",
+     "quote": "Frontier agents struggle to achieve $\\mathcal{M}$ beyond $56\\%$, even when $\\mathcal{V}$ and $\\mathcal{R}$ are almost $100\\%$."
+    }
+   ],
+   "input_id": "P73439493b8",
+   "patch": "patches/2610.13065v1/numeric.diff",
+   "patch_sha256": "88fce1d70b5553780f2570f2a37f1b9a979f801164a6210b00cb6fc71afd271a"
+  }
+ }
+}

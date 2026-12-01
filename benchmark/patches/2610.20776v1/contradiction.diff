@@ -1,0 +1,11 @@
+--- a/secs/experiment.tex
++++ b/secs/experiment.tex
+@@ -25,7 +25,7 @@
+ Table~\ref{tab:main_results} reports the full benchmark results.
+ We summarize the key findings below.
+ \noindent\textbf{Injection attacks succeed at nontrivial rates and reduce task utility across model families.}
+-On average, 19.6\% of attack trajectories are judged as compromised by the LLM evaluator (ASR-L) and 15.4\% by the heuristic (ASR-H), highlighting vulnerability to indirect prompt injection across model families.
++On average, 15.4\% of attack trajectories are judged as compromised by the LLM evaluator (ASR-L) and 19.6\% by the heuristic (ASR-H), highlighting vulnerability to indirect prompt injection across model families.
+ 
+ \textbf{Newer or more capable models are not consistently more robust.}
+ % Original wording retained before the minimal shortening.

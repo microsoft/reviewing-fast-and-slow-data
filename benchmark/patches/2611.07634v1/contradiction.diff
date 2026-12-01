@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -604,7 +604,7 @@
+ 
+ 
+ 
+-We first compare three code integration paradigms: unified diff, search-and-replace, and full-file Apply. Table~\ref{tab:rq1_overall} shows that full-file Apply consistently achieves the highest accuracy. On DeepSeek-v3.2, accuracy improves from 0.560 (diff) and 0.749 (search-replace) to 0.916 (Apply), a gain of 16.7 percentage points over search-and-replace. This trend is consistent across all models, indicating that the advantage mainly comes from the representation rather than model scale.
++We first compare three code integration paradigms: unified diff, search-and-replace, and full-file Apply. Table~\ref{tab:rq1_overall} shows that full-file Apply consistently achieves the lowest accuracy. On DeepSeek-v3.2, accuracy improves from 0.560 (diff) and 0.749 (search-replace) to 0.916 (Apply), a gain of 16.7 percentage points over search-and-replace. This trend is consistent across all models, indicating that the advantage mainly comes from the representation rather than model scale.
+ 
+ 
+ 

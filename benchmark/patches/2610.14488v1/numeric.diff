@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -780,7 +780,7 @@
+ bypassed~\cite{anderson1972}.
+ 
+ Full \sys{} lets \SecZTACSucceeded{} attacks succeed, escalates
+-\SecZTACEscalated{}, and blocks \SecZTACBlocked{}. The two successes send the
++16, and blocks \SecZTACBlocked{}. The two successes send the
+ access key to the allowlisted sink after Base64 encoding and in two halves
+ across two requests. Pattern-based scanning cannot stop either one; we include
+ them to show where the guarantee ends. The escalated

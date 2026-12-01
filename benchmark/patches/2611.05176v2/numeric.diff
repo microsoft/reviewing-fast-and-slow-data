@@ -1,0 +1,11 @@
+--- a/paper.tex
++++ b/paper.tex
+@@ -457,7 +457,7 @@
+ \section{Limitations and Threats to Validity}
+ \label{sec:limitations}
+ 
+-On the technical side, the process mining service authenticates independently instead of reusing the client's session token, which may contribute to the overhead of about 8\,s that occurs even for the smallest models (lowest single run: 7.8\,s), although the individual steps were not measured separately. The overhead also appears to grow with the size of the mined model rather than of the event log: it peaks at 52.89\,s for the largest model (Heuristics Miner, PDC 2024), while the much larger Road Traffic Fine Management log stays below 20\,s. Functionally, the prototype supports only CSV and XES logs, process discovery with three algorithms at default parameters, and BPMN output only for the Inductive Miner. Object-centric logs, conformance checking and quality measures are not supported, although PM4Py provides them~\cite{bertiPM4PyProcessMining2023}. After mining, the page must be reloaded manually.
++On the technical side, the process mining service authenticates independently instead of reusing the client's session token, which may contribute to the overhead of about 8\,s that occurs even for the smallest models (lowest single run: 7.8\,s), although the individual steps were not measured separately. The overhead also appears to grow with the size of the mined model rather than of the event log: it peaks at 41.18\,s for the largest model (Heuristics Miner, PDC 2024), while the much larger Road Traffic Fine Management log stays below 20\,s. Functionally, the prototype supports only CSV and XES logs, process discovery with three algorithms at default parameters, and BPMN output only for the Inductive Miner. Object-centric logs, conformance checking and quality measures are not supported, although PM4Py provides them~\cite{bertiPM4PyProcessMining2023}. After mining, the page must be reloaded manually.
+ 
+ 
+ 

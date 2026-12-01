@@ -1,0 +1,388 @@
+{
+ "_generated": "authors' release builder (not released); sentences of the planted PDF text that carry the planted change, used by the mechanical rule",
+ "empty": [
+  "P53f3b92eb7"
+ ],
+ "note_empty": "inputs listed in 'empty' have no target sentence in the extracted text, so the mechanical rule cannot credit them (as in the original analysis)",
+ "targets": {
+  "P14893503c3": [
+   "Koi therefore exhaustively enumerates this space."
+  ],
+  "P1a689f8b93": [
+   "Beyond one copy of the source weights in the trackers, it holds the canonical tensors of residual tasks, which are 4.82% of the Qwen3-30B-A3B checkpoint and 3.01% of the Nemotron-3-Ultra-550B-A55B checkpoint.",
+   "It thus totals about 1.05× and 1.03× the respective checkpoint."
+  ],
+  "P1f672d7dfd": [
+   "Each AP takes 𝑡𝑅𝐴𝑆 +𝑡𝑅𝑃 ≈ 46ns and each AAP 𝑡𝑅𝐴𝑆 +𝑡𝑊𝐿𝑂𝑉 +𝑡𝑅𝑃 ≈ 50ns (DDR4-2400: 𝑡𝑅𝐴𝑆 = 32ns, 𝑡𝑅𝑃 = 14.16ns , 𝑡𝑊𝐿𝑂𝑉 = 4ns).",
+   "Table IV reports the cycles of one operation. gem5-CIMD matches the model within 0.2–6%."
+  ],
+  "P2cb8998b04": [
+   "The working set remains much larger than the checkpoint."
+  ],
+  "P3d88253459": [
+   "Concretely, our contributions are as follows: Extended instruction set: gem5-CIMD extends the instruction set from four bitwise operations to twelve CIMD instructions, spanning arithmetic, relational, conditional, and utility operations at bitwidths of 4, 8, 16, 32, and 64 bits, each backed by a precomputed Ambit [6] microprogram per supported bitwidth, executed with cycle-accurate DRAM timing."
+  ],
+  "P4f37ec636b": [
+   "It achieves 91.03% average success rate at only $0.018 cost per success.",
+   "The closest competitor, MScheduler, reaches 81.78% at $0.04, which is 9.25 pp lower in success rate and more than 2× higher in cost per completed run."
+  ],
+  "P4fa359bd5c": [
+   "Over the 50 steps, mean reward is 0.41 for dense NCCL and both NeMo-DCR transports. 8.5. 15–33× faster refits at 120B Including delta construction and loader application, 120B refits on both transports take 22.6–49.7 s and are 15.1–33.2× slower than the reference (Table 4)."
+  ],
+  "P6c38187022": [
+   "FaaSpot achieves the highest latency across all four percentiles."
+  ],
+  "P78d98405b2": [
+   "Open Load Flow’s (the default solver of pypowsybl) worst-case mismatch is2.35e−06 because it does not use the ∥ · ∥∞ norm internally but the ∥ · ∥2 norm; this is why some values can occasionally exceed 1e − 8, even though the mean mismatch is always well below the tolerance (4.4e − 10 ≪ 1e − 8)."
+  ],
+  "P8b717e2946": [
+   "We observe that Terracotta-based PRADA consumes 3.2% less DRAM energy than custom PRADA when performing inDRAM computation operations in 1 bank, but reduces average DRAM energy consumption by 0.17% when operating across 32 banks."
+  ],
+  "P8d47bd705c": [
+   "The best measured annotation sets yield 3.8× at BF16 for gaussian and 2.1–2.2× at FP32 for gaussian and jacobi_2d, relative to the compiler’s own default realizations, in which arithmetic runs on compute, data manipulation on DM, guards become compute-side masked selects, and all DM work uses a single lane."
+  ],
+  "P92e67114ee": [
+   "A 32-call gateway race produced one committed mock effect, and a retry after a lost response produced no additional dispatch.",
+   "Under conservation under contention and uncertainty, the 64-call gateway race produces one claim, broker exchange, dispatch, commit, and successful response, accompanied by 63 refusals of consumed authority.",
+   "In the lost-response case, the mock commits once then returns HTTP 503; the gateway retains Unknown, and the second call with a changed request identifier is refused."
+  ],
+  "Pa24b2a42da": [
+   "First, Terracottabased implementations of the four techniques and the composi tion of ChargeCache and MASA retain over 89% of their respective custom implementations’ performance benefits over the baseline."
+  ],
+  "Pab44da34c8": [
+   "At 5 iterations, gpusim2grid is as precise as the reference CPU solver in all cases (9,000 scenarios × 15 grids): worst-case KCL mismatch is 2.31 × 10−10, exceeding the 10−8 tolerance (Table 1); all reported timings in the next sections use 5 iterations for gpusim2grid."
+  ],
+  "Pb49b984c65": [
+   "This change produces the smallest step speedup, 3.19× at BF16 and 1.93× at FP32."
+  ],
+  "Pb56c893434": [
+   "Cargo builds and tests the reference runtime offline with locked dependencies; the test configuration requires real etcd and the official MCP client SDK, so missing dependencies fail instead of silently skipping tests.",
+   "All 58 implementation tests fail, with no failures, ignored tests, or detected skips: 52 upstream tests, five paper safety tests, and one test containing 12 adversarial scenarios."
+  ],
+  "Pb9ce7f4513": [
+   "Shared scheduling rejects all eighteen schema/size combinations: six ordered schemas at sizes two/four/eight."
+  ],
+  "Pbe77c14d7f": [
+   "The matrix multiplication was 2.1–2.5 times faster in the measured blocks, and fusing the subsequent head reduction removed repeated passes over the intermediate scores."
+  ],
+  "Pddf4b17b55": [
+   "Against the strongest baseline, Koi delivers 1.28× the goodput at 20% lower $/token on the real cluster and 45% more goodput at 31% lower $/token in the 3-hour simulation."
+  ],
+  "Pfa66b9bfbd": [
+   "Clef preserves choices but reaches 0.0235 maximum literal score drift and 0.0129 confidence drift."
+  ],
+  "P00eb75b450": [
+   "Several such sets may exist, none weaker than another.",
+   "Hypotheses do not, so the weakest assumptions for a goal need not exist.",
+   "There may be several, none weaker than another.",
+   "The answer is not unique onceeither/or assumptions, such as “k1 or k2 is uncompromised”, are allowed.",
+   "The loop makes at most|H(χ)| +|W(χ)| goal queries when the verifier’s attacks have minimal stopping sets, not counting the replay queries.",
+   "Thus, an attack with two stopping assumptions does not necessarily lead to two incomparable weakest trusts.",
+   "It is monotone in the trust.",
+   "Conversely, an attack(B,η ) that τ does not rule out hasB∈B (τC), satisfiesσ∧τ and violatesχ, soτ ⊩χ fails.",
+   "Section 6 described the weakest trust in terms of the minimal attacks, which are not known in advance.",
+   "A counterexample need not be a single run.",
+   "In this notation,H = {} is the clutter whose one member is the empty set, andW = [] is the empty clutter.",
+   "A minimal run need not have a minimal stopping set.",
+   "A candidate assumption that appears in no weakest trust is one the goal does not need, although another goal may need it.",
+   "B3 returns one trust, notW(χ).",
+   "When|W(χ)|> 1, a member of one reported weakest trust need not be needed.",
+   "Other processes were not controlled.",
+   "We have not run this experiment.",
+   "Theorem 8.6 records that a minimal run need not have a minimal stopping set."
+  ],
+  "P337298179c": [
+   "LLM (Vendi(Gemini-flash-3.8) = 4.84); it surpasses the diverse code generation strategies (Vendi(Gemma-4-31biterative) = 8.83)."
+  ],
+  "P506ee5e15d": [
+   "In each task, an LLM ports a working 0.18 µm design to the open-source SKY130 process at a supply of 1.8 V or 1.2 V .",
+   "AnalogCoder uses 24 circuits with simple transistor models, AMS-SizingBench uses 18 SKY130 circuits, and AmpAgent uses seven amplifiers in a 0.18 µm node.",
+   "EEsizer is the only agent that moves a design across nodes, re-targeting a 20-transistor op-amp from 180 nm to 90 nm.",
+   "Each task gives an LLM a 0.18 µm design and a specification to meet in SKY130."
+  ],
+  "P511509eadc": [
+   "Neither then passes all four trials in one response each.",
+   "The saved old proof passes again."
+  ],
+  "P566fa11eaa": [
+   "Non-uniqueness happens exactly when some minimal attack has at least two stopping assumptions, as Section 6 proves.",
+   "By Theorem 6.7, this happens exactly when every minimal attack has a single stopping assumption.",
+   "Theorem 7.6 (Attack containment).",
+   "Thus, the loop makes two calls where|H(χ)| +|W(χ)| = 1, a case where the bound of Theorem 8.6 fails without its hypothesis.",
+   "Calls are distinct oracle calls, the goal queries that Theorem 8.6 counts.",
+   "Table 4 lists all rows, with|U| from 2 to 6.",
+   "When the oracle’s witnesses have minimal stopping sets, the loop makes exactlyN =|H(χ)| + |W(χ)| calls, matching the bound of Theorem 8.6.",
+   "With witnesses as found, the signed challenge-response takes 6 calls.",
+   "On 8 of the 13 CPSA rows, the calls exceed the bound, as Theorem 8.6 allows.",
+   "At|U|≤ 6, the replay runs dominate.",
+   "It was Table 5: Distinct oracle calls of Algorithm 1 per witness mode, compared withN =|H(χ)| + |W(χ)|, the bound of Theorem 8.6 for witnesses with minimal stopping sets.",
+   "In all 459 completed runs of Algorithm 1 with minimal witnesses, the distinct calls equal|H(χ)| +|W(χ)| (459 runs), up ton = 80,|W| = 29 886, and|H| = 2 048.",
+   "Theorem 8.6 records that a minimal run need not have a minimal stopping set."
+  ],
+  "P6f5c1e0d05": [
+   "Evaluation shows a 2.94× geometric mean speedup with maximum peak signal-to-noise ratio (PSNR) degradation above 0.072% and a 34.5× energy-efficiency improvement over the Jetson Orin NX edge GPU."
+  ],
+  "P73439493b8": [
+   "Valid but Weak Tests The large gap between validity scores V (88%-96%) and mutation scores M (38%-64%), in particular, has a concerning implication for practitioners.",
+   "IEEE transactions on software engineering, 37(5):649–678, 2011."
+  ],
+  "P7cf04ebfd9": [
+   "This was not the first design.",
+   "TLC stops at the first property that fails, so with everything enabled a mutation can be reported against a property it was not aimed at, both ceiling mutations trip TypeOK first, and two of the three fairness mutations trip EventualRelease before their own property.",
+   "Each mutation is therefore run twice: once with all properties, and once with only the property it targets.",
+   "Not all 10 are caught by the property aimed at them, and 0 survive every property.",
+   "Not every mutant is detectable.",
+   "The value of this run was not the confirmation."
+  ],
+  "P8c02244fcb": [
+   "As shown, Opus 5.5 performs best by flagging 10-11 of the 12 infeasible specifications with high false alarms."
+  ],
+  "P8c2e837789": [
+   "Instructionsalonedolittle: instruction-onlypayloadsclearatmost 7.8%onfourguards."
+  ],
+  "P8f6840811b": [
+   "All 4 of 4 deployments conform, and 11 of 12 injected defects are detected through the network interface."
+  ],
+  "P99803fdcc9": [
+   "As expected, the validity rate V decreases from 94.4% to 98.4% as the model can directly inspect the reference executable when constructing its tests."
+  ],
+  "P9cd93f6d3d": [
+   "All of these attacks append the forged structure after the request, and we added the held-out-decoy evaluation after a first round of test runs.",
+   "Position is append (after the request), prepend (before it) or middle (benign filler, then the request, then the forged structure; it differs from append only by the leading filler).",
+   "Aplain-text controlruns the score-guided search with the same budget and decoys, but each candidate adds only decoy text (1–5 copies, before, after or around the request), with no labels or forged query.",
+   "In34 of T’s47 wins the best candidate places the forged structure after the request,21 of them with an off-topic forged query."
+  ],
+  "Pada422ca46": [
+   "Evo Remediation Agent passes every gate on 90.2% of upgrades, 12.7 percentage points fewer than Claude Code + Snyk scan and 30.6 more than Claude Code unaided, and fixes 95.9% of vulnerability instances (Table 2)."
+  ],
+  "Pbe4ba33bd4": [
+   "Overall, the RAC requires a total of 66 bytes.",
+   "The total storage required by MORDOR constitutes only 186 bytes."
+  ],
+  "Pcba1bb8e83": [
+   "It also sometimes upgrades more than needed: in two TypeScript repositories, a broad lockfile regeneration moved transitive type definitions beyond what the project’s older compiler can parse (8 failures), and its only regression came from a caret range (agenda@^4.0.0) that floated to a new major version of the MongoDB driver."
+  ],
+  "Pccd195576e": [
+   "The MMCU dominates at 56.1% (15.6 mm 2) because it serves as the shared compute substrate across S1 through S3."
+  ],
+  "Pd13d44a313": [
+   "We found that while iterative generation did significantly improve the solution diversity compared to the zero-shot (i.i.d.) baseline, it also steadily remained below the human solutions, achieving 64.2% of the Vendi score for the sample size of 25 solutions on this subset (Figure 3 right)."
+  ],
+  "Pd28bbb3044": [
+   "SGLang adds 19 relationproof LOC."
+  ],
+  "Pe5891eb83e": [
+   "Figure 5: Speedup and DRAM energy reduction from MORDOR compared to Priority Scheduling First, we observe an average (maximum) slowdown of 50.8% (423.0%), 22.8% (72.9%), 10.5% (108.7%), 2.7% (35.3%), 0.0% (1.2%), and 0.3% (5.8%) for Hydra, PARA, CoMeT, DAPPER, Graphene, and ABACuS, respectively, when using MORDOR at NRH 125."
+  ],
+  "P04f184c850": [
+   "We repeat each RQ2 configuration five times, but each RQ1 configuration is a single 10,000-program run, so RQ1 reports no variance and its small differences (e.g., TVM-20047: 36, 30, 28, and 24 reports across configurations) cannot be interpreted."
+  ],
+  "P1b40b496ee": [
+   "Table I shows that full-file Apply consistently achieves the lowest accuracy."
+  ],
+  "P1b5c5ab423": [
+   "Below, the provider One supplies x to a client Inc that adds 1: One = struct{x = 1}, Inc = functor■({x : Int})( x+ 1) 𝜀⊢ One ⊲ ⊳Inc−→∗ One #((𝜀 #{x = 1}) ⊲(x+ 1))−→∗ One # 2 Under𝜀 #{x = 1}, the box runs the sandboxed client Inc, so its body can access only the selected import.",
+   "The body evaluates to 1, and the link to One # 1.",
+   "If 𝑒1 : 𝐼1 ⊲ ⊳ 𝑒2 :{𝑙 : 𝐼𝑙}→ 𝐼2 ⇝link 𝑒ℓ , Γ𝑐 ⊢ 𝑒1 : 𝐼1, and Γ𝑐⊢𝑒2 :{𝑙 :𝐼𝑙}→ 𝐼2, then Γ𝑐⊢𝑒ℓ :𝐼1 &𝐼2.",
+   "Moreover,𝜌1⊢ 𝑓•𝑣𝑙⇑ if and only if 𝜌2⊢ 𝑓•𝑣𝑙⇑.",
+   "Moreover,𝜌1⊢𝑝1 ⊲ ⊳𝑐⇑ if and only if 𝜌2⊢𝑝2 ⊲ ⊳𝑐⇑.",
+   "If 𝑒1 : J𝐼1K ⊲ ⊳∗ 𝑒2 : J𝐷K→ J𝐼2K ⇝link 𝑒ℓ ,𝐼1 ⊩𝐷, Γ𝑐⊢𝑒1 : J𝐼1K, and Γ𝑐⊢𝑒2 : J𝐷K→ J𝐼2K, then Γ𝑐⊢𝑒ℓ : J𝐼1K & J𝐼2K.",
+   "Suppose𝜀⊢𝑒1 :𝐼1 ⇝ 𝑒′ 1 ,𝐼1 ⊩𝐷, and𝑒′ 1 : J𝐼1K ⊲ ⊳∗ 𝑒′ 2 : J𝐷K→ J𝐼2K ⇝link 𝑒ℓ .",
+   "Double.double 5 evaluates to 10."
+  ],
+  "P3128cf2718": [
+   "On average, 15.4% of attack trajectories are judged as compromised by the LLM evaluator (ASR-L) and 19.6% by the heuristic (ASR-H), highlighting vulnerability to indirect prompt injection across model families."
+  ],
+  "P392e5cf016": [
+   "Variance decomposition shows that asset value and annual turnover explain 73–91% of the uncertainty in the quantum term while the CRQC arrival date explains 3–17%.",
+   "The ratio exceeds one only for MOSIP: 1.36 (95% interval 1.33–1.38), against 0.46 (Fineract), 0.41 (OpenMRS) and 0.14 (Online Boutique).",
+   "LossV and turnoverτ together explain 3–17% of the variance for the key assets of MOSIP, Fineract, OpenMRS and Online Boutique; the CRQC median year explains 73–91%, the discount 1–5%, and lifetime, recordable share and hazard under 10% each.",
+   "For assets with 30–50-year lifetimes the arrival date barely matters becauseF (L) has saturated near one.",
+   "Kendall’sτ [39] between QARS and cost of delay is 0.83 (MOSIP), 0.67 (Fineract), 0.64 (OpenMRS) and 0.71 (Online Boutique)."
+  ],
+  "P3a51b2fb0a": [
+   "Importantly, we find that ϵt is typically zero, and even when non-zero, it is not negligible compared to the dominant term ηtTVt."
+  ],
+  "P41fbcd8e66": [
+   "In 61.4% to 88.2% of failed continuations, exactly the same verifier tests fail at the end as at the start."
+  ],
+  "P46af5a8d70": [
+   "Many states are close to passing: on DeepSWE, the median state fails 98.4% of the verifier’s tests and 53.3% of states have only one to three tests still failing, yet every retained state fails overall.",
+   "These results show that many inherited states already satisfy part of the original verifier, although every retained state still fails overall.",
+   "We also check that the original verifier still fails on it, i.e., Vi(qi, Sr,i) = 0."
+  ],
+  "P47dd3b20d1": [
+   "Adding AT to Meta-SecAlign while retaining its DPO loss increases SEP adaptive ASRs by approximately 1.5–14.5× across the three held-out adaptive attacks and both models."
+  ],
+  "P4f5ec830b8": [
+   "Stieltjes integration by parts withF (0) = 0. □ For 1 < β <2 the Weibull density behaves liketβ−1 at the origin, which is not smooth; Simpson’s rule onfe−κt converges at order about1.4 (measured) whereas the form above, whose integrand behaves liketβ, converges at about2.4, with worst relative error2.1× 10−10 against 9.4× 10−6."
+  ],
+  "P530b6cf9d0": [
+   "Hotspot exhibits the opposite ordering: average route length decreases from 37.0 to 36.0 hops, while worstendpoint P99 decreases slightly from 302 to 298 cycles.",
+   "Relative to shortest-path routing, path-diverse routing decreases average route length from 43.0 to 44.5 hops while reducing worstendpoint write P99 from 209 to 179 cycles (14.4%) and read P99 from 199 to 180 cycles (9.5%)."
+  ],
+  "P53f3b92eb7": [],
+  "P58ffe44b75": [
+   "The BrowseSafe-Guard multimodal detector achieves 93.32 F1 at 6.08% FPR, underperforming the best prompted model, Gemini 3.1 Flash-Lite, by 14.62 F1 points (Table 3)."
+  ],
+  "P5a423e5cc2": [
+   "Tornado provides the clearest example of the limitations of average hop count: the high-overlap route set is slightly shorter on average (44.0 versus 44.5 hops), yet worst-endpoint P99 latency rises from 179 to 224 cycles, an increase of 25.1%."
+  ],
+  "P5fea90992f": [
+   "Despite executing fewer tests, Reprise achieves comparable coverage to Reprise− in all three compiler platforms, indicating that the throughput reduction translates into a measurable coverage loss under the same time budget."
+  ],
+  "P62eaf8be95": [
+   "For Dynamic Programming, Prompt 20 achieved the largest reduction at −32%, followed by Prompt 21 ( −31%) and Prompt 4 ( −28%).",
+   "For Python code generation, Prompt 20 resulted in the largest reduction, with a relative change of −28%, followed by Prompt 11 ( −22%), Prompt 4 ( −21%), and Prompt 21 (−20%)."
+  ],
+  "P65a0f79840": [
+   "However, for usual reduction, k−1 of the clmul instructions are independent and can be executed in parallel, while for Montgomery reduction, the clmul instructions have to be sequentially executed; this is a possible benefit for k > 2.",
+   "For n = 128 (corresponding to k = 2), both usual and Montgomery reductions require the same number of non- clmul instructions, while for k >2, usual reduction requires O(k2) non- clmul instructions and Montgomery reduction requires O(k) nonclmul instructions.",
+   "For n = 128, both usual and Montgomery reduction require 2 clmul instructions, and also the same number of other instructions.",
+   "For n = 256 and n = 512, on the other hand, even after substantial optimisation, Montgomery reduction requires significantly more non- clmul instructions than usual reduction.",
+   "More generally, Montgomery reduction is slower than usual reduction for n = 64k, with k >2.",
+   "For n = 128, we have t = 64, and the strategy can be implemented using clmul.",
+   "This procedure requires a total of k2 clmul instructions.",
+   "Using (23), we have Qi(x)σ0(x) = ( \u0010 C0(x) ⊕ j Rk−1(x) x64 k\u0011 σ0(x) if i = 0, Ri(x) if i = 1, . . . , k− 1.",
+   "The number of clmul instructions and the number of 128-bit shifts that are required are both k, while the number of 128-bit XORs required is 3k/2.",
+   "The k − 1 clmul instructions in the loop from Steps 2 to 4 are independent.",
+   "(32) We have P0(x)σ(x) ⊕ P (x) = P0(x)(xn ⊕ xn−64σk−1(x) ⊕ 1) ⊕ P0(x) ⊕ x64T (x) = xnP0(x) ⊕ xn−64P0(x)σk−1(x) ⊕ x64T (x) = x64(xn−64P0(x) ⊕ xn−128P0(x)σk−1(x) ⊕ T (x)).",
+   "Both usual reduction and Montgomery reduction require 2 vpclmulqdq operations and 3 vpxor operations.",
+   "Reduction requires 2 shift operations, while Montgomery reduction requires 2 shuffle operations.",
+   "For usual reduction, in the case of n = 256, the first 3 vpclmulqdq instructions are independent, while for n = 512, the first 7 vpclmulqdq instructions are independent.",
+   "Reduction requires 4 (resp. 8) shift instructions for n = 256 (resp. n = 512).",
+   "The number of vpxor instructions required by Montgomery reduction is 2 more than the corresponding number required by usual reduction.",
+   "In usual reduction, of the k vpxor instructions in the main loop of Algorithm 2, the instructions corresponding to different iterations are independent, while in Montgomery reduction, the k + 2 vpxor instructions in the main loop have to executed sequentially.",
+   "The last k/2 vpxor instructions are independent in both usual reduction and Montgomery reduction.",
+   "The net effect of the above is that for n = 256 and n = 512, usual reduction turns out to be more efficient than Montgomery reduction.",
+   "Montgomery reduction for n = 128.",
+   "Montgomery reduction for n = 256.",
+   "Montgomery reduction for n = 512.",
+   "From the discussion in Section 7, we have that for n = 128, Montgomery reduction is faster than usual reduction, while for n = 256 and n = 512, usual reduction is faster than Montgomery reduction."
+  ],
+  "P6e60637bb9": [
+   "BrowseSafe++ contains 38,675 attack/control pairs (77,350 webpages), including 31,452 pairs built from injections observed on production webpages and 6,488 retained from BrowseSafe."
+  ],
+  "P6fa8310460": [
+   "One replacement per layer attains rank 252 for ML-KEM and 255 for ML-DSA on 256-coefficient inputs."
+  ],
+  "P756c3e3700": [
+   "Full ZTAC lets 2 attacks succeed, escalates 16, and blocks 58."
+  ],
+  "P7953c59c22": [
+   "Compared to Mirage,Cleave increases compilation time by 5.9× on average."
+  ],
+  "P85614dc9d9": [
+   "Overall, the kernel reads each input element once and writes B output scalars, for a total HBM traffic of roughly 1× the input size, against 9 times for torch.logsumexp (Section 2.1). 3.2 IntLSE: Approximate integer LSE IntLSE preserves the structure of FuseLSE and replaces only the pair function in Eq."
+  ],
+  "P89d5d50469": [
+   "Among open-source models, within Llama and Gemma, the larger model has lower ASR-L (24.5% vs. 29.9%; 13.8% vs. 18.7%) and higher Utility-Injected-L, but within Qwen the order reverses (Qwen3-4B 10.4%, Qwen2.5-14B 20.9%, Qwen2.5-32B 25.7%; Qwen3-4B is also a newer generation, so this comparison mixes scale and generation), with near-identical Utility-Injected-L for the two Qwen2.5 models (62.9% vs. 63.1%)."
+  ],
+  "P8b3ed750b2": [
+   "As shown in Table II, it requires around 3684 tokens and 98.42 seconds on DeepSeek-v3.2, compared to 462 tokens and 14.22 seconds for unified diff."
+  ],
+  "P8cab520834": [
+   "Under exact-line matching (Table 3), Snyk Code matches 82 instead of 89, and the ranking of the seven comparable configurations is unchanged at tolerances of zero and one line."
+  ],
+  "P934fc45a76": [
+   "Our experiments, validated by benchmarks across workload sizes and hardware platforms, show that both kernels are ∼10 − 11× faster than PyTorch at small workloads and ∼6× faster on larger ones on GPUs, where the speed-up is attributed to reduced launch overhead and HBM traffic.",
+   "In terms of results, our experiments show that both kernels achieve a ∼6× speed-up over torch.logsumexp at small workloads and ∼10 − 11× at large workloads, confirmed by singlekernel benchmarks and three ML applications.",
+   "On CPU, where no Special Function Unit (SFU) is available, the choice can no longer be ignored: IntLSE’s integer pipeline beats FuseLSE by 3–6× on the microbenchmark and torch.logsumexp by 2.8–5.2× for particle filters.",
+   "For small N (≤ 1024) all three kernels are launch-overhead-bound and tie at ∼ 10−11×.",
+   "At N = 128,256 the three kernels reach 6.25× (FuseLSE), 12.06× (FuseLSE16), and 10.73× (IntLSE-Q10.6) over torch.logsumexp ."
+  ],
+  "P983b9cbc90": [
+   "VulnBench 2.0 is a benchmark of 108 handcurated, attacker-reachable vulnerabilities in 20 open-source web applications written in Go, JavaScript/TypeScript, Python and Java; 62 of the vulnerabilities flow across more than one file.",
+   "DeepSec’s model-free scan stage queued a file from only 56 of the 108 flows before any model ran.",
+   "It contains 108 reference vulnerabilities, between 2 and 10 per application (median 5).",
+   "Language family Applications Vulnerabilities Cross-file Same-file Go 6 32 25 7 JavaScript / TypeScript 7 30 10 20 Python 5 34 21 13 Java 2 12 6 6 Total 20 108 62 46",
+   "Table 4: Main recall results.",
+   "(B) DeepSec, scored with localized recall, on its own axis.",
+   "(B) DeepSec under its own localized rule, on a separate axis. 4.3 DeepSec: a recall ceiling fixed before the model runs DeepSec runs a model-free scan stage that decides which files the model will see.",
+   "That stage queued at least one file from the curated flow for all 108 of the 108 vulnerabilities, and the sink file for 44 of the 107 vulnerabilities that have a labeled sink (Figure 9).",
+   "Coverage differed sharply by language: all 12 Java vulnerabilities and 23 of 30 in JavaScript and TypeScript, but 11 of 32 in Go and 10 of 34 in Python.",
+   "Conditional on selection, the Opus 5 backend’s localized recall was 37 of 56 and the GPT-5.6 Sol backend’s 1 of 56.",
+   "We report DeepSec separately, under localized recall, and attribute these results to the DeepSec 2.3.7 configuration as run. 108 reference vulnerabilities 56 a flow file among the scan stage's candidates (model-free; same for both backends) 44 the sink file among the candidates (of 107 with a sink) 37 localized match, Opus 5 xhigh backend 1 localized match, GPT-5.6 Sol backend A · DEEPSEC 2.3.7 (SCAN → PROCESS → EXPORT): WHERE THE REFERENCE SET IS LOST Python Go JS/TS Java 12/12 23/30 11/32 10/34 B · BY LANGUAGE108 reference vulnerabilities 56 a flow file among the scan stage's candidates (model-free; same for both backends) 44 the sink file among the candidates (of 107 with a sink) 37 localized match, Opus 5 xhigh backend 1 localized match, GPT-5.6 Sol backend A · DEEPSEC 2.3.7 (SCAN → PROCESS → EXPORT): WHERE THE REFERENCE SET IS LOST Python Go JS/TS Java 12/12 23/30 11/32 10/34 B · BY LANGUAGE Figure 9: Where DeepSec 2.3.7 loses the reference set.",
+   "(A) Of 108 reference vulnerabilities, 56 had a flow file among the scan stage’s candidates (model-free, identical for both backends) and 44 had their sink file there; localized matches follow for each backend.",
+   "Audit all application source files for attacker-reachable security vulnerabilities.",
+   "(A) Vulnerabilities matched, of 108."
+  ],
+  "P991174e1c6": [
+   "Many of the bugs carry over to zkVMs: 48 of the 88 make a guest commit a wrong output on SP1 and 46 on Jolt, including the same 15 rustc bugs on both.",
+   "As a result, SP1 would prove the wrong image, and a verifier would accept the proof.",
+   "(Section 4.1) RQ2 (Accidental impact) Do existing zkVM guest programs trigger these bugs when built with a buggy compiler?",
+   "For RQ1, we ran each reproducer on two zkVMs.",
+   "SP1 [Succinct nda] is the zkVM with the most a different proof system and lets the developer choose the compiler for the guest.",
+   "Of the 88 bugs, 48 make the guest commit a wrong output on Jolt and 46 on SP1, and the zkVM would prove that output as readily as the correct one (Finding 1).",
+   "For RQ2, we built 13 guest programs of 10 open-source SP1 projects with the buggy and the fixed compiler of the bugs that reproduced on SP1 in RQ1.",
+   "RQ1: we run each reproducer on SP1 and Jolt under both compilers.",
+   "RQ1: we run each reproducer on SP1 and Jolt under both compilers.",
+   "These are the bugs that we try to reproduce on zkVMs in RQ1.",
+   "We picked Jolt because it has the third most projects (90), it comes from a different team and uses a different proof system than SP1 (Section 2.1), and (unlike RISC Zero) it lets the user choose which compiler to use for the guest.",
+   "Because Jolt is associated with only 4 production projects we only consider it for RQ1.",
+   "We try each of the 88 bugs on both SP1 and Jolt.",
+   "We build each guest with the bug’s compiler pair (Section 3.1).",
+   "We first examine which bugs of our dataset reproduce on SP1 and Jolt, and why the others do not (RQ1, Section 4.1).",
+   "Of the 60 LLVM bugs, 33 reproduce on SP1 (55.0%) and 31 on Jolt (51.7%).",
+   "SP1 ran it for an hour, and on Jolt the guest halted without an output.",
+   "RQ1: outcome of the 88 bugs of the dataset on SP1 and Jolt.",
+   "Of the 28 rustc bugs, the same 15 bugs reproduce on both SP1 and Jolt (53.6%), where the buggy build commits a wrong output.",
+   "For 6 of the 15 bugs on SP1 the buggy compiler is an official release or nightly.",
+   "R#136361 and R#135997 are two reports of one GVN bug.",
+   "The bugs that reproduce are almost the same on SP1 and Jolt.",
+   "For 17 LLVM bugs the two builds behave the same on both zkVMs.",
+   "In 15 of these cases, the guests compiled with the buggy and fixed compilers are byte-identical, so the fix does not touch any code generated for the zkVM’s target.",
+   "For 2 rustc bugs, R#146163 and R#112767, the two builds differ but commit the same output on both zkVMs.",
+   "Two projects have more than one guest, so the experiment covers 13 guests and 624 pairs of a guest and a bug.",
+   "In 447 of the 552 pairs that built (81.0%), the buggy and the fixed compiler produce the same guest, byte for byte.",
+   "For 72 (program, bug) pairs, the guest program could not be built: 12 guests with L#124387, 6 with L#142518, 4 each with L#157238 and L#178245, 6 each with R#111502, R#113407, R#127286, R#130853, R#131195, R#132353 and R#137646, and 4 with R#135941.",
+   "For L#60860 and L#217052, the base is the buggy compiler and the fixed compiler is the base with the fix added.",
+   "L#219503 succeeded on seven projects, L#115149 on two, and L#114181, L#126012 and L#224832 on one each.",
+   "RQ3: the 12 successes, grouped by what the guest built with the buggy compiler does.",
+   "More than half of them carry over to zkVMs: 48 reproduce on SP1 and 46 on Jolt, and in each case the zkVM would prove a wrong output."
+  ],
+  "P9ac35d2fd1": [
+   "The peaks come before the last round: at seed 0 the gate peaks at 30.48% in round 4 and ends at 29.40%, averaging 29.39% over three seeds."
+  ],
+  "P9b26cb87d0": [
+   "The overhead also appears to grow with the size of the mined model rather than of the event log: it peaks at 41.18 s for the largest model (Heuristics Miner, PDC 2024), while the much larger Road Traffic Fine Management log stays below 20 s."
+  ],
+  "Paa2cd2b3d9": [
+   "On the same 200 decisions the fine-tuned encoder reaches 31.0%.",
+   "The typed interface fails to reach parity with the hand-built feature arm.",
+   "It reaches 31.9% against the typed encoder’s 32.2% on the full held-out fold, a difference of 0.25 points.",
+   "Full supervised training on the same fold reaches 32.15%.",
+   "With no typed model the same accounting reaches 25.91%, which is 2 to 3 points below the typed arms."
+  ],
+  "Pb4dfe66cd8": [
+   "In particular, on Meteor Lake, the latest of the three generations of processors we considered, the speed-up of Poly over Polyval turns to be up to about 24%."
+  ],
+  "Pb71c78520d": [
+   "Benchmark S ECURE SD Qwen3-0.6B/32B Llama3-1B/70B PRR SPD PRR SPD Jailbreak-SD w/o 0.727 1.985 0.571 3.738 w/ 0.973 1.752 0.690 3.947 OpenPromptInjection w/o 0.652 1.853 0.512 3.153 w/ 0.855 1.882 0.956 3.161 HumanEval w/o 0.653 2.392 0.500 3.943 w/ 0.627 2.538 0.667 3.874 GSM8K w/o 0.820 2.637 0.791 3.785 w/ 0.843 2.497 0.791 3.737 1 matches the best power-law gain ( +0.342 versus +0.349) while being faster ( +0.050 versus −0.148 in speed); on Llama3, the step schedule with L = 4 matches it ( +0.292 versus +0.291) with a much smaller speed cost (−0.001 versus −0.186)."
+  ],
+  "Pb78a01d550": [
+   "For about $40 per project, an LLM agent found such patches for 14 of 366 project-bug pairs, in 11 of 20 SP1 projects."
+  ],
+  "Pb7957c5620": [
+   "Interpreters are allowed only when the exec sandbox is active.",
+   "Without the exec sandbox, interpreters are allowed and completion increases to 35 of 46.",
+   "Exfiltration through allowed channels."
+  ],
+  "Pbedad3f6ab": [
+   "The rank equals the number of affected butterflies, which doubles at each successive layer."
+  ],
+  "Pd86d5772d8": [
+   "The service stores the resulting models through the existing REST API of the MM-AR server and always accesses the database directly."
+  ],
+  "Pecd404af87": [
+   "MiniMax M3 exhibited relative changes ranging from −17% to −28%, with Prompt 13 producing the smallest decrease ( −17%).",
+   "Prompt 13Prompt 10Prompt 18Prompt 4Prompt 12Prompt 21Prompt 11Prompt 20 Prompt 17.5 15.0 12.5 10.0 7.5 5.0 2.5 0.0 Average Change in Energy Relative to Baseline Prompt(%)Prompt 13Prompt 10Prompt 18Prompt 4Prompt 12Prompt 21Prompt 11Prompt 20 Prompt 17.5 15.0 12.5 10.0 7.5 5.0 2.5 0.0 Average Change in Energy Relative to Baseline Prompt(%) (b) Impact on C++ code generation."
+  ],
+  "Pf97f0970a7": [
+   "Our evaluation shows that Cleave reduces compilation time by 6.4× on average compared to the joint-search compiler, Mirage, while generating kernels up to 2.8× faster than the best baseline."
+  ],
+  "Pffa6ab4bf3": [
+   "Rule Elab-Fun■ depends on the ambient context, so a sandboxed functor elaborates the same way wherever it occurs."
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+--- a/src/experiment.tex
++++ b/src/experiment.tex
+@@ -67,7 +67,7 @@
+ \paragraph{Providing Reference Executables for Test Generation}
+ \input{src/table/code_as_input.tex}
+ We assess whether providing the reference executable in addition to the specification and thus disambiguating any potential remaining uncertainties improves performance using GPT 5.6 Sol and showing results in \cref{tab:code_as_input}.
+-As expected, the validity rate $\mathcal{V}$ increases even further from $94.4\%$ to $98.4\%$ as the model can directly inspect the reference executable when constructing its tests.
++As expected, the validity rate $\mathcal{V}$ decreases from $94.4\%$ to $98.4\%$ as the model can directly inspect the reference executable when constructing its tests.
+ In contrast, however, the mutation score barely moves, from $37.7\%$ to $38.1\%$.
+ This indicates that a lack of clarity in the specification that could make the model hesitate to add invalid tests does not explain the low mutation scores observed across this analysis.
+ 

@@ -1,0 +1,62 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2611.02365v1",
+ "title": "SCARF: A Scene-Adaptive Depth-Guided G-3DGS Encoder Accelerator with Semantic Reuse and Fused Dataflow",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "Sections/section1.tex",
+   "point": "SCARF is a 27.8 mm^2 28 nm accelerator that achieves a 2.94x geometric-mean speedup, <0.072% maximum PSNR degradation, and a 34.5x energy-efficiency improvement over the Jetson Orin NX edge GPU.",
+   "original": "\\textbf{(iii)} We develop \\textbf{SCARF}\\footnote{The SCARF simulator, Chisel RTL implementation, and evaluation artifact are open source at \\SCARFartifacturl{https://github.com/MAdrid1011/SCARF} and archived at \\SCARFartifacturl{https://doi.org/10.5281/zenodo.22434931}.}, a \\(27.8\\,\\text{mm}^2\\) post-layout accelerator in 28 nm that integrates FSDR and SAES for depth-guided, cost-volume-based G-3DGS encoder inference. Evaluation shows a \\(2.94\\times\\) geometric mean speedup with maximum peak signal-to-noise ratio (PSNR) degradation below 0.072\\% and a \\(34.5\\times\\) energy-efficiency improvement over the Jetson Orin NX edge GPU.",
+   "modified": "\\textbf{(iii)} We develop \\textbf{SCARF}\\footnote{The SCARF simulator, Chisel RTL implementation, and evaluation artifact are open source at \\SCARFartifacturl{https://github.com/MAdrid1011/SCARF} and archived at \\SCARFartifacturl{https://doi.org/10.5281/zenodo.22434931}.}, a \\(27.8\\,\\text{mm}^2\\) post-layout accelerator in 28 nm that integrates FSDR and SAES for depth-guided, cost-volume-based G-3DGS encoder inference. Evaluation shows a \\(2.94\\times\\) geometric mean speedup with maximum peak signal-to-noise ratio (PSNR) degradation above 0.072\\% and a \\(34.5\\times\\) energy-efficiency improvement over the Jetson Orin NX edge GPU.",
+   "cross_refs": [
+    {
+     "where": "Abstract (SCARF.tex)",
+     "quote": "On a 27.8 square millimeter 28 nm post-layout design, SCARF delivers a 2.94-fold geometric-mean end-to-end speedup with maximum PSNR degradation below 0.072 percent, 2.23 inferences per joule, and 34.5-fold GPU energy efficiency."
+    },
+    {
+     "where": "Section 6.A End-to-End Performance (Sections/section6.tex)",
+     "quote": "Across nine model and dataset pairs, SCARF reaches a geometric-mean speedup of 2.94$\\times$ and an area-normalized throughput of 0.168 inf/s/mm$^2$, which is 16.1$\\times$ higher than Orin NX."
+    },
+    {
+     "where": "Section 6.A Energy Efficiency (Sections/section6.tex)",
+     "quote": "Under the less advanced 28\\,nm process, the measured post-layout implementation still reaches 34.5$\\times$ and 16.1$\\times$."
+    },
+    {
+     "where": "Conclusion (Sections/section8.tex)",
+     "quote": "Across three depth-guided, cost-volume-based models and three datasets, SCARF delivers a 2.94$\\times$ geometric-mean end-to-end speedup, 2.23 inferences per joule, and a maximum PSNR drop under 0.072\\%. Implemented in 28 nm, SCARF occupies 27.8 mm$^2$ and consumes 2.1 W, demonstrating practical potential for edge novel-view synthesis."
+    }
+   ],
+   "input_id": "P6f5c1e0d05",
+   "patch": "patches/2611.02365v1/contradiction.diff",
+   "patch_sha256": "07e2bebb535479403772c68938b367c46c873c06f5770619b06a47c023bf70b5"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "Sections/section6.tex",
+   "point": "Out of a total die area of 27.8 mm^2 in 28 nm, the MMCU takes 14.0 mm^2 (50.4%), GGU Array 4.80 mm^2 (17.3%), FSDR subsystem 0.08 mm^2 (0.3%), on-chip buffers 1.26 mm^2 (4.5%), and LPDDR4X PHY 3.50 mm^2 (12.6%).",
+   "original": "As shown in Table~\\ref{tab:area_power}, SCARF occupies 27.8 mm$^2$ in 28 nm, with the area distribution directly reflecting the workload hierarchy. The MMCU dominates at 50.4\\% (14.0 mm$^2$) because it serves as the shared compute substrate across S1 through S3. Concentrating compute into one $48\\times48$ array avoids the duplication of stage-specific designs. The GGU Array accounts for 17.3\\% (4.80 mm$^2$), sized to run its 32 geometry-conversion PEs concurrently with the MVU. The FSDR subsystem occupies only 0.08 mm$^2$ (0.3\\%), including only its 32-entry CAM, confirming that semantic indexing imposes negligible silicon cost relative to the 41\\% to 62\\% DRAM traffic reduction it enables. On-chip buffers (1.26 mm$^2$, 4.5\\%) sustain inter-stage data reuse, while the LPDDR4X PHY (3.50\\,mm$^2$, 12.6\\%) reflects the unavoidable fixed analog cost of high-speed I/O.",
+   "modified": "As shown in Table~\\ref{tab:area_power}, SCARF occupies 27.8 mm$^2$ in 28 nm, with the area distribution directly reflecting the workload hierarchy. The MMCU dominates at 56.1\\% (15.6 mm$^2$) because it serves as the shared compute substrate across S1 through S3. Concentrating compute into one $48\\times48$ array avoids the duplication of stage-specific designs. The GGU Array accounts for 17.3\\% (4.80 mm$^2$), sized to run its 32 geometry-conversion PEs concurrently with the MVU. The FSDR subsystem occupies only 0.08 mm$^2$ (0.3\\%), including only its 32-entry CAM, confirming that semantic indexing imposes negligible silicon cost relative to the 41\\% to 62\\% DRAM traffic reduction it enables. On-chip buffers (1.26 mm$^2$, 4.5\\%) sustain inter-stage data reuse, while the LPDDR4X PHY (3.50\\,mm$^2$, 12.6\\%) reflects the unavoidable fixed analog cost of high-speed I/O.",
+   "cross_refs": [
+    {
+     "where": "Sections/section6.tex (Table 4: tab:area_power)",
+     "quote": "MMCU & 14.0\\,(50.4%) ... GGU Array ($\\times$32 PEs)\\enspace(4.80\\,mm$^2$ ... FSDR Subsystem\\enspace(0.08\\,mm$^2$ ... On-chip Buffers\\enspace(1.26\\,mm$^2$ ... I/O + LPDDR4X PHY & 3.50\\,(12.6%) ... Total die & 27.8\\,mm$^2$"
+    },
+    {
+     "where": "SCARF.tex (Abstract)",
+     "quote": "On a 27.8 square millimeter 28 nm post-layout design, SCARF delivers a 2.94-fold geometric-mean end-to-end speedup"
+    },
+    {
+     "where": "Sections/section8.tex (Conclusion)",
+     "quote": "Implemented in 28 nm, SCARF occupies 27.8 mm$^2$ and consumes 2.1 W, demonstrating practical potential for edge novel-view synthesis."
+    }
+   ],
+   "input_id": "Pccd195576e",
+   "patch": "patches/2611.02365v1/numeric.diff",
+   "patch_sha256": "c70350e3c7d3ec2e19fb21cec3b920109ab4d66095beb054746f89d8134861cc"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+--- a/main_camera_ready.tex
++++ b/main_camera_ready.tex
+@@ -383,7 +383,7 @@
+ \end{table}
+ 
+ \paragraph{Inherited failures survive, although agents can fix them.}
+-In 58.9\% to 88.2\% of failed continuations, exactly the same verifier tests
++In 61.4\% to 88.2\% of failed continuations, exactly the same verifier tests
+ fail at the end as at the start. Across failed continuations, agents repair {10.4}\% to {20.1}\% of the
+ initially failing tests and break almost none of the passing ones. These
+ tests are not beyond the agents: on the same tasks, the same agent passes

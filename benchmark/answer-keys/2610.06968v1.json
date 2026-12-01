@@ -1,0 +1,62 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.06968v1",
+ "title": "Pattern-Guided Graph Synthesis for Suppressing Known Defects in DL Compiler Fuzzing",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "rq2.tex",
+   "point": "Within a 30-minute budget, pattern guidance rejects 15 (1.0%), 335 (7.3%), and 6,585 (17.9%) candidate tests on TVM, PyTorch Inductor, and ONNX Runtime respectively, reducing throughput by 1.0-17.9% without measurable branch coverage loss.",
+   "original": "\\paragraph{Guidance reduces throughput.}\nTable~\\ref{tab:throughput} reports the number of test cases executed within the\n30-minute budget. Compared with \\toolName{}$^-$, \\toolName{} executes 1.0\\%, 7.3\\%, and 17.9\\% fewer test cases on TVM (CUDA),  PyTorch\n(\\texttt{torch.compile}, CPU), and ONNX Runtime (CPU), respectively. The corresponding rejected\ncandidate counts are 15, 335, and 6585. These rejections account\ndirectly for the throughput reduction: \\toolName{} spends part of its\ngeneration budget filtering candidates that match previously identified\nbug-triggering patterns. Despite executing fewer tests, \\toolName{} achieves\ncomparable coverage to \\toolName{}$^-$ in all three compiler platforms,\nindicating that the throughput reduction does not translate into a measurable\ncoverage loss under the same time budget. The substantially lower throughput on TVM with CUDA is primarily due to the\nhigher compilation cost of the CUDA pipeline. As a result, \\toolName{} \nprocesses substantially fewer candidate programs within the fixed 30-minute\nbudget.",
+   "modified": "\\paragraph{Guidance reduces throughput.}\nTable~\\ref{tab:throughput} reports the number of test cases executed within the\n30-minute budget. Compared with \\toolName{}$^-$, \\toolName{} executes 1.0\\%, 7.3\\%, and 17.9\\% fewer test cases on TVM (CUDA),  PyTorch\n(\\texttt{torch.compile}, CPU), and ONNX Runtime (CPU), respectively. The corresponding rejected\ncandidate counts are 15, 335, and 6585. These rejections account\ndirectly for the throughput reduction: \\toolName{} spends part of its\ngeneration budget filtering candidates that match previously identified\nbug-triggering patterns. Despite executing fewer tests, \\toolName{} achieves\ncomparable coverage to \\toolName{}$^-$ in all three compiler platforms,\nindicating that the throughput reduction translates into a measurable\ncoverage loss under the same time budget. The substantially lower throughput on TVM with CUDA is primarily due to the\nhigher compilation cost of the CUDA pipeline. As a result, \\toolName{} \nprocesses substantially fewer candidate programs within the fixed 30-minute\nbudget.",
+   "cross_refs": [
+    {
+     "where": "rq2.tex (Table 2)",
+     "quote": "\\text{Tests rejected by guidance} & 15 (1.0\\%)  & 335 (7.3\\%) & 6{,}585 (17.9\\%)"
+    },
+    {
+     "where": "abstract.tex",
+     "quote": "with comparable branch coverage and 1.0--17.9\\% fewer executed tests."
+    },
+    {
+     "where": "discussion.tex",
+     "quote": "In RQ2, guidance reduces the number of executed tests by 1.0--17.9\\%  without a measurable difference in branch coverage relative to the unguided variant."
+    },
+    {
+     "where": "conclusion.tex",
+     "quote": "with comparable branch coverage and 1.0--17.9\\% fewer executed\ntests."
+    }
+   ],
+   "input_id": "P5fea90992f",
+   "patch": "patches/2610.06968v1/contradiction.diff",
+   "patch_sha256": "0ec7752d719a03845631cd1b989d9b6fad1807e66a2374c93246e588a2fd830f"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "discussion.tex",
+   "point": "Across the four RQ1 TVM configurations (none, only A, only B, and A union B), defect TVM-20047 produces 36, 30, 26, and 25 crash reports, respectively.",
+   "original": "Fuzzing is stochastic. We repeat each RQ2 configuration five times, but each RQ1 configuration is a single 10{,}000-program run, so RQ1 reports no variance and its small differences (e.g., \\tvmIssue{20047}: 36, 30, 26, and 25 reports across configurations) cannot be interpreted. The baseline and guided variants use identical random seeds, but their program sequences diverge after the first pattern rejection, so RQ1 measures end-to-end effects under a fixed generation budget rather than paired outcomes. Counting distinct defects also requires manual root-cause analysis, which may merge distinct defects or split one defect into several. We mitigate this by comparing stack traces and IR node invocation sites, inspecting crash-inducing programs, and having a second author verify the assignments and resolve disagreements through discussion.",
+   "modified": "Fuzzing is stochastic. We repeat each RQ2 configuration five times, but each RQ1 configuration is a single 10{,}000-program run, so RQ1 reports no variance and its small differences (e.g., \\tvmIssue{20047}: 36, 30, 28, and 24 reports across configurations) cannot be interpreted. The baseline and guided variants use identical random seeds, but their program sequences diverge after the first pattern rejection, so RQ1 measures end-to-end effects under a fixed generation budget rather than paired outcomes. Counting distinct defects also requires manual root-cause analysis, which may merge distinct defects or split one defect into several. We mitigate this by comparing stack traces and IR node invocation sites, inspecting crash-inducing programs, and having a second author verify the assignments and resolve disagreements through discussion.",
+   "cross_refs": [
+    {
+     "where": "rq1.tex (Table 1, tab:rq1-ablation-breakdown)",
+     "quote": "& \\textsf{none} (216/36/2)    & 254 & 3 & 251 & ---       & 1.35 & 188.8 & 74.2\\% \\\\\n  & \\textsf{only A} (0/30/0)    & 30  & 1 & 29  & $-88.2\\%$ & 1.00 & 30.0  & 100\\%  \\\\\n  & \\textsf{only B} (209/26/0)  & 235 & 2 & 233 & $-7.5\\%$  & 1.25 & 188.8 & 80.2\\% \\\\\n  & \\textsf{A$\\cup$B} (0/25/0)  & 25  & 1 & 24  & $-90.2\\%$ & 1.00 & 25.0  & 100\\%  \\\\"
+    },
+    {
+     "where": "rq1.tex (Section 5.1 body text)",
+     "quote": "With all four patterns for \\tvmIssue{20047} active, 25 of its 36 reports remain,\nand \\textsf{only A}, which already lowers defects reports to 30."
+    },
+    {
+     "where": "discussion.tex (Section 6, Completeness and over-suppression)",
+     "quote": "Similarly, 25 crashes of \\tvmIssue{20047} remain in RQ1 even with all four patterns targeting it, showing that the current patterns do not cover all its triggers."
+    }
+   ],
+   "input_id": "P04f184c850",
+   "patch": "patches/2610.06968v1/numeric.diff",
+   "patch_sha256": "4d71471f05abf13ea3483772bc7c1e111a6e709c8f2015d59093c950d34a9456"
+  }
+ }
+}

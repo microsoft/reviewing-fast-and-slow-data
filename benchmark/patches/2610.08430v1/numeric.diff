@@ -1,0 +1,11 @@
+--- a/delta_compressed_refit.tex
++++ b/delta_compressed_refit.tex
+@@ -219,7 +219,7 @@
+ \]
+ Comparing stored bits detects all changes, even those that floating-point equality would miss (Figure~\ref{fig:bitdiff}).
+ 
+-\parhead{Baseline memory.}The baseline uses host memory, not GPU memory. Beyond one copy of the source weights in the trackers, it holds the canonical tensors of residual tasks, which are 3.69\% of the \mbox{Qwen3-30B-A3B} checkpoint and 3.01\% of the \mbox{Nemotron-3-Ultra-550B-A55B} checkpoint. It thus totals about 1.04$\times$ and 1.03$\times$ the respective checkpoint. Balanced ownership spreads it across the training ranks: for the 1{,}121~GB \mbox{Nemotron-3-Ultra-550B-A55B} checkpoint, each of the 32 training ranks of \S~\ref{sec:eval-setup} holds about 36~GB.
++\parhead{Baseline memory.}The baseline uses host memory, not GPU memory. Beyond one copy of the source weights in the trackers, it holds the canonical tensors of residual tasks, which are 4.82\% of the \mbox{Qwen3-30B-A3B} checkpoint and 3.01\% of the \mbox{Nemotron-3-Ultra-550B-A55B} checkpoint. It thus totals about 1.05$\times$ and 1.03$\times$ the respective checkpoint. Balanced ownership spreads it across the training ranks: for the 1{,}121~GB \mbox{Nemotron-3-Ultra-550B-A55B} checkpoint, each of the 32 training ranks of \S~\ref{sec:eval-setup} holds about 36~GB.
+ 
+ \subsection{Direct projection}
+ 

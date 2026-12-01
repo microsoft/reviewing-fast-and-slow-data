@@ -1,0 +1,62 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.07742v1",
+ "title": "Cleave: Scaling Tensor Program Optimization via Decoupled Algebraic Search and Operator Scheduling",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sections/intro.tex",
+   "point": "Cleave generates kernels up to 2.8x faster than the best baseline (1.6x on average), reduces compilation time by 5.9x on average compared to Mirage, and achieves 1.4x and 1.7x geometric mean speedups over FlashInfer's FA2 and FA3 backends on 303 dynamic workloads.",
+   "original": "We have evaluated \\sysname on commonly used subgraphs, including GQA, MLA, and SwiGLU. Our evaluation (\\S\\ref{sec:evaluation}) shows that kernels optimized by \\sysname are up to \\maxOpRunSpeedup faster than the best baseline on each subgraph, with an average speedup of \\avgOpRunSpeedup. Compared to \\Mirage, \\sysname reduces compilation time by \\avgOpCompSpeedupOvrMirage on average. On dynamic workloads, a single compilation per operator serves all 303 captured shapes across nine operators, achieving geometric mean speedups of \\maxOpRunSpeedupDynamicFAII and \\maxOpRunSpeedupDynamicFAIII over FlashInfer's FA2 and FA3 backends, respectively. Finally, when \\sysname-produced kernels are used in transformer layers from GPT-2, Llama-3 8B, and Qwen3-32B, layer execution improves by up to \\maxModelSpeedup (\\avgModelSpeedup on average) over \\texttt{torch.compile}.",
+   "modified": "We have evaluated \\sysname on commonly used subgraphs, including GQA, MLA, and SwiGLU. Our evaluation (\\S\\ref{sec:evaluation}) shows that kernels optimized by \\sysname are up to \\maxOpRunSpeedup faster than the best baseline on each subgraph, with an average speedup of \\avgOpRunSpeedup. Compared to \\Mirage, \\sysname increases compilation time by \\avgOpCompSpeedupOvrMirage on average. On dynamic workloads, a single compilation per operator serves all 303 captured shapes across nine operators, achieving geometric mean speedups of \\maxOpRunSpeedupDynamicFAII and \\maxOpRunSpeedupDynamicFAIII over FlashInfer's FA2 and FA3 backends, respectively. Finally, when \\sysname-produced kernels are used in transformer layers from GPT-2, Llama-3 8B, and Qwen3-32B, layer execution improves by up to \\maxModelSpeedup (\\avgModelSpeedup on average) over \\texttt{torch.compile}.",
+   "cross_refs": [
+    {
+     "where": "sections/abstract.tex",
+     "quote": "Evaluation on common LLM subgraphs shows that \\sysname generates kernels up to \\maxOpRunSpeedup faster than the best baseline (\\avgOpRunSpeedup on average) and reduces compilation time by \\avgOpCompSpeedupOvrMirage on average compared to \\Mirage. For dynamic workloads captured from production serving traces, \\sysname\ncompiles each operator once and achieves geometric mean\nspeedups of \\maxOpRunSpeedupDynamicFAII and \\maxOpRunSpeedupDynamicFAIII over FlashInfer's handwritten FA2 and FA3\nbackends."
+    },
+    {
+     "where": "sections/conclusion.tex",
+     "quote": "Our evaluation shows that \\sysname reduces compilation time by $5.9\\times$ on average compared to the joint-search compiler, \\Mirage, while generating kernels up to $2.8\\times$ faster than the best baseline."
+    },
+    {
+     "where": "sections/evaluation.tex",
+     "quote": "We find that \\sysname-optimized kernels have up to \\maxOpRunSpeedup better performance than the best baseline on each individual subgraph."
+    }
+   ],
+   "input_id": "P7953c59c22",
+   "patch": "patches/2610.07742v1/contradiction.diff",
+   "patch_sha256": "8e4a2987078f1c3ab86dea788a5039e367b08a2016db66f0383aef6b7eff7f27"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sections/conclusion.tex",
+   "point": "Cleave reduces compilation time by 5.9x on average compared to Mirage and generates kernels up to 2.8x faster than the best baseline.",
+   "original": "\\sysname demonstrates that decoupling algebraic transformation and operator scheduling is key to enabling better ML kernel optimizations. It allows compilers to optimize and produce high-performance kernels within reasonable time.\nIts algebraic transformation works on graphs with symbolic tensor shapes and reducibility-pruned search space in order to scale enumeration-based search. Its operator scheduling performs iterative tiling and horizontal fusion to fuse across reduction operators and reduce SMEM usage. Our evaluation shows that \\sysname reduces compilation time by $5.9\\times$ on average compared to the joint-search compiler, \\Mirage, while generating kernels up to $2.8\\times$ faster than the best baseline.",
+   "modified": "\\sysname demonstrates that decoupling algebraic transformation and operator scheduling is key to enabling better ML kernel optimizations. It allows compilers to optimize and produce high-performance kernels within reasonable time.\nIts algebraic transformation works on graphs with symbolic tensor shapes and reducibility-pruned search space in order to scale enumeration-based search. Its operator scheduling performs iterative tiling and horizontal fusion to fuse across reduction operators and reduce SMEM usage. Our evaluation shows that \\sysname reduces compilation time by $6.4\\times$ on average compared to the joint-search compiler, \\Mirage, while generating kernels up to $2.8\\times$ faster than the best baseline.",
+   "cross_refs": [
+    {
+     "where": "sections/abstract.tex",
+     "quote": "Evaluation on common LLM subgraphs shows that \\sysname generates kernels up to \\maxOpRunSpeedup faster than the best baseline (\\avgOpRunSpeedup on average) and reduces compilation time by \\avgOpCompSpeedupOvrMirage on average compared to \\Mirage."
+    },
+    {
+     "where": "sections/intro.tex",
+     "quote": "Our evaluation (\\S\\ref{sec:evaluation}) shows that kernels optimized by \\sysname are up to \\maxOpRunSpeedup faster than the best baseline on each subgraph, with an average speedup of \\avgOpRunSpeedup. Compared to \\Mirage, \\sysname reduces compilation time by \\avgOpCompSpeedupOvrMirage on average."
+    },
+    {
+     "where": "sections/evaluation.tex",
+     "quote": "We find that \\sysname-optimized kernels have up to \\maxOpRunSpeedup better performance than the best baseline on each individual subgraph."
+    },
+    {
+     "where": "macros.tex",
+     "quote": "\\newcommand{\\avgOpCompSpeedupOvrMirage}{5.9$\\times$\\xspace}\n\\newcommand{\\maxOpRunSpeedup}{2.8$\\times$\\xspace}"
+    }
+   ],
+   "input_id": "Pf97f0970a7",
+   "patch": "patches/2610.07742v1/numeric.diff",
+   "patch_sha256": "fcd6dfcc1c18f9a0bcd8ca216565ecea9c29cf1537a1919bcb1cdaeec2dee6ed"
+  }
+ }
+}

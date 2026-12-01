@@ -1,0 +1,11 @@
+--- a/src/experiment.tex
++++ b/src/experiment.tex
+@@ -16,7 +16,7 @@
+ Both imply that the specification is clear and precise enough to provide a detailed understanding of the expected behaviour, validating our construction process. In particular the high \pr implies that the specification covers all the requirements in sufficient detail to pass the reference test suite. This makes it all the more surprising that all models still fail at generating strong test suites and points to a gap in their capabilities.
+ 
+ \paragraph{Valid but Weak Tests}
+-The large gap between validity scores \vr (88\%-96\%) and mutation scores \ms (38\%-56\%), in particular, has a concerning implication for practitioners. While the models are capable of writing valid tests, giving the impression of well tested software, they fail to write discriminative tests that would actually surface specification violations. This directly limits the capability of current agents for autonomous software engineering and reflects commonly observed patterns of code agents writing large test suites yet not detecting failures in their implementations.
++The large gap between validity scores \vr (88\%-96\%) and mutation scores \ms (38\%-64\%), in particular, has a concerning implication for practitioners. While the models are capable of writing valid tests, giving the impression of well tested software, they fail to write discriminative tests that would actually surface specification violations. This directly limits the capability of current agents for autonomous software engineering and reflects commonly observed patterns of code agents writing large test suites yet not detecting failures in their implementations.
+ 
+ \paragraph{Cost-Strength Tradeoff}
+ Overall, we observe a clear logarithmic relationship between cost and mutation score $\mathcal{M}$ with more recent frontier models achieving the best performance at the highest prices. All evaluated models except for Gemini 3.8 Flash lie on the pareto frontier.

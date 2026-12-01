@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -153,7 +153,7 @@
+ This paper proposes gem5-CIMD, a CIMD simulation framework built on the latest gem5 (v25)~\cite{gem5} that addresses the above-mentioned limitations. Table~\ref{tab:mimdram-cmp} compares gem5-CIMD with the baseline MIMDRAM implementation, highlighting the newly added features.
+ Concretely, our contributions are as follows:  
+ 
+-\noindent\textbf{Extended instruction set:} gem5-CIMD extends the instruction set from four bitwise operations to sixteen CIMD instructions, spanning arithmetic, relational, conditional, and utility operations at bitwidths of 4, 8, 16, 32, and 64 bits, each backed by a precomputed Ambit~\cite{seshadri2017ambit} microprogram per supported bitwidth, executed with cycle-accurate DRAM timing.
++\noindent\textbf{Extended instruction set:} gem5-CIMD extends the instruction set from four bitwise operations to twelve CIMD instructions, spanning arithmetic, relational, conditional, and utility operations at bitwidths of 4, 8, 16, 32, and 64 bits, each backed by a precomputed Ambit~\cite{seshadri2017ambit} microprogram per supported bitwidth, executed with cycle-accurate DRAM timing.
+ 
+ \noindent\textbf{Memory-management support:} We implement multi-level huge-page table support in gem5's syscall-emulation mode, a CIM-aware memory allocator, and a subarray-aware address-mapping scheme that guarantees operands sharing a computation are placed in the same DRAM subarray.
+ 

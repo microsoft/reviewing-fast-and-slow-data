@@ -1,0 +1,11 @@
+--- a/sections/02-method.tex
++++ b/sections/02-method.tex
+@@ -77,7 +77,7 @@
+ 
+ \paragraph{Endpoint rule.} A reported finding matches a reference vulnerability when (i) its class equals the reference class or one of its listed alternatives, and (ii) its reported locations meet the endpoint rule. Paths match after normalization, and a reported line may differ from a curated line by at most two lines. For a flow with one curated location, a match to that location is enough; for two locations, a match to either labeled endpoint is enough; for three or more, distinct reported locations must match both a labeled source and a labeled sink. Of the 62 cross-file flows, 61 fall under the strict three-or-more rule, against 29 of the 46 same-file flows. Intermediate locations never raise the bar. Matching is one-to-one: a finding can be credited to at most one vulnerability, and one reported location cannot satisfy both endpoints.
+ 
+-\paragraph{Why two lines.} The tolerance absorbs a tool and an annotator anchoring different lines of the same statement, such as a call that spans several lines or an assignment and the call that uses it. The headline does not depend on it. Under exact-line matching (Table~\ref{tab:exactline}), Snyk Code matches 85 instead of 89, and the ranking of the seven comparable configurations is unchanged at tolerances of zero and one line. Widening the tolerance helps the AI configurations rather than Snyk Code: at ten lines, Codex Security with GPT-5.6 Sol gains 37 matches and Snyk Code none (Section~\ref{sec:robustness}).
++\paragraph{Why two lines.} The tolerance absorbs a tool and an annotator anchoring different lines of the same statement, such as a call that spans several lines or an assignment and the call that uses it. The headline does not depend on it. Under exact-line matching (Table~\ref{tab:exactline}), Snyk Code matches 82 instead of 89, and the ranking of the seven comparable configurations is unchanged at tolerances of zero and one line. Widening the tolerance helps the AI configurations rather than Snyk Code: at ten lines, Codex Security with GPT-5.6 Sol gains 37 matches and Snyk Code none (Section~\ref{sec:robustness}).
+ 
+ \begin{table}[H]
+ \centering

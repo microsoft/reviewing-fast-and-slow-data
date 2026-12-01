@@ -1,0 +1,10 @@
+--- a/sections/indexer.tex
++++ b/sections/indexer.tex
+@@ -4,6 +4,6 @@
+ 
+ For the model's 128-element dot products, we give a sufficient condition under which BF16 multiplication with FP32 accumulation produces the same final BF16 value as the reference FP32 computation. The condition bounds the range of the block scales and excludes underflow and overflow. The discrete inputs then make every partial sum exactly representable in FP32. Appendix~\ref{app:exact} gives the proof and the boundary of the guarantee; the runtime does not yet enforce it with a guard and fallback for every input.
+ 
+-On captured inputs from a 32K-token prompt, the BF16 path matched 1.078 billion scores. The matrix multiplication was 1.5--1.9 times faster in the measured blocks, and fusing the subsequent head reduction removed repeated passes over the intermediate scores. These are local improvements, whose end-to-end value depends on how much time a request spends in the indexer.
++On captured inputs from a 32K-token prompt, the BF16 path matched 1.078 billion scores. The matrix multiplication was 2.1--2.5 times faster in the measured blocks, and fusing the subsequent head reduction removed repeated passes over the intermediate scores. These are local improvements, whose end-to-end value depends on how much time a request spends in the indexer.
+ 
+ Avoiding some scores altogether was less useful in our exploratory study. DoSA \citep{dosa} uses bounds to reject keys before full scoring, but the model's existing candidate selection leaves a smaller domain to prune. Our adaptation saved only a modest fraction of arithmetic on the captured queries, and its heuristic BF16 allowance is not a sound general bound. Screening therefore remains disabled. The detailed measurements in Appendix~\ref{app:indexer} explain this decision without making it part of the throughput claim.

@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -119,7 +119,7 @@
+ \end{proposition}
+ \emph{Proof.} Stieltjes integration by parts with $F(0)=0$. \hfill$\square$
+ 
+-For $1<\beta<2$ the Weibull density behaves like $t^{\beta-1}$ at the origin, which is not smooth; Simpson's rule on $fe^{-\kappa t}$ converges at order about $1.4$ (measured) whereas the form above, whose integrand behaves like $t^\beta$, converges at about $2.4$, with worst relative error $4.5\times10^{-10}$ against $9.4\times10^{-6}$.
++For $1<\beta<2$ the Weibull density behaves like $t^{\beta-1}$ at the origin, which is not smooth; Simpson's rule on $fe^{-\kappa t}$ converges at order about $1.4$ (measured) whereas the form above, whose integrand behaves like $t^\beta$, converges at about $2.4$, with worst relative error $2.1\times10^{-10}$ against $9.4\times10^{-6}$.
+ 
+ \begin{proposition}[Bounds and coupling factor]\label{prop:bounds}
+ $e^{-\kappa L}F(L)\le I(\kappa,L)\le F(L)$. The coupling factor $I/F(L)$ lies in $[e^{-\kappa L},1]$ and equals $1$ only if $\kappa=0$.

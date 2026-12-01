@@ -1,0 +1,58 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.02814v1",
+ "title": "VeriPy Source-Preserving Verification and Compatibility Checking for Python Components",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sections/evaluation.tex",
+   "point": "When public regex definitions are provided to both arms in a post-hoc diagnostic on the two Packaging updates, both reuse and rebuild pass all 4/4 trials in a single response, eliminating the primary completion gap.",
+   "original": "The old Packaging proof also exposes backend regex APIs. A separately frozen,\npost-hoc diagnostic supplies the public regex definitions to both arms on the\nsame two updates. Both then pass all four trials in one response each. The\nprimary completion gap is sensitive to library information and does not isolate\na general lemma-reuse benefit.",
+   "modified": "The old Packaging proof also exposes backend regex APIs. A separately frozen,\npost-hoc diagnostic supplies the public regex definitions to both arms on the\nsame two updates. Neither then passes all four trials in one response each. The\nprimary completion gap is sensitive to library information and does not isolate\na general lemma-reuse benefit.",
+   "cross_refs": [
+    {
+     "where": "Figure 3 caption (figures/maintenance-completion-include.tex)",
+     "quote": "The separate post-hoc Packaging diagnostic closes the gap with equal public regex information, so these results do not isolate a proof-reuse benefit."
+    },
+    {
+     "where": "Introduction (sections/introduction.tex)",
+     "quote": "controlled maintenance trials separate old-proof access from available library information."
+    },
+    {
+     "where": "Appendix G.2 (sections/frozen-maintenance-appendix.tex)",
+     "quote": "Both arms establish all four joint proofs in their first response. The primary Packaging result of four reuse successes and zero rebuild successes therefore does not persist under the added public information."
+    },
+    {
+     "where": "Appendix G.4 (sections/maintenance-metrics-appendix.tex)",
+     "quote": "The separately frozen public-library diagnostic supplies regex definitions equally. Both arms prove 4/4 Packaging trials in one response each."
+    }
+   ],
+   "input_id": "P511509eadc",
+   "patch": "patches/2610.02814v1/contradiction.diff",
+   "patch_sha256": "a323a7bf5986fe2d6b92db33c37129d21490ae625a5f01d1407be2e1a51b5bc2"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sections/evaluation.tex",
+   "point": "In the record-boundary compatibility extension, SGLang requires 13 new relation-proof lines of code while PyTorch requires 0 new relation lines.",
+   "original": "Later frozen-record snapshots admit SGLang and PyTorch comparisons. SGLang adds\n13 relation-proof LOC. PyTorch then passes under the frozen compiler without\nedits or a relation sidecar. Both are unchanged-body controls. Four functional\nchecks pass across Dafny and Lean, while products use Dafny.\nAppendix~\\ref{app:records} reports effort and replay.",
+   "modified": "Later frozen-record snapshots admit SGLang and PyTorch comparisons. SGLang adds\n19 relation-proof LOC. PyTorch then passes under the frozen compiler without\nedits or a relation sidecar. Both are unchanged-body controls. Four functional\nchecks pass across Dafny and Lean, while products use Dafny.\nAppendix~\\ref{app:records} reports effort and replay.",
+   "cross_refs": [
+    {
+     "where": "sections/appendix.tex (Table in Appendix F)",
+     "quote": "SGLang & 27 / 12 / 14 & 79 / 125 & 13 & 8.71 \\\\\nPyTorch & 13 / 2 / 1 & 0 / 35 & 0 & 8.86 \\\\"
+    },
+    {
+     "where": "sections/appendix.tex (Appendix F text)",
+     "quote": "PyTorch then\npasses with its existing annotations and no new relation lemma or compiler\nchange."
+    }
+   ],
+   "input_id": "Pd28bbb3044",
+   "patch": "patches/2610.02814v1/numeric.diff",
+   "patch_sha256": "203f13875fee91d58a38641eef7fa86842ef6bf9b17d4bbfd31dea9f3f74f4bb"
+  }
+ }
+}

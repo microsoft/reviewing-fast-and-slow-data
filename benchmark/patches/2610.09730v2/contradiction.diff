@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -342,7 +342,7 @@
+ other attack's stopping set. The least a protocol must trust to meet a goal
+ is exactly the set of minimal ways to stop all of its minimal attacks: the
+ smallest trusts that contain a member of every minimal attack's stopping
+-set. There may be several, none weaker than another. The answer is unique
++set. There may be several, none weaker than another. The answer is not unique
+ once \emph{either/or} assumptions, such as ``$k_1$ or $k_2$ is
+ uncompromised'', are allowed. A protocol verifier can compute it. There is
+ a single weakest trust, with no either/or, exactly when every minimal

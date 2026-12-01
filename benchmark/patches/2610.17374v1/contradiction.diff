@@ -1,0 +1,11 @@
+--- a/vulnbump.tex
++++ b/vulnbump.tex
+@@ -410,7 +410,7 @@
+ \end{tabular}}
+ \end{table}
+ 
+-\remy{} passes every gate on 90.2\% of upgrades, 12.7 percentage points more than \aided{} and 30.6 more than \unaided{}, and fixes 95.9\% of vulnerability instances (Table~\ref{tab:key}). The Snyk scan and recommended upgrade raise Claude Code's PASS rate by 17.9 points. The \pmbump{}, which applies Snyk's recommended upgrade and nothing else, passes 46.9\% and trails every agent on every gate.
++\remy{} passes every gate on 90.2\% of upgrades, 12.7 percentage points fewer than \aided{} and 30.6 more than \unaided{}, and fixes 95.9\% of vulnerability instances (Table~\ref{tab:key}). The Snyk scan and recommended upgrade raise Claude Code's PASS rate by 17.9 points. The \pmbump{}, which applies Snyk's recommended upgrade and nothing else, passes 46.9\% and trails every agent on every gate.
+ 
+ The individual gates show a trade-off. \remy{} never leaves dependencies unresolved and fixes every targeted vulnerability in 97.1\% of upgrades, but its build and test rates trail \aided{}'s by 1.3 and 3.6 percentage points. On dependency resolution, build and tests combined, the agents perform similarly (92.8\% for \remy{} and \aided{}, 93.8\% for \unaided{}). Claude Code's high build and test rates partly reflect avoidance: it often leaves the vulnerability in place, and an untouched dependency rarely breaks anything (Section~\ref{sec:failures}). The \pmbump{} falls short on both halves: it fixes the targeted vulnerabilities about as often as \unaided{} (62.2\%), but keeps the project working in only 64.2\% of upgrades, because it never repairs what the upgrade breaks.
+ 

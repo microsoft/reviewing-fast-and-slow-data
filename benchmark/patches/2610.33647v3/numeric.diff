@@ -1,0 +1,11 @@
+--- a/preprint.tex
++++ b/preprint.tex
+@@ -352,7 +352,7 @@
+ covers $128$ float32 per step. With this, the kernel approaches peak HBM bandwidth. Each thread visits about $N/256$ floats and folds each into its
+ register-resident accumulator via Eq.~\eqref{eq:lse-pair-float}, evaluated through the SFU's of the GPU intrinsics \texttt{\_\_expf} and \texttt{\_\_logf}. 
+ 
+-The $256$ partials are reduced to one scalar via two stages of warp-shuffle butterflies: $32 \to 1$ within each warp, then $8 \to 1$ across warps through a $32$-byte shared-memory buffer. Thread~$0$ writes the final scalar to global memory. Overall, the kernel reads each input element once and writes $B$ output scalars, for a total HBM traffic of roughly $1\times$ the input size, against 6 times for \texttt{torch.logsumexp} (\cref{sec:profile}).
++The $256$ partials are reduced to one scalar via two stages of warp-shuffle butterflies: $32 \to 1$ within each warp, then $8 \to 1$ across warps through a $32$-byte shared-memory buffer. Thread~$0$ writes the final scalar to global memory. Overall, the kernel reads each input element once and writes $B$ output scalars, for a total HBM traffic of roughly $1\times$ the input size, against 9 times for \texttt{torch.logsumexp} (\cref{sec:profile}).
+ 
+ 
+ \subsection{IntLSE: Approximate integer LSE}

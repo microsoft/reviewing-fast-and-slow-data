@@ -1,0 +1,66 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.41565v1",
+ "title": "Poly Versus Polyval",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "poly-polyval.tex",
+   "point": "Both usual and Montgomery reduction over GF(2^{64k}) require k clmul instructions (with k-1 independent in usual reduction versus sequential in Montgomery reduction), and for k>2 usual reduction requires O(k) non-clmul instructions while Montgomery reduction requires O(k^2) non-clmul instructions.",
+   "original": "It turns out that both usual reduction and Montgomery reduction require $k$ \\texttt{clmul} instructions. \nHowever, for usual reduction, $k-1$ of the \\texttt{clmul} instructions are independent and can be executed in parallel, while for Montgomery reduction, \nthe \\texttt{clmul} instructions have to be sequentially executed; this is a possible benefit for $k>2$. Apart from the \\texttt{clmul} instructions, both \nthe algorithms require other non-\\texttt{clmul} instructions. \nFor $n=128$ (corresponding to $k=2$), both usual and Montgomery reductions require the same number of non-\\texttt{clmul}\ninstructions, while for $k>2$, usual reduction requires $O(k)$ non-\\texttt{clmul} instructions and Montgomery reduction requires $O(k^2)$ non-\\texttt{clmul} \ninstructions.",
+   "modified": "It turns out that both usual reduction and Montgomery reduction require $k$ \\texttt{clmul} instructions. \nHowever, for usual reduction, $k-1$ of the \\texttt{clmul} instructions are independent and can be executed in parallel, while for Montgomery reduction, \nthe \\texttt{clmul} instructions have to be sequentially executed; this is a possible benefit for $k>2$. Apart from the \\texttt{clmul} instructions, both \nthe algorithms require other non-\\texttt{clmul} instructions. \nFor $n=128$ (corresponding to $k=2$), both usual and Montgomery reductions require the same number of non-\\texttt{clmul}\ninstructions, while for $k>2$, usual reduction requires $O(k^2)$ non-\\texttt{clmul} instructions and Montgomery reduction requires $O(k)$ non-\\texttt{clmul} \ninstructions.",
+   "cross_refs": [
+    {
+     "where": "Theorem 3 & Remark 2",
+     "quote": "The number of \\textnormal{\\texttt{clmul}} instructions and the \n\tnumber of 128-bit shifts that are required are both $k$, while the number of 128-bit XORs required is $3k/2$."
+    },
+    {
+     "where": "Remark 2",
+     "quote": "The $k-1$ \\textnormal{\\texttt{clmul}} instructions in the loop from Steps~\\ref{WR2} to~\\ref{WR4} are independent."
+    },
+    {
+     "where": "Theorem 6 & Remark 3",
+     "quote": "Both \n\tAlgorithms~\\ref{algo-mont-red-word-2} and~\\ref{algo-mont-red-word} require $k$ \\textnormal{\\texttt{clmul}} instructions and $k$ rotate operations."
+    },
+    {
+     "where": "Remark 3",
+     "quote": "So the $k$ rotate\n\t\t\toperations required by Algorithm~\\ref{algo-mont-red-word} will require $O(k^2)$ data movement operations."
+    },
+    {
+     "where": "Remark 3",
+     "quote": "Unlike the case of usual reduction, the $k$ \\textnormal{\\texttt{clmul}} instructions in Montgomery reduction are sequential and have to be computed\n\tone after another."
+    },
+    {
+     "where": "Table 1",
+     "quote": "{\\tt vpclmulqdq} & 2 & 2 & 4 & 4 & 8 & 8 \\\\\n... Total & 7 & 7 & 14 & 25 & 28 & 55 \\\\"
+    }
+   ],
+   "input_id": "P65a0f79840",
+   "patch": "patches/2610.41565v1/contradiction.diff",
+   "patch_sha256": "830acce335f7a1fc0603e3da6e98948e438c3b247e55dc002b24712b4e862432"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "poly-polyval.tex",
+   "point": "On Meteor Lake for 256-bit blocks, the speed-up of Poly over Polyval is up to about 16%.",
+   "original": "The NIST is presently in the process of developing cryptographic accordions~\\cite{nist2025cryptographicAccordions} which are proposed to be\nbased on the HCTR2~\\cite{DBLP:journals/iacr/CrowleyHB21} mode of operation. Three proposals are under consideration, namely Acc128, Acc256, and\nBBBAcc. HCTR2 uses 128-bit blocks, and Polyval as the hash function. Acc256 will be based on 256-bit blocks. Following the HCTR2 design requires that \nAcc256 will use the 256-bit variant of Polyval. Our work contributes to this approach by providing efficient assembly implementation of Polyval with \n256-bit blocks. More importantly, our work shows that for 256-bit blocks, it would be faster to use Poly rather than Polyval. In particular, on \nMeteor Lake, the latest of the three generations of processors we considered, the speed-up of Poly over Polyval turns to be up to about 16\\%. \nSo defining Acc256 with Poly instead of Polyval will provide significant speed improvement. This makes the present paper to be of current relevance\nas it has the potential to affect the design decision of cryptographic accordions by NIST.",
+   "modified": "The NIST is presently in the process of developing cryptographic accordions~\\cite{nist2025cryptographicAccordions} which are proposed to be\nbased on the HCTR2~\\cite{DBLP:journals/iacr/CrowleyHB21} mode of operation. Three proposals are under consideration, namely Acc128, Acc256, and\nBBBAcc. HCTR2 uses 128-bit blocks, and Polyval as the hash function. Acc256 will be based on 256-bit blocks. Following the HCTR2 design requires that \nAcc256 will use the 256-bit variant of Polyval. Our work contributes to this approach by providing efficient assembly implementation of Polyval with \n256-bit blocks. More importantly, our work shows that for 256-bit blocks, it would be faster to use Poly rather than Polyval. In particular, on \nMeteor Lake, the latest of the three generations of processors we considered, the speed-up of Poly over Polyval turns to be up to about 24\\%. \nSo defining Acc256 with Poly instead of Polyval will provide significant speed improvement. This makes the present paper to be of current relevance\nas it has the potential to affect the design decision of cryptographic accordions by NIST.",
+   "cross_refs": [
+    {
+     "where": "Table 5 (tab:speedup)",
+     "quote": "Meteor Lake & \\textbf{0.9469} & 1.1376 & 16.76 \\\\"
+    },
+    {
+     "where": "Section 8 (Conclusion)",
+     "quote": "Experimental results based on carefully optimised assembly code show \nthat Poly is up to about\n16\\% faster than Polyval for $n=256$."
+    }
+   ],
+   "input_id": "Pb4dfe66cd8",
+   "patch": "patches/2610.41565v1/numeric.diff",
+   "patch_sha256": "f162fc0808899d0d678c08acdd3e856224deb4560b05266cd505aae60f0acd44"
+  }
+ }
+}

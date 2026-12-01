@@ -1,0 +1,70 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.06475v2",
+ "title": "Terracotta: Enabling the Adoption of New DRAM Techniques via a Flexible DRAM Interface and Memory Controller",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sections/08_evaluation.tex",
+   "point": "Terracotta's DRAM energy overhead over custom implementations is 3.2% for 1-bank PRADA (and -0.17% across 32 banks) and remains below 0.64% for single-core workloads and 0.40% for four-core mixes across MoPAC-C, MASA, ChargeCache, and their composition.",
+   "original": "We observe that \\titlename{}-based PRADA consumes 3.2\\% more DRAM energy than custom PRADA when performing in-DRAM computation operations in 1~bank, but reduces average DRAM energy consumption by 0.17\\% when operating across 32~banks.\nWe attribute this reduction to more favorable memory request scheduling arising from differences in controller and command latencies, which slightly shorten execution time.\nFor the remaining techniques and their composition, the average DRAM energy overhead remains below 0.64\\% (0.40\\%) for single-core workloads (four-core workload mixes).",
+   "modified": "We observe that \\titlename{}-based PRADA consumes 3.2\\% less DRAM energy than custom PRADA when performing in-DRAM computation operations in 1~bank, but reduces average DRAM energy consumption by 0.17\\% when operating across 32~banks.\nWe attribute this reduction to more favorable memory request scheduling arising from differences in controller and command latencies, which slightly shorten execution time.\nFor the remaining techniques and their composition, the average DRAM energy overhead remains below 0.64\\% (0.40\\%) for single-core workloads (four-core workload mixes).",
+   "cross_refs": [
+    {
+     "where": "sections/00_abstract.tex (Abstract)",
+     "quote": "Third, \\titlename{}'s flexibility incurs low DRAM energy overheads (0.6--3.2\\%) and low area and power overheads (0.03\\% and 0.56\\%, respectively) in a high-end server-grade processor."
+    },
+    {
+     "where": "sections/01_introduction.tex (Introduction)",
+     "quote": "Third, \\titlename{}'s flexibility incurs a \\emph{small} DRAM energy consumption overhead of 3.2\\% for PRADA and {<}1\\% for MoPAC-C, MASA, and ChargeCache relative to their respective custom implementations."
+    },
+    {
+     "where": "sections/08_evaluation.tex (Figure 14 caption)",
+     "quote": "\\caption{DRAM energy overhead (\\%) of \\titlename{} implementations over custom implementations. Note the different y-axis scales across subplots.}"
+    },
+    {
+     "where": "sections/11_conclusion.tex (Conclusion)",
+     "quote": "We show that \\titlename{} provides almost all of the performance benefits of their respective custom implementations, at low DRAM energy overheads and controller area and power overheads."
+    }
+   ],
+   "input_id": "P8b717e2946",
+   "patch": "patches/2610.06475v2/contradiction.diff",
+   "patch_sha256": "6ad70a1f7980265ed2e986777d8b6cd495b16cecb7332975334f6176f320a904"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sections/01_introduction.tex",
+   "point": "Terracotta-based implementations of the four evaluated DRAM techniques retain over 96% of the performance benefits of their custom implementations over the baseline.",
+   "original": "We compare the performance and energy efficiency of each \\titlename{}-based implementation against\n(i)~a conventional DRAM system and (ii)~a dedicated custom implementation, using cycle-level simulations with Ramulator~2.0~\\citeramulator{}, integrated with DRAMPower~\\citedrampower{}.\nWe make three key observations from our comprehensive evaluation.\nFirst, \\titlename{}-based implementations of the four techniques and the composition of ChargeCache and MASA retain over 96\\% of their respective custom implementations' performance benefits over the baseline.\nSecond, the \\titlename{}-based composition of ChargeCache and MASA outperforms the individual \\titlename{}-based implementations of ChargeCache and MASA, showing that \\titlename{}'s flexibility can enable the benefits of multiple techniques without repeated modifications.\nThird, \\titlename{}'s flexibility incurs a \\emph{small} DRAM energy consumption overhead of 3.2\\% for PRADA and {<}1\\% for MoPAC-C, MASA, and ChargeCache relative to their respective custom implementations.",
+   "modified": "We compare the performance and energy efficiency of each \\titlename{}-based implementation against\n(i)~a conventional DRAM system and (ii)~a dedicated custom implementation, using cycle-level simulations with Ramulator~2.0~\\citeramulator{}, integrated with DRAMPower~\\citedrampower{}.\nWe make three key observations from our comprehensive evaluation.\nFirst, \\titlename{}-based implementations of the four techniques and the composition of ChargeCache and MASA retain over 89\\% of their respective custom implementations' performance benefits over the baseline.\nSecond, the \\titlename{}-based composition of ChargeCache and MASA outperforms the individual \\titlename{}-based implementations of ChargeCache and MASA, showing that \\titlename{}'s flexibility can enable the benefits of multiple techniques without repeated modifications.\nThird, \\titlename{}'s flexibility incurs a \\emph{small} DRAM energy consumption overhead of 3.2\\% for PRADA and {<}1\\% for MoPAC-C, MASA, and ChargeCache relative to their respective custom implementations.",
+   "cross_refs": [
+    {
+     "where": "sections/00_abstract.tex",
+     "quote": "\\titlename{} retains almost all of the performance benefits (>96\\%) that custom implementations provide over a baseline system without these techniques."
+    },
+    {
+     "where": "sections/08_evaluation.tex",
+     "quote": "\\titlename{}-PRADA provides an average speedup of 13.36$\\times$ over the CPU baseline, compared to 13.79$\\times$ for PRADA, retaining 96.9\\% of PRADA's average speedup."
+    },
+    {
+     "where": "sections/08_evaluation.tex",
+     "quote": "Third, \\titlename{}-based MoPAC-C retains a large fraction of the performance benefits of custom MoPAC-C over PRAC, retaining 96.0\\% (88.2\\%) of the custom implementation's improvement for four-core workload mixes (single-core workloads) at a RowHammer threshold of 250."
+    },
+    {
+     "where": "sections/08_evaluation.tex",
+     "quote": "\\titlename{}-MASA's geometric mean performance is only 0.22\\% (0.51\\%) lower than MASA for four-core workload mixes (single-core workloads), retaining 96.72\\% (92.66\\%) of MASA's performance improvement over the baseline."
+    },
+    {
+     "where": "sections/08_evaluation.tex",
+     "quote": "\\titlename{}-ChargeCache retains 96.4\\% (87.7\\%) of these benefits,"
+    }
+   ],
+   "input_id": "Pa24b2a42da",
+   "patch": "patches/2610.06475v2/numeric.diff",
+   "patch_sha256": "b862c07dea1e5a7b765aa7f1aeb15a7e0f10fe0bc04fb8b456da37ce4ebb017d"
+  }
+ }
+}

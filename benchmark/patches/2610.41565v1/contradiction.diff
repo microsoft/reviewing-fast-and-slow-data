@@ -1,0 +1,11 @@
+--- a/poly-polyval.tex
++++ b/poly-polyval.tex
+@@ -196,7 +196,7 @@
+ the \texttt{clmul} instructions have to be sequentially executed; this is a possible benefit for $k>2$. Apart from the \texttt{clmul} instructions, both 
+ the algorithms require other non-\texttt{clmul} instructions. 
+ For $n=128$ (corresponding to $k=2$), both usual and Montgomery reductions require the same number of non-\texttt{clmul}
+-instructions, while for $k>2$, usual reduction requires $O(k)$ non-\texttt{clmul} instructions and Montgomery reduction requires $O(k^2)$ non-\texttt{clmul} 
++instructions, while for $k>2$, usual reduction requires $O(k^2)$ non-\texttt{clmul} instructions and Montgomery reduction requires $O(k)$ non-\texttt{clmul} 
+ instructions.
+ 
+ We analyse in further details the cases for $n=64k$ with $k$ even and closely examine the assembly codes for usual reduction 

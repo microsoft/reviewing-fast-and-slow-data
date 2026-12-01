@@ -1,0 +1,62 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.24355v1",
+ "title": "Koi: Evidence-Guided, Self-Calibrating Planning for Multi-Cloud, Heterogeneous LLM Inference Fleets",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "ms.tex",
+   "point": "Each deployment chain configures approximately 140 knobs, yielding a search space of at least 2^140 configurations per job that grows exponentially across competing jobs and cannot be enumerated.",
+   "original": "The search space for a cluster deployment is vast and coupled. Each chain sets about 140 knobs (Table~\\ref{tab:knobs}), giving at least $2^{140}$ configurations per chain before replica counts and multi-rank ladders are considered. A plan chooses one ladder for every job, so the number of candidate plans grows exponentially with the number of jobs, and the choices are coupled because jobs with different workloads and SLOs compete for the same capacity. \\system therefore never enumerates this space. Budget books and backward DAG queries, described next, narrow it for each job, an LLM proposes a small set of ladders within it, and deterministic code evaluates, scores, and selects among them.",
+   "modified": "The search space for a cluster deployment is vast and coupled. Each chain sets about 140 knobs (Table~\\ref{tab:knobs}), giving at least $2^{140}$ configurations per chain before replica counts and multi-rank ladders are considered. A plan chooses one ladder for every job, so the number of candidate plans grows exponentially with the number of jobs, and the choices are coupled because jobs with different workloads and SLOs compete for the same capacity. \\system therefore exhaustively enumerates this space. Budget books and backward DAG queries, described next, narrow it for each job, an LLM proposes a small set of ladders within it, and deterministic code evaluates, scores, and selects among them.",
+   "cross_refs": [
+    {
+     "where": "Abstract",
+     "quote": "Deploying a large language model (LLM) requires choosing the right accelerator, parallelization strategy, engine configuration, and replica count amongst $\\sim$140 other variables across clouds, regions, and markets."
+    },
+    {
+     "where": "Introduction, paragraph 5",
+     "quote": "Each job's deployment sets about 140 configuration knobs (Appendix~\\ref{app:knobs}), including accelerator, parallelism, engine, quantization, batching, and KV-cache settings, which yields at least $2^{140}$ configurations per job."
+    },
+    {
+     "where": "Table 6 (tab:knobs)",
+     "quote": "Total & $\\sim$140 & \\\\"
+    }
+   ],
+   "input_id": "P14893503c3",
+   "patch": "patches/2610.24355v1/contradiction.diff",
+   "patch_sha256": "ccf9169dda6d42178e102893e3215ad87ac0e153a922869794766863b53009c2"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "ms.tex",
+   "point": "On the real 104-GPU cluster, Koi achieves 1.18x the goodput and 20% lower $/token compared to the strongest baseline, and in the 3-hour simulation, it achieves 45% more goodput at 31% lower $/token.",
+   "original": "We evaluate \\system on a real 104-GPU cluster spanning three regions and on simulated 400- and 800-GPU clusters, all heterogeneous, against nine baselines including the approaches above (three on the real cluster). Against the strongest baseline, \\system delivers $1.18\\times$ the goodput at 20\\% lower \\$/token on the real cluster and 45\\% more goodput at 31\\% lower \\$/token in the 3-hour simulation. Ablations show that these gains come mainly from the structure around the language model rather than from the model itself.",
+   "modified": "We evaluate \\system on a real 104-GPU cluster spanning three regions and on simulated 400- and 800-GPU clusters, all heterogeneous, against nine baselines including the approaches above (three on the real cluster). Against the strongest baseline, \\system delivers $1.28\\times$ the goodput at 20\\% lower \\$/token on the real cluster and 45\\% more goodput at 31\\% lower \\$/token in the 3-hour simulation. Ablations show that these gains come mainly from the structure around the language model rather than from the model itself.",
+   "cross_refs": [
+    {
+     "where": "Abstract",
+     "quote": "Across benchmarks, \\system achieves $1.18\\times$ greater goodput than the strongest baseline while reducing \\$/token by 20\\% in a real heterogeneous cluster."
+    },
+    {
+     "where": "Section 1 (Introduction, contributions bullet 3)",
+     "quote": "it improves goodput by up to 45\\% and lowers \\$/token by up to 31\\% while admitting 96\\% of online and 100\\% of batch jobs over 12 hours."
+    },
+    {
+     "where": "Table 2 (Real-hardware results)",
+     "quote": "OpenEvolve & \\underline{75.00} & \\textbf{100.00} & \\textbf{100.00} & \\underline{0.30} & \\underline{65.66} & \\underline{91.41} & \\underline{3497.43} & \\underline{84.44} \\\\ \\system & \\textbf{100.00} & \\textbf{100.00} & \\textbf{100.00} & \\textbf{0.24} & \\textbf{79.05} & \\textbf{99.11} & \\textbf{4119.51} & \\textbf{94.50} \\\\ \\midrule \\textbf{$\\Delta$ vs.\\ best baseline} & +25.00pp & +0.00pp & +0.00pp & +20.00\\% & +13.39pp & +7.70pp & +17.79\\% & +11.91\\%"
+    },
+    {
+     "where": "Table 1 (Simulated benchmark results, 3-hour)",
+     "quote": "\\textbf{$\\Delta$ vs.\\ best baseline} & 3 & +26.84pp & +16.66pp & +0.00pp & +31.23\\% & +18.89pp & +14.72pp & +45.24\\% & +30.35\\%"
+    }
+   ],
+   "input_id": "Pddf4b17b55",
+   "patch": "patches/2610.24355v1/numeric.diff",
+   "patch_sha256": "9c333d60f6dcc77e5f6f23b9a307fd9a9fff6168764d08569864877b65727449"
+  }
+ }
+}

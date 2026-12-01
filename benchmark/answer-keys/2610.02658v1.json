@@ -1,0 +1,62 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.02658v1",
+ "title": "Annotation-Driven Migration of CUDA Programs to Tenstorrent Blackhole",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sec4-evaluation.tex",
+   "point": "In Gaussian elimination, moving the masks from compute to DM eliminates mask construction and selection, producing the largest single step speedup of 3.19x at BF16 and 1.93x at FP32.",
+   "original": "Sinking the row mask hoists the select operation out of the column loop and improves performance at both precisions.\nSinking the column mask does not allow such a hoist and requires staging a zero tile in Dst, costing about 14\\% at FP32.\nAt BF16, Dst allocation also changes and the subtraction runs on the FPU instead of the SFPU, holding the cost to about 1\\%.\nMoving the masks to DM removes mask construction and masked selection.\nThis change produces the largest step speedup, $3.19\\times$ at BF16 and $1.93\\times$ at FP32.",
+   "modified": "Sinking the row mask hoists the select operation out of the column loop and improves performance at both precisions.\nSinking the column mask does not allow such a hoist and requires staging a zero tile in Dst, costing about 14\\% at FP32.\nAt BF16, Dst allocation also changes and the subtraction runs on the FPU instead of the SFPU, holding the cost to about 1\\%.\nMoving the masks to DM removes mask construction and masked selection.\nThis change produces the smallest step speedup, $3.19\\times$ at BF16 and $1.93\\times$ at FP32.",
+   "cross_refs": [
+    {
+     "where": "Table II (tab-gaussian-ladder.tex)",
+     "quote": "+ masks on DM & 350.8 & 995.9 & 3.19$\\times$ & 1.93$\\times$ \\\\"
+    }
+   ],
+   "input_id": "Pb49b984c65",
+   "patch": "patches/2610.02658v1/contradiction.diff",
+   "patch_sha256": "3860929bf87ba7832f61597c2b08088a7ba02d9e615cb2a0294512e34e2870be"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sec1-intro.tex",
+   "point": "The best measured annotation sets achieve a 4.2x speedup at BF16 for gaussian and 2.1x-2.2x speedups at FP32 for gaussian and jacobi_2d relative to the compiler's default realizations.",
+   "original": "The best measured annotation sets yield $4.2\\times$ at BF16 for \\texttt{gaussian} and $2.1$--$2.2\\times$ at FP32 for \\texttt{gaussian} and \\texttt{jacobi\\_2d}, relative to the compiler's own default realizations, in which arithmetic runs on compute, data manipulation on DM, guards become compute-side masked selects, and all DM work uses a single lane.",
+   "modified": "The best measured annotation sets yield $3.8\\times$ at BF16 for \\texttt{gaussian} and $2.1$--$2.2\\times$ at FP32 for \\texttt{gaussian} and \\texttt{jacobi\\_2d}, relative to the compiler's own default realizations, in which arithmetic runs on compute, data manipulation on DM, guards become compute-side masked selects, and all DM work uses a single lane.",
+   "cross_refs": [
+    {
+     "where": "conference_101719.tex (Abstract)",
+     "quote": "Relative to our compiler's default realizations, the best measured configurations achieve a $4.2\\times$ speedup for BF16 Gaussian and $2.1$--$2.2\\times$ for FP32 Gaussian and Jacobi."
+    },
+    {
+     "where": "conference_101719.tex (Conclusion)",
+     "quote": "The fastest measured per-core configurations improve performance by 4.2$\\times$ on BF16 \\texttt{gaussian} and 2.1--2.2$\\times$ on FP32 \\texttt{gaussian} and \\texttt{jacobi\\_2d}, relative to the compiler's own default realizations."
+    },
+    {
+     "where": "tab-gaussian-ladder.tex (Table II)",
+     "quote": "base: guard as a compute select & 1290.5 & 1995.1 & -- & -- \\\\"
+    },
+    {
+     "where": "tab-gaussian-ladder.tex (Table II)",
+     "quote": "+ col broadcast on compute & \\textbf{309.7} & 985.4 & 1.04$\\times$ & 0.96$\\times$ \\\\\n    + scale on DM & 537.8 & \\textbf{889.3} & 0.60$\\times$ & 1.07$\\times$ \\\\"
+    },
+    {
+     "where": "tab-jacobi-ladder.tex (Table III)",
+     "quote": "base: direct column patch & 266.8 & 414.4 & -- & -- \\\\"
+    },
+    {
+     "where": "tab-jacobi-ladder.tex (Table III)",
+     "quote": "+ row masks on DM & 91.9 & \\textbf{196.9} & 0.98$\\times$ & 1.00$\\times$ \\\\"
+    }
+   ],
+   "input_id": "P8d47bd705c",
+   "patch": "patches/2610.02658v1/numeric.diff",
+   "patch_sha256": "99cb190352afd4bd7b7fe043939b8cb05125c715e2a049fd98534e85478cc0f3"
+  }
+ }
+}

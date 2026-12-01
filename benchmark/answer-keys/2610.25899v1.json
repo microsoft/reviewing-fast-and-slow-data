@@ -1,0 +1,66 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.25899v1",
+ "title": "SWE-Residual: Evaluating Starting-State Robustness of Coding Agents",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "main_camera_ready.tex",
+   "point": "SWE-Residual covers 90 of 113 DeepSWE tasks and 21 of 89 Terminal-Bench tasks, where the median predecessor run takes 134 steps on DeepSWE and 24 on Terminal-Bench, and the median DeepSWE Residual State already passes 98.4% of verifier tests (with 53.3% having 1--3 tests failing).",
+   "original": "SWE-Residual covers 90 of DeepSWE's 113 tasks, spanning 74 repositories and five programming languages, and 21 of Terminal-Bench's 89 tasks, spanning nine task categories. The retained states reflect substantial prior attempts: the median predecessor run takes 134 agent steps on DeepSWE and 24 on Terminal-Bench, and DeepSWE states change a median of nine files. On Terminal-Bench, the inherited work extends beyond files: retained states include installed software, a compiled application, and running QEMU instances that the evaluated agent must work around or build on. Many states are close to passing: on DeepSWE, the median state passes 98.4\\% of the verifier's tests and 53.3\\% of states have only one to three tests still failing, yet every retained state fails overall. Appendix~\\ref{app:stats} gives further statistics.",
+   "modified": "SWE-Residual covers 90 of DeepSWE's 113 tasks, spanning 74 repositories and five programming languages, and 21 of Terminal-Bench's 89 tasks, spanning nine task categories. The retained states reflect substantial prior attempts: the median predecessor run takes 134 agent steps on DeepSWE and 24 on Terminal-Bench, and DeepSWE states change a median of nine files. On Terminal-Bench, the inherited work extends beyond files: retained states include installed software, a compiled application, and running QEMU instances that the evaluated agent must work around or build on. Many states are close to passing: on DeepSWE, the median state fails 98.4\\% of the verifier's tests and 53.3\\% of states have only one to three tests still failing, yet every retained state fails overall. Appendix~\\ref{app:stats} gives further statistics.",
+   "cross_refs": [
+    {
+     "where": "Section 1 (Introduction)",
+     "quote": "on DeepSWE the median Residual State already passes 98.4\\% of the hidden tests"
+    },
+    {
+     "where": "Table 2",
+     "quote": "Source benchmark tasks & 113 & 89 \\\\ Source tasks covered & 90 & 21 \\\\"
+    },
+    {
+     "where": "Table 2",
+     "quote": "Prior-attempt length (steps) & 134 & 24 \\\\"
+    },
+    {
+     "where": "Table 2",
+     "quote": "Test pass rate (mean / median, \\%) & 91.6 / 98.4 & 47.6 / 60.0 \\\\ States with 1--3 tests still failing & 88 (53.3\\%) & 33 (100\\%) \\\\"
+    },
+    {
+     "where": "Appendix A (Benchmark Statistics)",
+     "quote": "SWE-Residual covers 90 of DeepSWE's 113 tasks and 21 of Terminal-Bench's 89 tasks."
+    }
+   ],
+   "input_id": "P46af5a8d70",
+   "patch": "patches/2610.25899v1/contradiction.diff",
+   "patch_sha256": "101b808b94978de65830230a48e6d3359fc1d71ac289fa806d8bd50c7d8fb09a"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "main_camera_ready.tex",
+   "point": "On DeepSWE, 58.9% to 88.2% of failed continuations end with the exact same failing verifier tests as the starting Residual State, and agents pass 72.8% to 88.4% of initially failing tests from a Clean Start compared to only 14.4% to 47.7% from the Residual State.",
+   "original": "\\paragraph{Inherited failures survive, although agents can fix them.}\nIn 58.9\\% to 88.2\\% of failed continuations, exactly the same verifier tests\nfail at the end as at the start. Across failed continuations, agents repair {10.4}\\% to {20.1}\\% of the\ninitially failing tests and break almost none of the passing ones. These\ntests are not beyond the agents: on the same tasks, the same agent passes\n{72.8}\\% to {88.4}\\% of them from a Clean Start, against 14.4\\% to 47.7\\% from\nthe Residual State. The tests become hard only once a failing version of the\nwork is present.",
+   "modified": "\\paragraph{Inherited failures survive, although agents can fix them.}\nIn 61.4\\% to 88.2\\% of failed continuations, exactly the same verifier tests\nfail at the end as at the start. Across failed continuations, agents repair {10.4}\\% to {20.1}\\% of the\ninitially failing tests and break almost none of the passing ones. These\ntests are not beyond the agents: on the same tasks, the same agent passes\n{72.8}\\% to {88.4}\\% of them from a Clean Start, against 14.4\\% to 47.7\\% from\nthe Residual State. The tests become hard only once a failing version of the\nwork is present.",
+   "cross_refs": [
+    {
+     "where": "Abstract",
+     "quote": "On DeepSWE, in 58.9--88.2\\% of failed runs, they submit with exactly the same tests failing, although they pass most of these tests from a Clean Start."
+    },
+    {
+     "where": "Section 1 (Introduction)",
+     "quote": "In 58.9--88.2\\% of failed continuations on DeepSWE, exactly the same tests fail at the end as at the start, even though the same agent passes most of these tests from a Clean Start."
+    },
+    {
+     "where": "Table 4 (tab:acceptance)",
+     "quote": "GLM-5.3-Flash & 53.5 & 78.9 & 87.3 & 23.4 & 95.7 & 40.5 & \\phantom{0}6.7 & {0.57} \\\\ Gemini-3.8-Flash & 52.2 & 76.8 & 88.4 & 27.5 & 97.2 & 43.5 & \\phantom{0}9.4 & {0.70} \\\\ Kimi-K2.8-Preview & 44.8 & 88.2 & 77.6 & 14.4 & 98.6 & 45.7 & 8.1 & 0.56 \\\\ GPT-6-Sol & 32.0 & 58.9 & 84.1 & 47.7 & 91.1 & 41.2 & 15.0 & 1.02 \\\\ Qwen-3.8-Flash & 20.6 & 72.0 & 72.8 & 39.1 & 86.4 & 47.9 & 14.6 & {0.84}"
+    }
+   ],
+   "input_id": "P41fbcd8e66",
+   "patch": "patches/2610.25899v1/numeric.diff",
+   "patch_sha256": "49623d436bcc5731bf2e2e405ea3e6a7238a56c36ea4b8a9127ffbb92f590c03"
+  }
+ }
+}

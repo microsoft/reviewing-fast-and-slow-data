@@ -1,0 +1,11 @@
+--- a/sections/analysis.tex
++++ b/sections/analysis.tex
+@@ -160,7 +160,7 @@
+ where $\mathrm{TV}_t$, $\epsilon_t$, and $I_t$ are uniform upper bounds over prefixes. The proof is provided in Appendix~\ref{app:proof_eta_mixing_deviation}.
+ \end{proposition}
+ 
+-Proposition~\ref{prop:eta_mixing_deviation} demonstrates that the performance degradation introduced by a relaxed verifier can be mitigated by reducing $\eta_t \mathrm{TV}_t + \epsilon_t$. Importantly, we find that $\epsilon_t$ is typically zero, and even when non-zero, it is negligible compared to the dominant term $\eta_t \mathrm{TV}_t$. For instance, under the STEP schedule, $\epsilon_t = 0$ because $\eta_t \in \{0, 1\}$; similarly, in LossySD, $\epsilon_t = 0$ because $R_t = R_t^{\mathrm{sd}}$. For cases where $\epsilon_t \neq 0$, we evaluate its magnitude relative to $\eta_t \mathrm{TV}_t$ in Table~\ref{tab:epsilon_magnitude}. The ratio of $\epsilon_t$ to $\eta_t \mathrm{TV}_t$ ranges from $0\%$ to $2.55\%$, averaging only $0.52\%$. This indicates that the bound is dominated by $\eta_t \mathrm{TV}_t$ and thus scales approximately linearly with $\eta_t$. We observe a consistent empirical trend in Figure~\ref{fig:eta_mitigation}.
++Proposition~\ref{prop:eta_mixing_deviation} demonstrates that the performance degradation introduced by a relaxed verifier can be mitigated by reducing $\eta_t \mathrm{TV}_t + \epsilon_t$. Importantly, we find that $\epsilon_t$ is typically zero, and even when non-zero, it is not negligible compared to the dominant term $\eta_t \mathrm{TV}_t$. For instance, under the STEP schedule, $\epsilon_t = 0$ because $\eta_t \in \{0, 1\}$; similarly, in LossySD, $\epsilon_t = 0$ because $R_t = R_t^{\mathrm{sd}}$. For cases where $\epsilon_t \neq 0$, we evaluate its magnitude relative to $\eta_t \mathrm{TV}_t$ in Table~\ref{tab:epsilon_magnitude}. The ratio of $\epsilon_t$ to $\eta_t \mathrm{TV}_t$ ranges from $0\%$ to $2.55\%$, averaging only $0.52\%$. This indicates that the bound is dominated by $\eta_t \mathrm{TV}_t$ and thus scales approximately linearly with $\eta_t$. We observe a consistent empirical trend in Figure~\ref{fig:eta_mitigation}.
+ 
+ \input{tables/epsilon_magnitude}
+ 

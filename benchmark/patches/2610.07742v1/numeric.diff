@@ -1,0 +1,7 @@
+--- a/sections/conclusion.tex
++++ b/sections/conclusion.tex
+@@ -1,3 +1,3 @@
+ \section{Conclusion}
+ \sysname demonstrates that decoupling algebraic transformation and operator scheduling is key to enabling better ML kernel optimizations. It allows compilers to optimize and produce high-performance kernels within reasonable time.
+-Its algebraic transformation works on graphs with symbolic tensor shapes and reducibility-pruned search space in order to scale enumeration-based search. Its operator scheduling performs iterative tiling and horizontal fusion to fuse across reduction operators and reduce SMEM usage. Our evaluation shows that \sysname reduces compilation time by $5.9\times$ on average compared to the joint-search compiler, \Mirage, while generating kernels up to $2.8\times$ faster than the best baseline.
++Its algebraic transformation works on graphs with symbolic tensor shapes and reducibility-pruned search space in order to scale enumeration-based search. Its operator scheduling performs iterative tiling and horizontal fusion to fuse across reduction operators and reduce SMEM usage. Our evaluation shows that \sysname reduces compilation time by $6.4\times$ on average compared to the joint-search compiler, \Mirage, while generating kernels up to $2.8\times$ faster than the best baseline.

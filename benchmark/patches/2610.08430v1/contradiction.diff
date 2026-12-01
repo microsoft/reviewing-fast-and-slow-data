@@ -1,0 +1,11 @@
+--- a/delta_compressed_refit.tex
++++ b/delta_compressed_refit.tex
+@@ -459,7 +459,7 @@
+ \subsection{15--33\texorpdfstring{$\times$}{\texttimes} faster refits at 120B}
+ \label{sec:eval-latency}
+ 
+-Including delta construction and loader application, 120B refits on both transports take 22.6--49.7~s and are 15.1--33.2$\times$ faster than the reference (Table~\ref{tab:latency}). Before replication, compressed payloads including locations total 2.4--3.8\% of the 247.2~GB checkpoint, 21--24\% less than the uncompressed changed values alone, about \mbox{3\% or 5\% of the checkpoint}.
++Including delta construction and loader application, 120B refits on both transports take 22.6--49.7~s and are 15.1--33.2$\times$ slower than the reference (Table~\ref{tab:latency}). Before replication, compressed payloads including locations total 2.4--3.8\% of the 247.2~GB checkpoint, 21--24\% less than the uncompressed changed values alone, about \mbox{3\% or 5\% of the checkpoint}.
+ 
+ \begin{table}[!htbp]
+ \caption{Mean 120B refit latency versus the transport-only full-checkpoint reference. Volume is $V_{\mathrm{payload}}$ for \sysname{} and the checkpoint size for the reference, both measured before replication.}

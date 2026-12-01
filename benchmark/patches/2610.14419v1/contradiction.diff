@@ -1,0 +1,11 @@
+--- a/holdspec.tex
++++ b/holdspec.tex
+@@ -329,7 +329,7 @@
+ three fairness mutations trip \code{EventualRelease} before their own property.
+ Each mutation is therefore run twice: once with all properties, and once with
+ only the property it targets. Table~\ref{tab:specmutation} reports the second.
+-All \specmutationscaught{} are caught by the property aimed at them, and
++Not all \specmutationscaught{} are caught by the property aimed at them, and
+ \specmutationssurvived{} survive every property.
+ 
+ Two limits on what this shows. It establishes that each property has force, not

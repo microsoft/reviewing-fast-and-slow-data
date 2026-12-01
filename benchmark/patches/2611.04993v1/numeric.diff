@@ -1,0 +1,11 @@
+--- a/SCE-clean.tex
++++ b/SCE-clean.tex
+@@ -1577,7 +1577,7 @@
+ \longrightarrow^{*} \code{One} \mrg 2
+ \end{gathered}
+ \]}
+-Under $\unit \mrg \lrec{\code{x}}{1}$, the box runs the sandboxed client \code{Inc}, so its body can access only the selected import. The body evaluates to $2$, and the link to $\code{One} \mrg 2$.
++Under $\unit \mrg \lrec{\code{x}}{1}$, the box runs the sandboxed client \code{Inc}, so its body can access only the selected import. The body evaluates to $1$, and the link to $\code{One} \mrg 1$.
+ 
+ The link above selected \code{x} from \code{One}. Label selection $\selj{v}{l}{v'}$ searches both sides of a merge and looks through structures (\ruleref{Sel-MrgL}, \ruleref{Sel-MrgR}, \ruleref{Sel-Str}). When the type of $v$ contains $l$, only one side has $l$, so selection is unique, which makes well-typed evaluation deterministic (Theorem~\ref{thm:determinism}).
+ 

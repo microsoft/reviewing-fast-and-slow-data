@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -443,7 +443,7 @@
+ Table~\ref{tab:adversarial} reports the measured events across the three categories of boundary tests.
+ In evaluating \emph{refusal before consumption}, admission in the first two cases refuses the request and issues no grant; subsequent ungranted gateway calls request evidence without claiming authority. For post-admission substitution, legitimate authority is issued but changed parameters fail exact binding. Modified signature payloads and other-audience envelopes are also refused before claim, and direct calls without authority produce no effects.
+ 
+-Under \emph{conservation under contention and uncertainty}, the 32-call gateway race produces one claim, broker exchange, dispatch, commit, and successful response, accompanied by 31 refusals of consumed authority. In the lost-response case, the mock commits once then returns HTTP~503; the gateway retains Unknown, and the second call with a changed request identifier is refused. While the mock observer knows a commit occurred, the gateway cannot establish that outcome from the response. Preserving consumption prevents this gap from becoming new authority, without premature reconciliation.
++Under \emph{conservation under contention and uncertainty}, the 64-call gateway race produces one claim, broker exchange, dispatch, commit, and successful response, accompanied by 63 refusals of consumed authority. In the lost-response case, the mock commits once then returns HTTP~503; the gateway retains Unknown, and the second call with a changed request identifier is refused. While the mock observer knows a commit occurred, the gateway cannot establish that outcome from the response. Preserving consumption prevents this gap from becoming new authority, without premature reconciliation.
+ 
+ \begingroup
+ \widowpenalty=10000

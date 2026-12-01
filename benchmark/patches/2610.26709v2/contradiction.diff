@@ -1,0 +1,11 @@
+--- a/sections/06eval.tex
++++ b/sections/06eval.tex
+@@ -193,7 +193,7 @@
+ \subsection{End-to-end Latency}\label{subsec:eval-latency}
+ 
+ We next report end-to-end latency, and \TAB\ref{tab:tail-latency} shows the mean, p50, p95, and p99 latency for each method. 
+-\sys achieves the lowest latency across all four percentiles. 
++\sys achieves the highest latency across all four percentiles. 
+ Its mean of 126s is 2.3$\times$ lower than the nearest competitors, which are Snape (297s) and Burst-HADS (290s). 
+ The latency difference is especially large at the tail.
+ At p95, \sys achieves 245s, compared to 704s for Snape, 635s for MScheduler, and 1310s for Burst-HADS. 

@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -306,7 +306,7 @@
+ \end{figure}
+ 
+ \subsection{What drives the answer}
+-We estimate Sobol' indices \citep{sobol2001,saltelli2010} with Saltelli sampling, Jansen estimators \citep{jansen1999} and a scrambled Sobol' sequence ($N=4096$, $36{,}864$ model runs per asset, 300 bootstrap resamples) on $\log_{10}\CoD_q$. First-order shares, and total-order within $0.02$ of them everywhere, show that the model is nearly additive in log space. Loss $V$ and turnover $\tau$ together explain 91\%, 79\%, 89\% and 73\% of the variance for the key assets of MOSIP, Fineract, OpenMRS and Online Boutique; the CRQC median year explains 3--17\%, the discount 1--5\%, and lifetime, recordable share and hazard under 10\% each. For assets with 30--50-year lifetimes the arrival date barely matters because $F(L)$ has saturated near one. Because $V$ and $\tau$ enter multiplicatively and their assumed ranges are similar, they share the variance by construction; the shares depend on the ranges chosen.
++We estimate Sobol' indices \citep{sobol2001,saltelli2010} with Saltelli sampling, Jansen estimators \citep{jansen1999} and a scrambled Sobol' sequence ($N=4096$, $36{,}864$ model runs per asset, 300 bootstrap resamples) on $\log_{10}\CoD_q$. First-order shares, and total-order within $0.02$ of them everywhere, show that the model is nearly additive in log space. Loss $V$ and turnover $\tau$ together explain 3--17\% of the variance for the key assets of MOSIP, Fineract, OpenMRS and Online Boutique; the CRQC median year explains 73--91\%, the discount 1--5\%, and lifetime, recordable share and hazard under 10\% each. For assets with 30--50-year lifetimes the arrival date barely matters because $F(L)$ has saturated near one. Because $V$ and $\tau$ enter multiplicatively and their assumed ranges are similar, they share the variance by construction; the shares depend on the ranges chosen.
+ 
+ \begin{figure}[ht]
+ \centering

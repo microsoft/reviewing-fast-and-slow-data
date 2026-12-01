@@ -1,0 +1,54 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.09730v2",
+ "title": "Trust a Few: The Weakest Assumptions a Protocol Needs",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "main.tex",
+   "point": "The weakest trust is the set of minimal hitting sets of all minimal attacks, is unique once either/or assumptions are allowed, and reduces to a single weakest trust without disjunction exactly when every minimal attack has a single stopping assumption.",
+   "original": "\\paragraph{The answer.}\nCall a run of the protocol that violates the goal an \\emph{attack}, and\ncall the assumptions that would rule out an attack its \\emph{stopping\nset}. The \\emph{minimal attacks} are those whose stopping sets contain no\nother attack's stopping set. The least a protocol must trust to meet a goal\nis exactly the set of minimal ways to stop all of its minimal attacks: the\nsmallest trusts that contain a member of every minimal attack's stopping\nset. There may be several, none weaker than another. The answer is unique\nonce \\emph{either/or} assumptions, such as ``$k_1$ or $k_2$ is\nuncompromised'', are allowed. A protocol verifier can compute it. There is\na single weakest trust, with no either/or, exactly when every minimal\nattack is stopped by one assumption. The weakest trust and the minimal\nattacks determine each other, by a classical result of Edmonds and\nFulkerson and of Isbell \\cite{edmonds,isbell}. Section~\\ref{sec:example}\nworks all of this out by hand on a signed challenge-response. The same\nexample refutes the informal criterion for uniqueness, which leaves out the\nword ``minimal''.",
+   "modified": "\\paragraph{The answer.}\nCall a run of the protocol that violates the goal an \\emph{attack}, and\ncall the assumptions that would rule out an attack its \\emph{stopping\nset}. The \\emph{minimal attacks} are those whose stopping sets contain no\nother attack's stopping set. The least a protocol must trust to meet a goal\nis exactly the set of minimal ways to stop all of its minimal attacks: the\nsmallest trusts that contain a member of every minimal attack's stopping\nset. There may be several, none weaker than another. The answer is not unique\nonce \\emph{either/or} assumptions, such as ``$k_1$ or $k_2$ is\nuncompromised'', are allowed. A protocol verifier can compute it. There is\na single weakest trust, with no either/or, exactly when every minimal\nattack is stopped by one assumption. The weakest trust and the minimal\nattacks determine each other, by a classical result of Edmonds and\nFulkerson and of Isbell \\cite{edmonds,isbell}. Section~\\ref{sec:example}\nworks all of this out by hand on a signed challenge-response. The same\nexample refutes the informal criterion for uniqueness, which leaves out the\nword ``minimal''.",
+   "cross_refs": [
+    {
+     "where": "abstract",
+     "quote": "We show that the weakest trust is exactly the set of minimal hitting sets\nof all minimal attacks: the smallest sets of assumptions that contain a\nmember of every minimal attack's stopping set. Several such sets may\nexist, none weaker than another. The answer is unique when either/or\nassumptions are allowed. A single weakest trust exists exactly when every\nminimal attack has only one stopping assumption."
+    },
+    {
+     "where": "Section 6 (Weakest Trust from Minimal Attacks), Theorem 6.6",
+     "quote": "$|\\weakest(\\chi)| = 1$ if and only if every member of $\\attacks(\\chi)$ is\na singleton, in which case the unique weakest trust is\n$\\bigcup \\attacks(\\chi)$, one assumption per minimal attack."
+    },
+    {
+     "where": "Section 11 (Conclusion)",
+     "quote": "The weakest trust sufficient for a goal is exactly the set of minimal\nhitting sets of all minimal attacks, $\\weakest(\\chi) =\n\\blocker(\\attacks(\\chi))$. The answer is unique when either/or hypotheses\nover trust atoms are allowed. A single\nweakest trust exists exactly when every minimal attack has one stopping\nassumption."
+    }
+   ],
+   "input_id": "P00eb75b450",
+   "patch": "patches/2610.09730v2/contradiction.diff",
+   "patch_sha256": "edd0aa88460663a7e3214c582711f6beb17cd38977ebdb231f14a4713295803b"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "main.tex",
+   "point": "Across the 5 bounded-analyser rows, least witnesses meet the theoretical call bound N on all 5 rows, pruned witnesses meet it on 3 rows, and as-found witnesses on the signed challenge-response take 5 calls.",
+   "original": "When the oracle's witnesses have minimal stopping sets, the loop makes\nexactly $N = |\\attacks(\\chi)| + |\\weakest(\\chi)|$ calls, matching the\nbound of Theorem~\\ref{thm:cost}. Calls here are goal queries, and the\nreplay runs that compute stopping sets are counted separately. Otherwise,\nthe excess is the number of non-minimal stopping sets the oracle returned.\nTable~\\ref{tab:calls} gives the counts per row and witness mode. On the\nanalyser rows, least witnesses meet the bound on all\n\\numLNAnalyserLeastAtBound{} rows, and pruned witnesses meet it on\n\\numLNAnalyserPrunedAtBound{}. The exceptions are the two\nNeedham--Schroeder rows, where a pruned run still has a non-minimal\nstopping set that a later witness replaces. With witnesses as found, the\nsigned challenge-response takes \\numLSignedAsFound{} calls. The first attack\nthe search reaches there is the double forgery of Table~\\ref{tab:example},\nwith stopping set $\\{\\Non(sk_A), \\Non(sk_B)\\}$, which the forgery's\n$\\{\\Non(sk_A)\\}$ later replaces.",
+   "modified": "When the oracle's witnesses have minimal stopping sets, the loop makes\nexactly $N = |\\attacks(\\chi)| + |\\weakest(\\chi)|$ calls, matching the\nbound of Theorem~\\ref{thm:cost}. Calls here are goal queries, and the\nreplay runs that compute stopping sets are counted separately. Otherwise,\nthe excess is the number of non-minimal stopping sets the oracle returned.\nTable~\\ref{tab:calls} gives the counts per row and witness mode. On the\nanalyser rows, least witnesses meet the bound on all\n\\numLNAnalyserLeastAtBound{} rows, and pruned witnesses meet it on\n\\numLNAnalyserPrunedAtBound{}. The exceptions are the two\nNeedham--Schroeder rows, where a pruned run still has a non-minimal\nstopping set that a later witness replaces. With witnesses as found, the\nsigned challenge-response takes 6 calls. The first attack\nthe search reaches there is the double forgery of Table~\\ref{tab:example},\nwith stopping set $\\{\\Non(sk_A), \\Non(sk_B)\\}$, which the forgery's\n$\\{\\Non(sk_A)\\}$ later replaces.",
+   "cross_refs": [
+    {
+     "where": "Macro definitions (tables/long_numbers.tex)",
+     "quote": "\\newcommand{\\numLNAnalyserLeastAtBound}{5}\n\\newcommand{\\numLNAnalyserPrunedAtBound}{3} ... \\newcommand{\\numLSignedAsFound}{5}"
+    },
+    {
+     "where": "Table 4 (tab:calls)",
+     "quote": "signed CR & A & 3 & 5 & 3 & 3 & 6 ... \\quad two-key variant & A & 4 & 4 & 4 & 4 & 5 ... Needham--Schroeder & A & 1 & 2 & 2 & 1 & 2 ... \\quad with channels & A & 3 & 4 & 4 & 3 & 6 ... \\quad Lowe's fix & A & 2 & 2 & 2 & 2 & 3"
+    }
+   ],
+   "input_id": "P566fa11eaa",
+   "patch": "patches/2610.09730v2/numeric.diff",
+   "patch_sha256": "8bb9a0da4d4c7506b9c29d10f76cc7d5f66c4c7f5fcbc83ca6fb4f465db3e1fc"
+  }
+ }
+}

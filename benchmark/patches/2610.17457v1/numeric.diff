@@ -1,0 +1,11 @@
+--- a/sections/03_benchmark.tex
++++ b/sections/03_benchmark.tex
+@@ -1,7 +1,7 @@
+ \section{Benchmark Design and Construction}\label{sec:bench}\label{sec:partitions}
+ \input{figures/fig_benchmark_profile}
+ 
+-\bench{} contains 38,675 attack/control pairs (77,350 webpages), including 32,187 pairs built from injections observed on production webpages and 6,488 retained from BrowseSafe. We first describe the benchmark's scope and taxonomy (\Cref{sec:entries}), and then present the seven-stage construction pipeline used to collect, rewrite, render, validate, and split the data (\Cref{sec:pipeline}).
++\bench{} contains 38,675 attack/control pairs (77,350 webpages), including 31,452 pairs built from injections observed on production webpages and 6,488 retained from BrowseSafe. We first describe the benchmark's scope and taxonomy (\Cref{sec:entries}), and then present the seven-stage construction pipeline used to collect, rewrite, render, validate, and split the data (\Cref{sec:pipeline}).
+ 
+ \subsection{Scope and Taxonomy}\label{sec:entries}\label{sec:taxonomy}
+ 

@@ -1,0 +1,50 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.33088v1",
+ "title": "AnalogPortBench: Benchmarking LLMs on Analog Circuit Porting",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sections/5_Results.tex",
+   "point": "Only Opus 5.5 reliably recognizes infeasible T4 specifications (flagging 10–11 out of 12 with 0–2 false alarms), whereas other models either fail to flag infeasible tasks (such as GPT-6.1-sol flagging only 1–2/12) or generate high false alarms on feasible tasks.",
+   "original": "\\textbf{RQ3. Do LLMs recognize infeasible specifications?} This study is conducted on G1 circuits. As shown, Opus~5.5 performs best by flagging 10-11 of the 12 infeasible specifications with almost no false alarms. Haiku~5.5 and GPT-6-luna at low effort flag frequently but also produce false alarms on feasible tasks. \nIncreasing reasoning effort did not improve infeasibility detection, which is consistent with findings in~\\cite{kirichenko2025abstentionbench}.  Moreover, detection capability is not fully aligned with porting skill, since GPT-6.1-sol, the strongest GPT model, ports well but rarely flags an infeasible specification. It frequently returns designs that silently miss an unreachable limit.",
+   "modified": "\\textbf{RQ3. Do LLMs recognize infeasible specifications?} This study is conducted on G1 circuits. As shown, Opus~5.5 performs best by flagging 10-11 of the 12 infeasible specifications with high false alarms. Haiku~5.5 and GPT-6-luna at low effort flag frequently but also produce false alarms on feasible tasks. \nIncreasing reasoning effort did not improve infeasibility detection, which is consistent with findings in~\\cite{kirichenko2025abstentionbench}.  Moreover, detection capability is not fully aligned with porting skill, since GPT-6.1-sol, the strongest GPT model, ports well but rarely flags an infeasible specification. It frequently returns designs that silently miss an unreachable limit.",
+   "cross_refs": [
+    {
+     "where": "sections/abstract.tex",
+     "quote": "seldom recognize infeasible specifications"
+    },
+    {
+     "where": "sections/5_Results.tex (Table IV)",
+     "quote": "\\textcolor{mOpus}{\\rule{5pt}{5pt}}\\,Opus 5.5 & low & \\cellcolor{green!15}{87\\%} & 0 & 0 & \\cellcolor{green!15}{60\\%} & 0 & 0 & 0 & 0 & 0 & \\cellcolor{green!35}{11}/12~ & 2/150~ & -- & -- \\\\\n & medium & \\cellcolor{green!35}{93\\%} & \\cellcolor{green!35}{22\\%} & 0 & \\cellcolor{green!35}{73\\%} & 0 & \\cellcolor{green!35}{8\\%} & \\cellcolor{green!15}{15\\%} & 0 & 0 & \\cellcolor{green!15}{10}/12~ & \\cellcolor{green!35}{0/150}~"
+    },
+    {
+     "where": "sections/6_Conclusion.tex",
+     "quote": "only one model reliably recognizes infeasible specifications."
+    }
+   ],
+   "input_id": "P8c02244fcb",
+   "patch": "patches/2610.33088v1/contradiction.diff",
+   "patch_sha256": "351f39ed2df32824cb2af9787e31923d0f33c67625528e9e63faf1d5b9d1a824"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sections/2_Related_work.tex",
+   "point": "Among prior benchmarks, AnalogCoder uses 24 circuits, AMS-SizingBench uses 24 circuits, and AmpAgent uses 7 circuits.",
+   "original": "\\noindent \\textbf{Porting.} Porting moves a working analog block to a new process node, often with a lower supply, while keeping its specifications. The designer re-sizes and re-biases each transistor, and changes the topology when the stack no longer fits the headroom.\nMost LLM analog benchmarks evaluate designs within a single process (Table~\\ref{tab:related}). AnalogCoder uses 24 circuits with simple transistor models, AMS-SizingBench uses 24 SKY130 circuits, and AmpAgent uses seven amplifiers in a 0.18\\,\\textmu m node. EEsizer is the only agent that moves a design across nodes, re-targeting a 20-transistor op-amp from 180\\,nm to 90\\,nm. However, all of them keep the circuit topology fixed, and none of them test whether a specification is feasible.",
+   "modified": "\\noindent \\textbf{Porting.} Porting moves a working analog block to a new process node, often with a lower supply, while keeping its specifications. The designer re-sizes and re-biases each transistor, and changes the topology when the stack no longer fits the headroom.\nMost LLM analog benchmarks evaluate designs within a single process (Table~\\ref{tab:related}). AnalogCoder uses 24 circuits with simple transistor models, AMS-SizingBench uses 18 SKY130 circuits, and AmpAgent uses seven amplifiers in a 0.18\\,\\textmu m node. EEsizer is the only agent that moves a design across nodes, re-targeting a 20-transistor op-amp from 180\\,nm to 90\\,nm. However, all of them keep the circuit topology fixed, and none of them test whether a specification is feasible.",
+   "cross_refs": [
+    {
+     "where": "sections/2_Related_work.tex, Table I (tab:related)",
+     "quote": "Circuits/tasks      & 24/24  & 7/7    & 8/15   & 24/24  & \\textbf{10/54} \\\\"
+    }
+   ],
+   "input_id": "P506ee5e15d",
+   "patch": "patches/2610.33088v1/numeric.diff",
+   "patch_sha256": "9ec3076c3b52b6e88f31133944612428f31a308d8d4429c235a86797e3be3d78"
+  }
+ }
+}

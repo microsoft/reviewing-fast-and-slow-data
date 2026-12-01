@@ -1,0 +1,54 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2611.04993v1",
+ "title": "Linking as Evaluation: Correct Separate Compilation via First-Class Environments",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "SCE-clean.tex",
+   "point": "A sandboxed functor elaborates to a boxed lambda abstraction under the empty environment and ignores the ambient typing context, ensuring it elaborates to the same closed core term in every context.",
+   "original": "Elaboration removes structure wrappers (\\ruleref{Elab-Str}) and maps\nmodule closures and applications to their core counterparts\n(\\ruleref{Elab-MClos}, \\ruleref{Elab-MApp}).\nAn open functor elaborates to a lambda abstraction that captures the\nambient environment (\\rulerefx{Elab-Fun-op}{Elab-Fun$_\\open$}).\nA sandboxed functor elaborates to the boxed abstraction\n$\\unit \\triangleright (\\lambda \\elab{A}.\\; e')$\n(\\rulerefx{Elab-Fun-sb}{Elab-Fun$_\\sandbox$}). The box makes the\nabstraction capture the empty environment.\nRule \\rulerefx{Elab-Fun-sb}{Elab-Fun$_\\sandbox$} ignores the ambient\ncontext, so a sandboxed functor elaborates the same way wherever it\noccurs. A sandboxed client therefore compiles once and links in any\ncontext:",
+   "modified": "Elaboration removes structure wrappers (\\ruleref{Elab-Str}) and maps\nmodule closures and applications to their core counterparts\n(\\ruleref{Elab-MClos}, \\ruleref{Elab-MApp}).\nAn open functor elaborates to a lambda abstraction that captures the\nambient environment (\\rulerefx{Elab-Fun-op}{Elab-Fun$_\\open$}).\nA sandboxed functor elaborates to the boxed abstraction\n$\\unit \\triangleright (\\lambda \\elab{A}.\\; e')$\n(\\rulerefx{Elab-Fun-sb}{Elab-Fun$_\\sandbox$}). The box makes the\nabstraction capture the empty environment.\nRule \\rulerefx{Elab-Fun-sb}{Elab-Fun$_\\sandbox$} depends on the ambient\ncontext, so a sandboxed functor elaborates the same way wherever it\noccurs. A sandboxed client therefore compiles once and links in any\ncontext:",
+   "cross_refs": [
+    {
+     "where": "Introduction (Section 1)",
+     "quote": "Sandboxing restricts a module to its declared import: it cannot access\nthe scope where it is written and compiles to the same term wherever\nit appears."
+    },
+    {
+     "where": "Table 1 (tab:cardelli)",
+     "quote": "Compiled modules     & Open fragments        & Closed terms"
+    },
+    {
+     "where": "Figure 9 (fig:linking-properties)",
+     "quote": "A sandboxed functor\n$f = \\mfunctor{\\sandbox}{A}{e}$ has the same type and elaborates\nto the same core term in every context."
+    }
+   ],
+   "input_id": "Pffa6ab4bf3",
+   "patch": "patches/2611.04993v1/contradiction.diff",
+   "patch_sha256": "75ea52bf6c6180364914e7f19aa503b15802ada9650902f165b23927367eefe4"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "SCE-clean.tex",
+   "point": "When linking the provider One (where x = 1) with the sandboxed client Inc (which computes x + 1), the client body evaluates to 2 and the full link expression evaluates to One ; 2.",
+   "original": "Under $\\unit \\mrg \\lrec{\\code{x}}{1}$, the box runs the sandboxed client \\code{Inc}, so its body can access only the selected import. The body evaluates to $2$, and the link to $\\code{One} \\mrg 2$.",
+   "modified": "Under $\\unit \\mrg \\lrec{\\code{x}}{1}$, the box runs the sandboxed client \\code{Inc}, so its body can access only the selected import. The body evaluates to $1$, and the link to $\\code{One} \\mrg 1$.",
+   "cross_refs": [
+    {
+     "where": "Section 3.3 (Environments in reduction display equation)",
+     "quote": "\\code{One} = \\mstruct{\\lrec{\\code{x}}{1}},\n\\qquad\n\\code{Inc} = \\mfunctor{\\sandbox}{\\rcd{\\code{x}}{\\Int}}{(\\underline{\\code{x}} + 1)}"
+    },
+    {
+     "where": "Section 3.3 (Environments in reduction step trace)",
+     "quote": "\\SMStep{\\unit}{\\mlink{\\code{One}}{\\code{Inc}}}\n  {\\code{One} \\mrg ((\\unit \\mrg \\lrec{\\code{x}}{1}) \\triangleright (\\underline{\\code{x}} + 1))}\n\\longrightarrow^{*} \\code{One} \\mrg 2"
+    }
+   ],
+   "input_id": "P1b5c5ab423",
+   "patch": "patches/2611.04993v1/numeric.diff",
+   "patch_sha256": "c926bab6acd2e8e11999101e899b86e62981a27547afc8077e25fbe00b179909"
+  }
+ }
+}

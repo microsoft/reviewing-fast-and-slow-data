@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -356,7 +356,7 @@
+ 
+ \subsubsection{Overall Impact of Prompts on All the LLMs under Study}
+ 
+-Several models exhibited substantial negative relative changes in energy consumption compared with the baseline prompt. \mbox{Granite-4.0-H-Small} showed a relative change of up to $-50\%$ with Prompt 20, followed by Prompt 11 ($-47\%$) and Prompt 4 ($-42\%$). For \mbox{Claude 4.5 Haiku}, Prompt 21 resulted in a relative change of $-39\%$, followed by Prompt 20 ($-38\%$), Prompt 13 ($-37\%$), and Prompt 11 ($-25\%$). \mbox{MiniMax M3} exhibited relative changes ranging from $-17\%$ to $-28\%$, with Prompt 13 producing the largest decrease ($-28\%$).
++Several models exhibited substantial negative relative changes in energy consumption compared with the baseline prompt. \mbox{Granite-4.0-H-Small} showed a relative change of up to $-50\%$ with Prompt 20, followed by Prompt 11 ($-47\%$) and Prompt 4 ($-42\%$). For \mbox{Claude 4.5 Haiku}, Prompt 21 resulted in a relative change of $-39\%$, followed by Prompt 20 ($-38\%$), Prompt 13 ($-37\%$), and Prompt 11 ($-25\%$). \mbox{MiniMax M3} exhibited relative changes ranging from $-17\%$ to $-28\%$, with Prompt 13 producing the smallest decrease ($-17\%$).
+ 
+ The remaining models exhibited comparatively smaller reductions. For \mbox{Gemini 3.8 Flash}, Prompts 20 and 21 each resulted in a $-11\%$ relative change, followed by Prompt 13 at $-10\%$. \mbox{Gemma 4 26B A4B IT} showed a $-8\%$ relative change with Prompts 21 and 13, and $-7\%$ with Prompt 20. For \mbox{GPT-5.6 Terra}, Prompts 4, 12, and 20 each resulted in a $-5\%$ relative change. For GPT-OSS-120B, Prompts 21 and 10 resulted in relative changes of $-11\%$ and $-9\%$, respectively. \mbox{Kimi K2.7 Code} exhibited relative changes of $-8\%$ and $-7\%$ with Prompts 10 and 20, respectively. For \mbox{Muse Glimmer 30B}, Prompts 13, 21, and 20 each resulted in a $-10\%$ relative change. Similarly, Qwen3-Coder-480B-A35B-Instruct exhibited relative changes of $-10\%$, $-8\%$, and $-7\%$ with Prompts 21, 11, and 12, respectively.
+ 

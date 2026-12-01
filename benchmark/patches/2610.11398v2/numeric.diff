@@ -1,0 +1,10 @@
+--- a/sections/5_hardware_implementation.tex
++++ b/sections/5_hardware_implementation.tex
+@@ -3,6 +3,6 @@
+ To enable \X{}, two key components must be added to the memory controller: the Preventive Refresh Operation Queue (PROQ) and the Request Age Counter (RAC). The PROQ keeps track of outstanding Preventive Refresh Operations (PROs), while the RAC tracks the request ordering for the PROs in the PROQ and the requests in the memory controller's request queue. 
+ 
+ \leavevmode{For a memory controller with a 32-entry request queue \X{} can be implemented as follows.}
+-Each entry of the PROQ stores the 24-bit address of the PRO along with 6 bits of ordering metadata for the request ordering given by the RAC. The total storage required by the PROQ is 120 bytes. For a 32-entry PROQ, we require a 64-entry RAC (which gives the ordering for 32 PROs in the PROQ and a 32-entry request queue). Two byte-sized pointers indicate the head and tail (oldest and youngest) entries of the RAC. Overall, the RAC requires a total of 50 bytes. The total storage required by \X{} constitutes only 170 bytes.
++Each entry of the PROQ stores the 24-bit address of the PRO along with 6 bits of ordering metadata for the request ordering given by the RAC. The total storage required by the PROQ is 120 bytes. For a 32-entry PROQ, we require a 64-entry RAC (which gives the ordering for 32 PROs in the PROQ and a 32-entry request queue). Two byte-sized pointers indicate the head and tail (oldest and youngest) entries of the RAC. Overall, the RAC requires a total of 66 bytes. The total storage required by \X{} constitutes only 186 bytes.
+ We implement the PROQ using a content-addressable memory (CAM) array, since PROQ is often queried by the memory request scheduler to identify the next request to schedule.
+ 

@@ -1,0 +1,11 @@
+--- a/ms.tex
++++ b/ms.tex
+@@ -175,7 +175,7 @@
+ 
+ \system turns this evidence into a cluster plan by alternating between language-model proposals and deterministic evaluation. For each job, the language model proposes candidate deployments from the causal graph, the cluster snapshot, the job's workload, and the matching mechanisms. The graph lets it focus on the decisions that affect the job's targets, so \system evaluates a few candidates per job instead of enumerating the space. Deterministic components predict each candidate's behavior with a profile-based performance model whose error is tracked against observed outcomes, score it against the job's weighted objectives, and compose candidates into a cluster-wide plan. The plan score balances serving value, the value of testing uncertain relationships, SLO risk under prediction error, and reconfiguration cost, subject to shared capacity. Because candidates for all jobs compete within one plan, this score exposes the opportunity costs that per-job optimization misses. Only deployment evidence updates causal confidence, and the language model only proposes and cannot override measured evidence or cluster constraints.
+ 
+-We evaluate \system on a real 104-GPU cluster spanning three regions and on simulated 400- and 800-GPU clusters, all heterogeneous, against nine baselines including the approaches above (three on the real cluster). Against the strongest baseline, \system delivers $1.18\times$ the goodput at 20\% lower \$/token on the real cluster and 45\% more goodput at 31\% lower \$/token in the 3-hour simulation. Ablations show that these gains come mainly from the structure around the language model rather than from the model itself.
++We evaluate \system on a real 104-GPU cluster spanning three regions and on simulated 400- and 800-GPU clusters, all heterogeneous, against nine baselines including the approaches above (three on the real cluster). Against the strongest baseline, \system delivers $1.28\times$ the goodput at 20\% lower \$/token on the real cluster and 45\% more goodput at 31\% lower \$/token in the 3-hour simulation. Ablations show that these gains come mainly from the structure around the language model rather than from the model itself.
+ 
+ This paper makes the following three contributions.
+ \begin{itemize}

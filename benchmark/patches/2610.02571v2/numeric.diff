@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -498,7 +498,7 @@
+ \subsection{Overall Impact of 8 Energy-Efficient Prompting Strategies For Python and C++ Code Generation}
+ To summarize the impact of the selected prompting strategies on Python and C++ code generation, we aggregate the energy consumption of code generated using each strategy across the respective datasets and all models under study, and calculate the relative change in energy consumption with respect to the baseline prompt. Overall, the selected prompting strategies resulted in negative relative changes in energy consumption for both Python and C++ code generation, indicating lower energy consumption compared with the baseline.
+ 
+-For Python code generation, Prompt 20 resulted in the largest reduction, with a relative change of $-25\%$, followed by Prompt 11 ($-22\%$), Prompt 4 ($-21\%$), and Prompt 21 ($-20\%$). Prompts 13 and 18 each resulted in a $-14\%$ relative change, while Prompts 10 and 12 resulted in $-11\%$ and $-9\%$, respectively.
++For Python code generation, Prompt 20 resulted in the largest reduction, with a relative change of $-28\%$, followed by Prompt 11 ($-22\%$), Prompt 4 ($-21\%$), and Prompt 21 ($-20\%$). Prompts 13 and 18 each resulted in a $-14\%$ relative change, while Prompts 10 and 12 resulted in $-11\%$ and $-9\%$, respectively.
+ 
+ For C++ code generation, Prompt 13 resulted in the largest reduction, with a relative change of $-17\%$, followed by Prompts 10, 18, and 4, each with a $-16\%$ relative change. Prompt 12 resulted in $-15\%$, while Prompts 21 and 11 resulted in $-12\%$ and $-9\%$, respectively. In contrast, Prompt 20 resulted in only a $-1\%$ relative change in energy consumption.
+ The visual summary for the above results can be seen in Figure~\ref{fig:python_cpp_overall_prompts_impact}.

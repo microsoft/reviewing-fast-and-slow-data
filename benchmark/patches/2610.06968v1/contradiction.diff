@@ -1,0 +1,11 @@
+--- a/rq2.tex
++++ b/rq2.tex
+@@ -84,7 +84,7 @@
+ generation budget filtering candidates that match previously identified
+ bug-triggering patterns. Despite executing fewer tests, \toolName{} achieves
+ comparable coverage to \toolName{}$^-$ in all three compiler platforms,
+-indicating that the throughput reduction does not translate into a measurable
++indicating that the throughput reduction translates into a measurable
+ coverage loss under the same time budget. The substantially lower throughput on TVM with CUDA is primarily due to the
+ higher compilation cost of the CUDA pipeline. As a result, \toolName{} 
+ processes substantially fewer candidate programs within the fixed 30-minute

@@ -1,0 +1,11 @@
+--- a/vulnbump.tex
++++ b/vulnbump.tex
+@@ -493,7 +493,7 @@
+ \end{tabular}}
+ \end{table}
+ 
+-\paragraph{\remy{} fails visibly.} It attempts the upgrades Claude Code often avoids, so half its failures (15 of 30) are code incompatibilities, 13 of them on major upgrades, such as Spring~6's move from \texttt{javax.*} to \texttt{jakarta.*}. It also sometimes upgrades more than needed: in two TypeScript repositories, a broad lockfile regeneration moved transitive type definitions beyond what the project's older compiler can parse (6 failures), and its only regression came from a caret range (\texttt{agenda@\textasciicircum4.0.0}) that floated to a new major version of the MongoDB driver.
++\paragraph{\remy{} fails visibly.} It attempts the upgrades Claude Code often avoids, so half its failures (15 of 30) are code incompatibilities, 13 of them on major upgrades, such as Spring~6's move from \texttt{javax.*} to \texttt{jakarta.*}. It also sometimes upgrades more than needed: in two TypeScript repositories, a broad lockfile regeneration moved transitive type definitions beyond what the project's older compiler can parse (8 failures), and its only regression came from a caret range (\texttt{agenda@\textasciicircum4.0.0}) that floated to a new major version of the MongoDB driver.
+ 
+ \paragraph{The \pmbump{} fails at every gate.} It always targets the recommended version but never repairs what the upgrade breaks: 54 of its 163 failures first fail at dependency resolution and 31 at the build or tests. In 75, the vulnerability stays reachable through another path, mostly in managed builds, where pinning only the named package leaves the rest of its BOM-managed family at old versions. The Snyk-advice-solvable split is therefore a lower bound on what mechanical upgrading can solve.
+ 

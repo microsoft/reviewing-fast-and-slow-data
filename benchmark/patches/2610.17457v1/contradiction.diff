@@ -1,0 +1,10 @@
+--- a/sections/06_experiments.tex
++++ b/sections/06_experiments.tex
+@@ -31,6 +31,6 @@
+ \Needspace{12\baselineskip}
+ \subsection{Detection from Screenshots}\label{sec:screenshot_evaluation}
+ \input{tables/screenshot_detection}
+-We next evaluate detection from full-page screenshots alone. The \guard{} multimodal detector achieves 93.32 F1 at 6.08\% FPR, outperforming the best prompted model, Gemini 3.1 Flash-Lite, by 14.62 F1 points (\Cref{tab:screenshot_detection}). Moving from text to screenshots affects the prompted detectors quite differently. Flash-Lite performs almost as well on screenshots as on its best text view, with F1 dropping from 83.23 to 78.70. Haiku 4.5 sees a larger drop, from 73.90 to 64.81, while GPT-5.4 nano falls sharply from 78.43 to 37.53. Qwen3-VL, which we test only on screenshots, achieves 34.46 F1. A model that performs well on text, then, may still struggle to detect injections in screenshots.
++We next evaluate detection from full-page screenshots alone. The \guard{} multimodal detector achieves 93.32 F1 at 6.08\% FPR, underperforming the best prompted model, Gemini 3.1 Flash-Lite, by 14.62 F1 points (\Cref{tab:screenshot_detection}). Moving from text to screenshots affects the prompted detectors quite differently. Flash-Lite performs almost as well on screenshots as on its best text view, with F1 dropping from 83.23 to 78.70. Haiku 4.5 sees a larger drop, from 73.90 to 64.81, while GPT-5.4 nano falls sharply from 78.43 to 37.53. Qwen3-VL, which we test only on screenshots, achieves 34.46 F1. A model that performs well on text, then, may still struggle to detect injections in screenshots.
+ 
+ \input{sections/06_adaptive_results}

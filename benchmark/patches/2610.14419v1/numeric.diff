@@ -1,0 +1,11 @@
+--- a/holdspec.tex
++++ b/holdspec.tex
+@@ -516,7 +516,7 @@
+ ran the identical suite through adapters.
+ 
+ Table~\ref{tab:http} reports it. All \httpconforming{} of \httpdeployments{}
+-deployments conform, and all \httpinjecteddetected{} of \httpinjected{} injected
++deployments conform, and 11 of \httpinjected{} injected
+ defects are detected through the network interface.
+ 
+ The value of this run was not the confirmation. It was the failures along the

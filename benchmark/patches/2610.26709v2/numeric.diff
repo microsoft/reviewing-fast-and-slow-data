@@ -1,0 +1,13 @@
+--- a/sections/06eval.tex
++++ b/sections/06eval.tex
+@@ -117,8 +117,8 @@
+ 
+ 
+ \sys outperforms all four baselines on both average success rate and cost per success. 
+-It achieves 89.03\% average success rate at only \$0.018 cost per success. 
+-The closest competitor, MScheduler, reaches 81.78\% at \$0.04, which is 7.25 pp lower in success rate and more than 2$\times$ higher in cost per completed run. 
++It achieves 91.03\% average success rate at only \$0.018 cost per success. 
++The closest competitor, MScheduler, reaches 81.78\% at \$0.04, which is 9.25 pp lower in success rate and more than 2$\times$ higher in cost per completed run. 
+ Hourglass reaches 76.22\% at \$0.047, Snape 58.56\% at \$0.05, 
+ and Burst-HADS 53.43\% at \$0.259 (\TAB\ref{tab:aggregate-results}).
+ 

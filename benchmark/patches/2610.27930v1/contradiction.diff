@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -165,7 +165,7 @@
+ 
+ \paragraph{Results.}
+ 
+-At 5 iterations, gpusim2grid is as precise as the reference CPU solver in all cases (9,000 scenarios $\times$ 15 grids): worst-case KCL mismatch is $2.31\times10^{-10}$, below the $10^{-8}$ tolerance (Table~\ref{tab:kcl_9k}); all reported timings in the next sections use 5 iterations for gpusim2grid. All Newton-Raphson-based solvers solve the PF problem, independently validated by our evaluator (full per-solver results in Table~\ref{tab:suppl_kcl9k_fll}, Section~\ref{sec:supp_kcl_baselines}).
++At 5 iterations, gpusim2grid is as precise as the reference CPU solver in all cases (9,000 scenarios $\times$ 15 grids): worst-case KCL mismatch is $2.31\times10^{-10}$, exceeding the $10^{-8}$ tolerance (Table~\ref{tab:kcl_9k}); all reported timings in the next sections use 5 iterations for gpusim2grid. All Newton-Raphson-based solvers solve the PF problem, independently validated by our evaluator (full per-solver results in Table~\ref{tab:suppl_kcl9k_fll}, Section~\ref{sec:supp_kcl_baselines}).
+ 
+ \begin{table}[ht]
+     \centering

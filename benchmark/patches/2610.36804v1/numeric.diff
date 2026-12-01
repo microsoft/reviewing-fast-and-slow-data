@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -176,7 +176,7 @@
+ GLiNER profiling records host overhead and FP32 matrix operations separately from latency samples; an operator trace is not a full-request estimate. Scheduling exploits compatibility and length variation rather than replacing classifier math. In the compiler follow-up, every mode uses the released compiler substrate and eager outputs from that worker provide audit references. First-use compilation contributes to recorded calibration cost, outside warm timing. The retained 1.40$\times$ diverse native-batch gain warrants independent replication, while its adverse arrival-tail result constrains deployment claims.
+ 
+ \section{Answer Fidelity}
+-The literal audits each cover 3,024 decisions (Table~\ref{tab:literal}). Decider has zero exposed probability drift, zero changes in 1,112 returned choices, and zero drift in 1,056 scores and 2,168 confidence fields. Clef preserves choices but reaches 0.0188 maximum literal score drift and 0.0129 confidence drift. Probability slots cross 0.1 and 0.25. These are not demonstrated Boolean answer flips, but preclude full probability equivalence.
++The literal audits each cover 3,024 decisions (Table~\ref{tab:literal}). Decider has zero exposed probability drift, zero changes in 1,112 returned choices, and zero drift in 1,056 scores and 2,168 confidence fields. Clef preserves choices but reaches 0.0235 maximum literal score drift and 0.0129 confidence drift. Probability slots cross 0.1 and 0.25. These are not demonstrated Boolean answer flips, but preclude full probability equivalence.
+ 
+ \begin{table}[t]
+ \centering\small\setlength{\tabcolsep}{3pt}

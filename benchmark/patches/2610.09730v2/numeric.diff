@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -3962,7 +3962,7 @@
+ \numLNAnalyserPrunedAtBound{}. The exceptions are the two
+ Needham--Schroeder rows, where a pruned run still has a non-minimal
+ stopping set that a later witness replaces. With witnesses as found, the
+-signed challenge-response takes \numLSignedAsFound{} calls. The first attack
++signed challenge-response takes 6 calls. The first attack
+ the search reaches there is the double forgery of Table~\ref{tab:example},
+ with stopping set $\{\Non(sk_A), \Non(sk_B)\}$, which the forgery's
+ $\{\Non(sk_A)\}$ later replaces.

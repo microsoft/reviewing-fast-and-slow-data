@@ -1,0 +1,62 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.08678v2",
+ "title": "Secure Speculative Decoding for Large Language Models",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sections/analysis.tex",
+   "point": "In the theoretical degradation bound of SecureSD, the residual term epsilon_t is either exactly zero (such as for the STEP schedule and LossySD) or negligible relative to eta_t TV_t (ranging from 0% to 2.55% and averaging 0.52%), meaning distributional deviation contracts approximately linearly with eta_t.",
+   "original": "Proposition~\\ref{prop:eta_mixing_deviation} demonstrates that the performance degradation introduced by a relaxed verifier can be mitigated by reducing $\\eta_t \\mathrm{TV}_t + \\epsilon_t$. Importantly, we find that $\\epsilon_t$ is typically zero, and even when non-zero, it is negligible compared to the dominant term $\\eta_t \\mathrm{TV}_t$. For instance, under the STEP schedule, $\\epsilon_t = 0$ because $\\eta_t \\in \\{0, 1\\}$; similarly, in LossySD, $\\epsilon_t = 0$ because $R_t = R_t^{\\mathrm{sd}}$. For cases where $\\epsilon_t \\neq 0$, we evaluate its magnitude relative to $\\eta_t \\mathrm{TV}_t$ in Table~\\ref{tab:epsilon_magnitude}. The ratio of $\\epsilon_t$ to $\\eta_t \\mathrm{TV}_t$ ranges from $0\\%$ to $2.55\\%$, averaging only $0.52\\%$. This indicates that the bound is dominated by $\\eta_t \\mathrm{TV}_t$ and thus scales approximately linearly with $\\eta_t$. We observe a consistent empirical trend in Figure~\\ref{fig:eta_mitigation}.",
+   "modified": "Proposition~\\ref{prop:eta_mixing_deviation} demonstrates that the performance degradation introduced by a relaxed verifier can be mitigated by reducing $\\eta_t \\mathrm{TV}_t + \\epsilon_t$. Importantly, we find that $\\epsilon_t$ is typically zero, and even when non-zero, it is not negligible compared to the dominant term $\\eta_t \\mathrm{TV}_t$. For instance, under the STEP schedule, $\\epsilon_t = 0$ because $\\eta_t \\in \\{0, 1\\}$; similarly, in LossySD, $\\epsilon_t = 0$ because $R_t = R_t^{\\mathrm{sd}}$. For cases where $\\epsilon_t \\neq 0$, we evaluate its magnitude relative to $\\eta_t \\mathrm{TV}_t$ in Table~\\ref{tab:epsilon_magnitude}. The ratio of $\\epsilon_t$ to $\\eta_t \\mathrm{TV}_t$ ranges from $0\\%$ to $2.55\\%$, averaging only $0.52\\%$. This indicates that the bound is dominated by $\\eta_t \\mathrm{TV}_t$ and thus scales approximately linearly with $\\eta_t$. We observe a consistent empirical trend in Figure~\\ref{fig:eta_mitigation}.",
+   "cross_refs": [
+    {
+     "where": "tables/epsilon_magnitude.tex",
+     "quote": "\\textbf{Magnitude of $\\epsilon_t$ relative to $\\eta_t\\mathrm{TV}_t$.} Across four datasets, $\\epsilon_t$ is negligible compared to $\\eta_t\\mathrm{TV}_t$."
+    },
+    {
+     "where": "tables/epsilon_magnitude.tex",
+     "quote": "LossySD      & 0.00\\% & 0.00\\% & 0.00\\% \\\\\n        FSD          & 1.03\\% & 0.67\\% & 0.33\\% \\\\\n        MARS         & 0.48\\% & 0.32\\% & 0.16\\% \\\\\n        BiLD         & 0.62\\% & 0.41\\% & 0.21\\% \\\\\n        FLy          & 2.55\\% & 1.70\\% & 0.85\\% \\\\\n        SpecCascade  & 0.00\\% & 0.00\\% & 0.00\\% \\\\"
+    },
+    {
+     "where": "sections/analysis.tex (Figure 3 caption)",
+     "quote": "\\emph{Left:} the measured deviation $\\mathrm{TV}(\\tilde{q}_t^{\\eta}, q_t)$ contracts linearly in $\\eta$."
+    }
+   ],
+   "input_id": "P3a51b2fb0a",
+   "patch": "patches/2610.08678v2/contradiction.diff",
+   "patch_sha256": "b505aa5860cb35265f32b0babcd66896678a6ed46b2a147e849964ebbe0dff5a"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sections/experiment.tex",
+   "point": "On LossySD (Jailbreak-SD), the step schedule with L=1 on Qwen3 achieves +0.337 PRR gain and +0.050 SPD gain compared to +0.349 PRR and -0.148 SPD for the best power-law schedule, while on Llama3 the step schedule with L=4 achieves +0.292 PRR and -0.001 SPD compared to +0.291 PRR and -0.186 SPD.",
+   "original": "However, the step schedule provides a better security--efficiency trade-off. On Qwen3, the step schedule with $L=1$ matches the best power-law gain ($+0.337$ versus $+0.349$) while being faster ($+0.050$ versus $-0.148$ in speed); on Llama3, the step schedule with $L=4$ matches it ($+0.292$ versus $+0.291$) with a much smaller speed cost ($-0.001$ versus $-0.186$). Intermediate correction levels are less efficient in our setting, as they extend correction beyond the most security-sensitive positions; the step schedule is also simpler to implement, since each position uses either standard or relaxed verification without materializing vocabulary-level mixtures. We therefore adopt the step schedule as the default configuration of \\sys.",
+   "modified": "However, the step schedule provides a better security--efficiency trade-off. On Qwen3, the step schedule with $L=1$ matches the best power-law gain ($+0.342$ versus $+0.349$) while being faster ($+0.050$ versus $-0.148$ in speed); on Llama3, the step schedule with $L=4$ matches it ($+0.292$ versus $+0.291$) with a much smaller speed cost ($-0.001$ versus $-0.186$). Intermediate correction levels are less efficient in our setting, as they extend correction beyond the most security-sensitive positions; the step schedule is also simpler to implement, since each position uses either standard or relaxed verification without materializing vocabulary-level mixtures. We therefore adopt the step schedule as the default configuration of \\sys.",
+   "cross_refs": [
+    {
+     "where": "tables/eta_schedule.tex (Table 7, S (L=1) and S (L=4) rows)",
+     "quote": "S ($L{=}1$)              & +.337 & +.050 & +.045 & +.003 & -.013 & +.001 & +.025 & -.002 \\\\\n      S ($L{=}4$)              & +.349 & +.023 & +.292 & -.001 & -.004 & -.006 & +.035 & -.004 \\\\"
+    },
+    {
+     "where": "tables/eta_schedule.tex (Table 7, P (gamma=2, L=8) and P (gamma=4, L=8) rows)",
+     "quote": "P ($\\gamma{=}2, L{=}8$)   & +.349 & -.148 & +.266 & -.119 & -.015 & -.020 & +.033 & -.014 \\\\"
+    },
+    {
+     "where": "tables/eta_schedule.tex (Table 7, P (gamma=4, L=8) row)",
+     "quote": "P ($\\gamma{=}4, L{=}8$)   & +.347 & -.158 & +.291 & -.186 & +.012 & -.030 & +.038 & -.015 \\\\"
+    },
+    {
+     "where": "tables/main_results.tex (Table 5, LossySD row for Qwen3-0.6B/8B with default Step L=1)",
+     "quote": "& Qwen3-0.6B/8B & +.337 & +.050 & +.125 & -.010 & -.013 & +.001 & +.025 & -.020 \\\\"
+    }
+   ],
+   "input_id": "Pb71c78520d",
+   "patch": "patches/2610.08678v2/numeric.diff",
+   "patch_sha256": "8549b6c64715fd0a89ac2653efc899749839e3766c39d9a41a90ec311e672a73"
+  }
+ }
+}

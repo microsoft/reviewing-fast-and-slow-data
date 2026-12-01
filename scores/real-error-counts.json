@@ -1,0 +1,567 @@
+{
+ "_generated": "authors' release builder (not released); counts from the real-error key, which is not released",
+ "statement": "LLM-sourced, not human-verified. A real error is a concern raised by some released or unreleased configuration on an UNMODIFIED paper that BOTH LLM judges (Claude Opus claude-opus-5.5 and gpt-5.6-sol), each reading the full paper, label a real error or inconsistency; concerns quoting the same sentences are merged into one distinct error. Only counts are released: no list of errors, no per-paper errors, no labels.",
+ "label_sets": {
+  "both": "both judges say real (the paper's key)",
+  "opus": "Claude Opus alone",
+  "gpt": "gpt-5.6-sol alone"
+ },
+ "group_naming": "generic/pairchk arm folder = reviews of that arm; psc/<tag> = kept pair-check leads of that run; review/<handling> = FSR findings of all released runs with that lead handling merged; review/<tag>/<handling> = one FSR run",
+ "found": {
+  "dev": {
+   "both": {
+    "generic": 47,
+    "generic@claude-haiku-5.5": 40,
+    "generic@claude-haiku-5.5+leads": 22,
+    "generic@claude-haiku-5.5+leadsfull": 42,
+    "generic@claude-haiku-5.5+rep2": 34,
+    "generic@claude-haiku-5.5+rep3": 43,
+    "generic@claude-opus-5.5+leads": 29,
+    "generic@claude-opus-5.5+leadsfull": 44,
+    "generic@claude-opus-5.5+rep2": 35,
+    "generic@claude-opus-5.5+rep3": 32,
+    "generic@claude-sonnet-5.5": 36,
+    "generic@claude-sonnet-5.5+leads": 21,
+    "generic@claude-sonnet-5.5+leadsfull": 34,
+    "generic@claude-sonnet-5.5+rep2": 29,
+    "generic@claude-sonnet-5.5+rep3": 41,
+    "generic@gemma4:26b-a4b-it-q8_0": 1,
+    "generic@gemma4:26b-a4b-it-q8_0+leads": 4,
+    "generic@gpt-5.6-sol": 40,
+    "generic@gpt-5.6-sol+leads": 45,
+    "generic@gpt-5.6-sol+leadsfull": 45,
+    "generic@gpt-5.6-sol+rep2": 59,
+    "generic@gpt-5.6-sol+rep3": 45,
+    "generic@qwen3.6:27b-q8_0": 3,
+    "generic@qwen3.6:27b-q8_0+leads": 5,
+    "generic@qwen3.6:27b-q8_0+rep2": 1,
+    "generic@qwen3.6:27b-q8_0+rep3": 5,
+    "psc/h2b": 3,
+    "psc/h2b-rep1": 3,
+    "psc/h2b-rep2": 3,
+    "psc/h2b-rep3": 2,
+    "psc/h4-qwen": 4,
+    "psc/h5-passes2": 5,
+    "review/recheck": 5,
+    "review/report": 7,
+    "review/rv-gemma-rep2/report": 5,
+    "review/rv-gemma/recheck": 5,
+    "review/rv-gemma/report": 6
+   },
+   "opus": {
+    "generic": 76,
+    "generic@claude-haiku-5.5": 83,
+    "generic@claude-haiku-5.5+leads": 33,
+    "generic@claude-haiku-5.5+leadsfull": 88,
+    "generic@claude-haiku-5.5+rep2": 72,
+    "generic@claude-haiku-5.5+rep3": 86,
+    "generic@claude-opus-5.5+leads": 47,
+    "generic@claude-opus-5.5+leadsfull": 85,
+    "generic@claude-opus-5.5+rep2": 69,
+    "generic@claude-opus-5.5+rep3": 64,
+    "generic@claude-sonnet-5.5": 75,
+    "generic@claude-sonnet-5.5+leads": 42,
+    "generic@claude-sonnet-5.5+leadsfull": 70,
+    "generic@claude-sonnet-5.5+rep2": 62,
+    "generic@claude-sonnet-5.5+rep3": 82,
+    "generic@gemma4:26b-a4b-it-q8_0": 1,
+    "generic@gemma4:26b-a4b-it-q8_0+leads": 5,
+    "generic@gpt-5.6-sol": 64,
+    "generic@gpt-5.6-sol+leads": 64,
+    "generic@gpt-5.6-sol+leadsfull": 69,
+    "generic@gpt-5.6-sol+rep2": 79,
+    "generic@gpt-5.6-sol+rep3": 76,
+    "generic@qwen3.6:27b-q8_0": 5,
+    "generic@qwen3.6:27b-q8_0+leads": 7,
+    "generic@qwen3.6:27b-q8_0+rep2": 3,
+    "generic@qwen3.6:27b-q8_0+rep3": 5,
+    "psc/h2b": 4,
+    "psc/h2b-rep1": 4,
+    "psc/h2b-rep2": 4,
+    "psc/h2b-rep3": 3,
+    "psc/h4-qwen": 5,
+    "psc/h5-passes2": 7,
+    "review/recheck": 5,
+    "review/report": 7,
+    "review/rv-gemma-rep2/report": 5,
+    "review/rv-gemma/recheck": 5,
+    "review/rv-gemma/report": 6
+   },
+   "gpt": {
+    "generic": 58,
+    "generic@claude-haiku-5.5": 70,
+    "generic@claude-haiku-5.5+leads": 25,
+    "generic@claude-haiku-5.5+leadsfull": 60,
+    "generic@claude-haiku-5.5+rep2": 55,
+    "generic@claude-haiku-5.5+rep3": 58,
+    "generic@claude-opus-5.5+leads": 34,
+    "generic@claude-opus-5.5+leadsfull": 59,
+    "generic@claude-opus-5.5+rep2": 50,
+    "generic@claude-opus-5.5+rep3": 46,
+    "generic@claude-sonnet-5.5": 49,
+    "generic@claude-sonnet-5.5+leads": 26,
+    "generic@claude-sonnet-5.5+leadsfull": 53,
+    "generic@claude-sonnet-5.5+rep2": 54,
+    "generic@claude-sonnet-5.5+rep3": 57,
+    "generic@gemma4:26b-a4b-it-q8_0": 1,
+    "generic@gemma4:26b-a4b-it-q8_0+leads": 6,
+    "generic@gemma4:26b-a4b-it-q8_0+rep2": 1,
+    "generic@gpt-5.6-sol": 68,
+    "generic@gpt-5.6-sol+leads": 73,
+    "generic@gpt-5.6-sol+leadsfull": 79,
+    "generic@gpt-5.6-sol+rep2": 96,
+    "generic@gpt-5.6-sol+rep3": 83,
+    "generic@qwen3.6:27b-q8_0": 4,
+    "generic@qwen3.6:27b-q8_0+leads": 9,
+    "generic@qwen3.6:27b-q8_0+rep2": 3,
+    "generic@qwen3.6:27b-q8_0+rep3": 8,
+    "psc/h1-refzone": 1,
+    "psc/h2b": 8,
+    "psc/h2b-rep1": 7,
+    "psc/h2b-rep2": 8,
+    "psc/h2b-rep3": 6,
+    "psc/h4-qwen": 7,
+    "psc/h5-passes2": 12,
+    "review/recheck": 7,
+    "review/report": 11,
+    "review/rv-gemma-rep2/report": 9,
+    "review/rv-gemma/recheck": 7,
+    "review/rv-gemma/report": 9
+   }
+  },
+  "heldout": {
+   "both": {
+    "generic@claude-haiku-5.5+heldout": 44,
+    "generic@claude-haiku-5.5+heldout-leads": 18,
+    "generic@claude-haiku-5.5+heldout-leadsfull": 40,
+    "generic@claude-opus-5.5+heldout": 60,
+    "generic@claude-opus-5.5+heldout-leads": 14,
+    "generic@claude-opus-5.5+heldout-leadsfull": 59,
+    "generic@claude-sonnet-5.5+heldout": 45,
+    "generic@claude-sonnet-5.5+heldout-leads": 18,
+    "generic@claude-sonnet-5.5+heldout-leadsfull": 38,
+    "generic@gemma4:26b-a4b-it-q8_0+heldout": 1,
+    "generic@gemma4:26b-a4b-it-q8_0+heldout-leads": 10,
+    "generic@gpt-5.6-sol+heldout": 52,
+    "generic@gpt-5.6-sol+heldout-leads": 55,
+    "generic@gpt-5.6-sol+heldout-leadsfull": 69,
+    "generic@qwen3.6:27b-q8_0+heldout": 2,
+    "generic@qwen3.6:27b-q8_0+heldout-leads": 3,
+    "psc/ho-h2b": 10,
+    "psc/ho-h2b-rep1r": 10,
+    "psc/ho-h2b-rep2": 12,
+    "review/ho-rv-report-rep2/report": 10,
+    "review/ho-rv-report/report": 9,
+    "review/report": 11
+   },
+   "opus": {
+    "generic@claude-haiku-5.5+heldout": 78,
+    "generic@claude-haiku-5.5+heldout-leads": 34,
+    "generic@claude-haiku-5.5+heldout-leadsfull": 77,
+    "generic@claude-opus-5.5+heldout": 103,
+    "generic@claude-opus-5.5+heldout-leads": 30,
+    "generic@claude-opus-5.5+heldout-leadsfull": 102,
+    "generic@claude-sonnet-5.5+heldout": 82,
+    "generic@claude-sonnet-5.5+heldout-leads": 36,
+    "generic@claude-sonnet-5.5+heldout-leadsfull": 74,
+    "generic@gemma4:26b-a4b-it-q8_0+heldout": 1,
+    "generic@gemma4:26b-a4b-it-q8_0+heldout-leads": 10,
+    "generic@gpt-5.6-sol+heldout": 76,
+    "generic@gpt-5.6-sol+heldout-leads": 83,
+    "generic@gpt-5.6-sol+heldout-leadsfull": 99,
+    "generic@qwen3.6:27b-q8_0+heldout": 3,
+    "generic@qwen3.6:27b-q8_0+heldout-leads": 4,
+    "psc/ho-h2b": 10,
+    "psc/ho-h2b-rep1r": 10,
+    "psc/ho-h2b-rep2": 12,
+    "review/ho-rv-report-rep2/report": 10,
+    "review/ho-rv-report/report": 9,
+    "review/report": 11
+   },
+   "gpt": {
+    "generic@claude-haiku-5.5+heldout": 55,
+    "generic@claude-haiku-5.5+heldout-leads": 25,
+    "generic@claude-haiku-5.5+heldout-leadsfull": 57,
+    "generic@claude-opus-5.5+heldout": 66,
+    "generic@claude-opus-5.5+heldout-leads": 17,
+    "generic@claude-opus-5.5+heldout-leadsfull": 73,
+    "generic@claude-sonnet-5.5+heldout": 66,
+    "generic@claude-sonnet-5.5+heldout-leads": 25,
+    "generic@claude-sonnet-5.5+heldout-leadsfull": 58,
+    "generic@gemma4:26b-a4b-it-q8_0+heldout": 2,
+    "generic@gemma4:26b-a4b-it-q8_0+heldout-leads": 13,
+    "generic@gpt-5.6-sol+heldout": 92,
+    "generic@gpt-5.6-sol+heldout-leads": 82,
+    "generic@gpt-5.6-sol+heldout-leadsfull": 100,
+    "generic@qwen3.6:27b-q8_0+heldout": 4,
+    "generic@qwen3.6:27b-q8_0+heldout-leads": 5,
+    "psc/ho-h2b": 14,
+    "psc/ho-h2b-rep1r": 12,
+    "psc/ho-h2b-rep2": 14,
+    "review/ho-rv-report-rep2/report": 14,
+    "review/ho-rv-report/report": 13,
+    "review/report": 14
+   }
+  }
+ },
+ "candidates_labelled_real": {
+  "dev": {
+   "both": {
+    "psc/h2b": 4,
+    "psc/h2b-rep1": 4,
+    "psc/h2b-rep2": 4,
+    "psc/h2b-rep3": 3,
+    "psc/h4-qwen": 6,
+    "psc/h5-passes2": 7
+   },
+   "opus": {
+    "psc/h2b": 5,
+    "psc/h2b-rep1": 5,
+    "psc/h2b-rep2": 5,
+    "psc/h2b-rep3": 4,
+    "psc/h4-qwen": 7,
+    "psc/h5-passes2": 8
+   },
+   "gpt": {
+    "psc/h1-refzone": 1,
+    "psc/h2b": 9,
+    "psc/h2b-rep1": 8,
+    "psc/h2b-rep2": 9,
+    "psc/h2b-rep3": 7,
+    "psc/h4-qwen": 9,
+    "psc/h5-passes2": 14
+   }
+  },
+  "heldout": {
+   "both": {
+    "psc/ho-h2b": 12,
+    "psc/ho-h2b-rep1r": 12,
+    "psc/ho-h2b-rep2": 14
+   },
+   "opus": {
+    "psc/ho-h2b": 13,
+    "psc/ho-h2b-rep1r": 13,
+    "psc/ho-h2b-rep2": 15
+   },
+   "gpt": {
+    "psc/ho-h2b": 16,
+    "psc/ho-h2b-rep1r": 14,
+    "psc/ho-h2b-rep2": 16
+   }
+  }
+ },
+ "distinct_real_errors": {
+  "dev": {
+   "both": 172,
+   "opus": 420,
+   "gpt": 314
+  },
+  "heldout": {
+   "both": 180,
+   "opus": 384,
+   "gpt": 277
+  }
+ },
+ "key_construction": {
+  "dev": {
+   "concerns_pooled_on_unmodified": 9420,
+   "both_real": 1307,
+   "opus_only": 556,
+   "gpt_only": 514,
+   "neither": 7000,
+   "unlabelled": 43
+  },
+  "heldout": {
+   "concerns_pooled_on_unmodified": 4840,
+   "both_real": 695,
+   "opus_only": 304,
+   "gpt_only": 272,
+   "neither": 3545,
+   "unlabelled": 24
+  }
+ },
+ "bootstrap_real_both": {
+  "dev": {
+   "_generated": "paper-level bootstrap, label both, seed 20261112",
+   "resamples": 2000,
+   "ci": {
+    "generic": {
+     "count": 47,
+     "lo95": 25,
+     "hi95": 72
+    },
+    "generic@claude-haiku-5.5": {
+     "count": 40,
+     "lo95": 24,
+     "hi95": 57
+    },
+    "generic@claude-haiku-5.5+leads": {
+     "count": 22,
+     "lo95": 10,
+     "hi95": 36
+    },
+    "generic@claude-haiku-5.5+leadsfull": {
+     "count": 42,
+     "lo95": 27,
+     "hi95": 58
+    },
+    "generic@claude-haiku-5.5+rep2": {
+     "count": 34,
+     "lo95": 19,
+     "hi95": 49
+    },
+    "generic@claude-haiku-5.5+rep3": {
+     "count": 43,
+     "lo95": 27,
+     "hi95": 62
+    },
+    "generic@claude-opus-5.5+leads": {
+     "count": 29,
+     "lo95": 17,
+     "hi95": 42
+    },
+    "generic@claude-opus-5.5+leadsfull": {
+     "count": 44,
+     "lo95": 25,
+     "hi95": 67
+    },
+    "generic@claude-opus-5.5+rep2": {
+     "count": 35,
+     "lo95": 19,
+     "hi95": 55
+    },
+    "generic@claude-opus-5.5+rep3": {
+     "count": 32,
+     "lo95": 16,
+     "hi95": 50
+    },
+    "generic@claude-sonnet-5.5": {
+     "count": 36,
+     "lo95": 22,
+     "hi95": 51
+    },
+    "generic@claude-sonnet-5.5+leads": {
+     "count": 21,
+     "lo95": 10,
+     "hi95": 35
+    },
+    "generic@claude-sonnet-5.5+leadsfull": {
+     "count": 34,
+     "lo95": 18,
+     "hi95": 52
+    },
+    "generic@claude-sonnet-5.5+rep2": {
+     "count": 29,
+     "lo95": 18,
+     "hi95": 39
+    },
+    "generic@claude-sonnet-5.5+rep3": {
+     "count": 41,
+     "lo95": 22,
+     "hi95": 62
+    },
+    "generic@gemma4:26b-a4b-it-q8_0": {
+     "count": 1,
+     "lo95": 0,
+     "hi95": 3
+    },
+    "generic@gemma4:26b-a4b-it-q8_0+leads": {
+     "count": 4,
+     "lo95": 1,
+     "hi95": 8
+    },
+    "generic@gpt-5.6-sol": {
+     "count": 40,
+     "lo95": 26,
+     "hi95": 56
+    },
+    "generic@gpt-5.6-sol+leads": {
+     "count": 45,
+     "lo95": 28,
+     "hi95": 62
+    },
+    "generic@gpt-5.6-sol+leadsfull": {
+     "count": 45,
+     "lo95": 29,
+     "hi95": 62
+    },
+    "generic@gpt-5.6-sol+rep2": {
+     "count": 59,
+     "lo95": 35,
+     "hi95": 83
+    },
+    "generic@gpt-5.6-sol+rep3": {
+     "count": 45,
+     "lo95": 27,
+     "hi95": 66
+    },
+    "generic@qwen3.6:27b-q8_0": {
+     "count": 3,
+     "lo95": 0,
+     "hi95": 6
+    },
+    "generic@qwen3.6:27b-q8_0+leads": {
+     "count": 5,
+     "lo95": 1,
+     "hi95": 10
+    },
+    "generic@qwen3.6:27b-q8_0+rep2": {
+     "count": 1,
+     "lo95": 0,
+     "hi95": 3
+    },
+    "generic@qwen3.6:27b-q8_0+rep3": {
+     "count": 5,
+     "lo95": 1,
+     "hi95": 10
+    },
+    "psc/h2b": {
+     "count": 3,
+     "lo95": 0,
+     "hi95": 7
+    },
+    "psc/h2b-rep1": {
+     "count": 3,
+     "lo95": 0,
+     "hi95": 7
+    },
+    "psc/h2b-rep2": {
+     "count": 3,
+     "lo95": 0,
+     "hi95": 7
+    },
+    "psc/h2b-rep3": {
+     "count": 2,
+     "lo95": 0,
+     "hi95": 5
+    },
+    "psc/h4-qwen": {
+     "count": 4,
+     "lo95": 1,
+     "hi95": 8
+    },
+    "psc/h5-passes2": {
+     "count": 5,
+     "lo95": 2,
+     "hi95": 9
+    },
+    "review/recheck": {
+     "count": 5,
+     "lo95": 2,
+     "hi95": 9
+    },
+    "review/report": {
+     "count": 7,
+     "lo95": 3,
+     "hi95": 12
+    }
+   }
+  },
+  "heldout": {
+   "_generated": "paper-level bootstrap, label both, seed 20261112",
+   "resamples": 2000,
+   "ci": {
+    "generic@claude-haiku-5.5+heldout": {
+     "count": 44,
+     "lo95": 24,
+     "hi95": 67
+    },
+    "generic@claude-haiku-5.5+heldout-leads": {
+     "count": 18,
+     "lo95": 7,
+     "hi95": 32
+    },
+    "generic@claude-haiku-5.5+heldout-leadsfull": {
+     "count": 40,
+     "lo95": 22,
+     "hi95": 60
+    },
+    "generic@claude-opus-5.5+heldout": {
+     "count": 60,
+     "lo95": 34,
+     "hi95": 92
+    },
+    "generic@claude-opus-5.5+heldout-leads": {
+     "count": 14,
+     "lo95": 4,
+     "hi95": 26
+    },
+    "generic@claude-opus-5.5+heldout-leadsfull": {
+     "count": 59,
+     "lo95": 40,
+     "hi95": 79
+    },
+    "generic@claude-sonnet-5.5+heldout": {
+     "count": 45,
+     "lo95": 28,
+     "hi95": 64
+    },
+    "generic@claude-sonnet-5.5+heldout-leads": {
+     "count": 18,
+     "lo95": 7,
+     "hi95": 31
+    },
+    "generic@claude-sonnet-5.5+heldout-leadsfull": {
+     "count": 38,
+     "lo95": 22,
+     "hi95": 55
+    },
+    "generic@gemma4:26b-a4b-it-q8_0+heldout": {
+     "count": 1,
+     "lo95": 0,
+     "hi95": 3
+    },
+    "generic@gemma4:26b-a4b-it-q8_0+heldout-leads": {
+     "count": 10,
+     "lo95": 5,
+     "hi95": 18
+    },
+    "generic@gpt-5.6-sol+heldout": {
+     "count": 52,
+     "lo95": 37,
+     "hi95": 69
+    },
+    "generic@gpt-5.6-sol+heldout-leads": {
+     "count": 55,
+     "lo95": 36,
+     "hi95": 76
+    },
+    "generic@gpt-5.6-sol+heldout-leadsfull": {
+     "count": 69,
+     "lo95": 46,
+     "hi95": 95
+    },
+    "generic@qwen3.6:27b-q8_0+heldout": {
+     "count": 2,
+     "lo95": 0,
+     "hi95": 5
+    },
+    "generic@qwen3.6:27b-q8_0+heldout-leads": {
+     "count": 3,
+     "lo95": 0,
+     "hi95": 7
+    },
+    "psc/ho-h2b": {
+     "count": 10,
+     "lo95": 4,
+     "hi95": 18
+    },
+    "psc/ho-h2b-rep1r": {
+     "count": 10,
+     "lo95": 4,
+     "hi95": 18
+    },
+    "psc/ho-h2b-rep2": {
+     "count": 12,
+     "lo95": 6,
+     "hi95": 20
+    },
+    "review/report": {
+     "count": 11,
+     "lo95": 4,
+     "hi95": 20
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+--- a/poly-polyval.tex
++++ b/poly-polyval.tex
+@@ -224,7 +224,7 @@
+ BBBAcc. HCTR2 uses 128-bit blocks, and Polyval as the hash function. Acc256 will be based on 256-bit blocks. Following the HCTR2 design requires that 
+ Acc256 will use the 256-bit variant of Polyval. Our work contributes to this approach by providing efficient assembly implementation of Polyval with 
+ 256-bit blocks. More importantly, our work shows that for 256-bit blocks, it would be faster to use Poly rather than Polyval. In particular, on 
+-Meteor Lake, the latest of the three generations of processors we considered, the speed-up of Poly over Polyval turns to be up to about 16\%. 
++Meteor Lake, the latest of the three generations of processors we considered, the speed-up of Poly over Polyval turns to be up to about 24\%. 
+ So defining Acc256 with Poly instead of Polyval will provide significant speed improvement. This makes the present paper to be of current relevance
+ as it has the potential to affect the design decision of cryptographic accordions by NIST.
+ 

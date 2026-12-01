@@ -1,0 +1,66 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.33647v3",
+ "title": "Speeding up Log-Sum-Exp: Kernel Fusion at the Memory Wall, Integer Arithmetic at the Compute Wall",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "preprint.tex",
+   "point": "FuseLSE and IntLSE achieve a ~10-11x speedup over torch.logsumexp on small GPU workloads and ~6x on large GPU workloads, while on CPU IntLSE is 3-6x faster than FuseLSE and 2.8-5.2x faster than torch.logsumexp for particle filters.",
+   "original": "In terms of results, our experiments show that both kernels achieve a ${\\sim}10\\!-\\!11\\times$ speed-up over \\texttt{torch.logsumexp} at small workloads and ${\\sim}6\\times$ at large workloads, confirmed by single-kernel benchmarks and three ML applications. We trace this gain through a time-breakdown analysis across workload sizes, GPUs with varying HBM bandwidths, and input distributions. Our results show that the choice of arithmetic is a second-order factor on GPU: \\fuselse{} and \\intlse{} achieve nearly identical speed, and both outpace HBM transfers. On CPU, where no Special Function Unit (SFU) is available, the choice can no longer be ignored: \\intlse{}'s integer pipeline beats \\fuselse{} by $3$--$6\\times$ on the microbenchmark and \\texttt{torch.logsumexp} by $2.8$--$5.2\\times$ for particle filters.",
+   "modified": "In terms of results, our experiments show that both kernels achieve a ${\\sim}6\\times$ speed-up over \\texttt{torch.logsumexp} at small workloads and ${\\sim}10\\!-\\!11\\times$ at large workloads, confirmed by single-kernel benchmarks and three ML applications. We trace this gain through a time-breakdown analysis across workload sizes, GPUs with varying HBM bandwidths, and input distributions. Our results show that the choice of arithmetic is a second-order factor on GPU: \\fuselse{} and \\intlse{} achieve nearly identical speed, and both outpace HBM transfers. On CPU, where no Special Function Unit (SFU) is available, the choice can no longer be ignored: \\intlse{}'s integer pipeline beats \\fuselse{} by $3$--$6\\times$ on the microbenchmark and \\texttt{torch.logsumexp} by $2.8$--$5.2\\times$ for particle filters.",
+   "cross_refs": [
+    {
+     "where": "Abstract",
+     "quote": "both kernels are ${\\sim}10\\!-\\!11\\times$ faster than PyTorch at small workloads and ${\\sim}6\\times$ faster on larger ones on GPUs... On CPU, where no SFU is available, LSE computation dominates the cost, allowing \\intlse{} to gain ${\\sim}3\\!-\\!6\\times$ execution speed over \\fuselse{}."
+    },
+    {
+     "where": "Section 4.1 (Results)",
+     "quote": "On GPU (Fig.~\\ref{fig:microbenchmark}, col.~1) \\fuselse{} and \\intlse{} speed are within $1\\%$ of each other and beat \\texttt{torch.logsumexp} by ${\\sim}10\\!-\\!11\\times$ for $N \\le 1024$ and ${\\sim}6\\times$ for $N \\ge 8192$... On CPU (col.~2) \\intlse{} speed beats \\fuselse{} by $3.1\\!-\\!6.1\\times$"
+    },
+    {
+     "where": "Section 5.3 (Results)",
+     "quote": "\\intlse{} is the fastest primitive at every $N$ (\\cref{fig:pf}, panel a): $9.1$--$15.4\\times$ faster than scipy, $1.5$--$2.1\\times$ faster than NumPy, and $2.8$--$5.2\\times$ faster than torch."
+    }
+   ],
+   "input_id": "P934fc45a76",
+   "patch": "patches/2610.33647v3/contradiction.diff",
+   "patch_sha256": "8fe937e748b38f383c0a13a9b477b660eb43cd2bc5140a1185101a3b707cfa62"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "preprint.tex",
+   "point": "FuseLSE incurs a total HBM traffic of roughly 1x the input tensor size, compared to 6x the input size for torch.logsumexp.",
+   "original": "The $256$ partials are reduced to one scalar via two stages of warp-shuffle butterflies: $32 \\to 1$ within each warp, then $8 \\to 1$ across warps through a $32$-byte shared-memory buffer. Thread~$0$ writes the final scalar to global memory. Overall, the kernel reads each input element once and writes $B$ output scalars, for a total HBM traffic of roughly $1\\times$ the input size, against 6 times for \\texttt{torch.logsumexp} (\\cref{sec:profile}).",
+   "modified": "The $256$ partials are reduced to one scalar via two stages of warp-shuffle butterflies: $32 \\to 1$ within each warp, then $8 \\to 1$ across warps through a $32$-byte shared-memory buffer. Thread~$0$ writes the final scalar to global memory. Overall, the kernel reads each input element once and writes $B$ output scalars, for a total HBM traffic of roughly $1\\times$ the input size, against 9 times for \\texttt{torch.logsumexp} (\\cref{sec:profile}).",
+   "cross_refs": [
+    {
+     "where": "Section 1 (Introduction)",
+     "quote": "four of these sub-kernels touch the full input tensor and round-trip it through High-Bandwidth Memory (HBM) roughly $6\\times$ per call (\\cref{sec:profile})."
+    },
+    {
+     "where": "Section 2.1 (sec:profile)",
+     "quote": "these same four account for six $(B,N)$-sized HBM transfers: \\texttt{amax} $1\\times$ (read), \\texttt{sub} $2\\times$ (read+write), \\texttt{exp} $2\\times$ (read+write), and \\texttt{sum} $1\\times$ (read)."
+    },
+    {
+     "where": "Section 3 (sec:method)",
+     "quote": "fusing the nine kernel launches into one removes eight launches and reduces HBM traffic from $\\sim 6\\times$ to $\\sim 1\\times$ the input size"
+    },
+    {
+     "where": "Table 6 (tab:memory-profile)",
+     "quote": "Eager PyTorch & 5.98$\\times$"
+    },
+    {
+     "where": "Table 6 (tab:memory-profile)",
+     "quote": "\\fuselse{} & \\textbf{1.01}$\\times$"
+    }
+   ],
+   "input_id": "P85614dc9d9",
+   "patch": "patches/2610.33647v3/numeric.diff",
+   "patch_sha256": "f7d16db64073e5c0da90741e954040d0d1dc4e55188f82a545fc33711b681784"
+  }
+ }
+}

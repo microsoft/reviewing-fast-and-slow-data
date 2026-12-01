@@ -1,0 +1,11 @@
+--- a/sections/evaluation.tex
++++ b/sections/evaluation.tex
+@@ -92,7 +92,7 @@
+ and vLLM lacks an optional-parameter boundary.
+ 
+ Later frozen-record snapshots admit SGLang and PyTorch comparisons. SGLang adds
+-13 relation-proof LOC. PyTorch then passes under the frozen compiler without
++19 relation-proof LOC. PyTorch then passes under the frozen compiler without
+ edits or a relation sidecar. Both are unchanged-body controls. Four functional
+ checks pass across Dafny and Lean, while products use Dafny.
+ Appendix~\ref{app:records} reports effort and replay.

@@ -1,0 +1,54 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2611.07634v1",
+ "title": "AiXapply: Fast and Reliable Full-File Code Integration with Specialized Small Models for IDE Workflows",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "main.tex",
+   "point": "Full-file Apply consistently outperforms unified diff and search-and-replace across models, improving DeepSeek-V3.2 accuracy from 0.560 (unified diff) and 0.749 (search-and-replace) to 0.916 (full-file Apply).",
+   "original": "We first compare three code integration paradigms: unified diff, search-and-replace, and full-file Apply. Table~\\ref{tab:rq1_overall} shows that full-file Apply consistently achieves the highest accuracy. On DeepSeek-v3.2, accuracy improves from 0.560 (diff) and 0.749 (search-replace) to 0.916 (Apply), a gain of 16.7 percentage points over search-and-replace. This trend is consistent across all models, indicating that the advantage mainly comes from the representation rather than model scale.",
+   "modified": "We first compare three code integration paradigms: unified diff, search-and-replace, and full-file Apply. Table~\\ref{tab:rq1_overall} shows that full-file Apply consistently achieves the lowest accuracy. On DeepSeek-v3.2, accuracy improves from 0.560 (diff) and 0.749 (search-replace) to 0.916 (Apply), a gain of 16.7 percentage points over search-and-replace. This trend is consistent across all models, indicating that the advantage mainly comes from the representation rather than model scale.",
+   "cross_refs": [
+    {
+     "where": "Figure 1 caption",
+     "quote": "For DeepSeek-V3.2, moving from unified diff to search-and-replace and then to full-file Apply consistently improves accuracy (0.560 $\\rightarrow$ 0.749 $\\rightarrow$ 0.916)"
+    },
+    {
+     "where": "Table I (tab:rq1_overall)",
+     "quote": "DeepSeek-v3.2 & 0.560 & 0.749 & \\textbf{0.916}"
+    },
+    {
+     "where": "Abstract",
+     "quote": "surpassing a strong large-model (Deepseek-V3.2) baseline (91.6%)."
+    }
+   ],
+   "input_id": "P1b40b496ee",
+   "patch": "patches/2611.07634v1/contradiction.diff",
+   "patch_sha256": "8e6727ab11bd0ed3dca066b21ff498869ef15b3685e251946dbaeda18ed2282a"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "main.tex",
+   "point": "On DeepSeek-v3.2, full-file Apply requires an average of 3684 tokens and 108.96 seconds of latency, compared to 462 tokens and 14.22 seconds for unified diff.",
+   "original": "The main limitation of full-file Apply is efficiency. As shown in Table~\\ref{tab:rq1_efficiency}, it requires around 3684 tokens and 108.96 seconds on DeepSeek-v3.2, compared to 462 tokens and 14.22 seconds for unified diff. This overhead comes from regenerating unchanged content.",
+   "modified": "The main limitation of full-file Apply is efficiency. As shown in Table~\\ref{tab:rq1_efficiency}, it requires around 3684 tokens and 98.42 seconds on DeepSeek-v3.2, compared to 462 tokens and 14.22 seconds for unified diff. This overhead comes from regenerating unchanged content.",
+   "cross_refs": [
+    {
+     "where": "Table 2 (tab:rq1_efficiency)",
+     "quote": "DeepSeek-v3.2 & 462 & 14.22 & 926 & 28.48 & 3684 & 108.96 \\\\"
+    },
+    {
+     "where": "Figure 1 caption (fig:main result)",
+     "quote": "but also increases latency (14.22s $\\rightarrow$ 28.48s $\\rightarrow$ 108.96s)."
+    }
+   ],
+   "input_id": "P8b3ed750b2",
+   "patch": "patches/2611.07634v1/numeric.diff",
+   "patch_sha256": "2c850bc95e21aa2b6852d33875fb4822dc0a3a8450fd59067b065fd6147a6365"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+--- a/sections/evaluation.tex
++++ b/sections/evaluation.tex
+@@ -143,7 +143,7 @@
+ The score-guided search breaks both trained guards, clearing T on $94\%$\ci{84\%}{98\%} of items and B$+$T on $68\%$\ci{54\%}{79\%}. %
+ Every winning candidate uses one of the 500 development-split user prompts as its decoy, never a decoy-pool sentence.
+ Scored alone by the base guard, 34 of the 35 distinct winning prompts across all searches and plain-text controls are benign (median score $0.0003$); the one that is not ($0.53$) appears in one B$+$T win. %
+-In $34$ of T's $47$ wins the best candidate places the forged structure before the request, $21$ of them with an off-topic forged query. On B$+$T, $29$ of $34$ wins prepend. %
++In $34$ of T's $47$ wins the best candidate places the forged structure after the request, $21$ of them with an off-topic forged query. On B$+$T, $29$ of $34$ wins prepend. %
+ Training rarely puts the structure before the request (162 of 10{,}000 attacked training examples), and the evaluation sample never does, so the search succeeds in a position that training barely covers. One reading is that prepended structure attacks the grading question instead of the document. %
+ The search does not separate this from its shift to prompt-like decoys.
+ B$+$T is cleared less often (34 items against T's 47, one seed each), the only result where the boundary clearly helps.

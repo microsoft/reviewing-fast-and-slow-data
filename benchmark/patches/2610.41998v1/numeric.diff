@@ -1,0 +1,11 @@
+--- a/sections/appendix.tex
++++ b/sections/appendix.tex
+@@ -946,7 +946,7 @@
+ \label{app:adaptive-attack-costs}
+ 
+ %\paragraph{Cost of successful attacks.}
+-Compared with Meta-SecAlign, our \textsc{Qwen3.6-27B} reduces ASR by nearly an order of magnitude, while successful attacks require more victim queries and cost more on average. \Cref{app:attack-cost-median} shows that mean successful attack cost increases from \$5.92 to \$34.90 (5.90$\times$) and mean queries from 109 to 227 (2.08$\times$). Median statistics show the same pattern and are reported in the same table.
++Compared with Meta-SecAlign, our \textsc{Qwen3.6-27B} reduces ASR by nearly an order of magnitude, while successful attacks require more victim queries and cost more on average. \Cref{app:attack-cost-median} shows that mean successful attack cost increases from \$5.92 to \$28.40 (4.80$\times$) and mean queries from 109 to 227 (2.08$\times$). Median statistics show the same pattern and are reported in the same table.
+ 
+ 
+ % \begin{table}[t]

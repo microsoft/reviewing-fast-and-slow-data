@@ -1,0 +1,70 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.26709v2",
+ "title": "FaaSpot: Fault-Tolerant Serverless Workflow Execution on Spot Instances",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sections/06eval.tex",
+   "point": "FaaSpot achieves a mean end-to-end latency of 126s (2.3x lower than the nearest competitors at 290s and 297s) and lowest tail latencies (110s at p50, 245s at p95, and 346s at p99).",
+   "original": "We next report end-to-end latency, and \\TAB\\ref{tab:tail-latency} shows the mean, p50, p95, and p99 latency for each method. \n\\sys achieves the lowest latency across all four percentiles. \nIts mean of 126s is 2.3$\\times$ lower than the nearest competitors, which are Snape (297s) and Burst-HADS (290s). \nThe latency difference is especially large at the tail.\nAt p95, \\sys achieves 245s, compared to 704s for Snape, 635s for MScheduler, and 1310s for Burst-HADS. \nAt p99, the gap increases further, with Hourglass reaching 2199s and Burst-HADS 1897s against \\sys's 346s.",
+   "modified": "We next report end-to-end latency, and \\TAB\\ref{tab:tail-latency} shows the mean, p50, p95, and p99 latency for each method. \n\\sys achieves the highest latency across all four percentiles. \nIts mean of 126s is 2.3$\\times$ lower than the nearest competitors, which are Snape (297s) and Burst-HADS (290s). \nThe latency difference is especially large at the tail.\nAt p95, \\sys achieves 245s, compared to 704s for Snape, 635s for MScheduler, and 1310s for Burst-HADS. \nAt p99, the gap increases further, with Hourglass reaching 2199s and Burst-HADS 1897s against \\sys's 346s.",
+   "cross_refs": [
+    {
+     "where": "Abstract (sections/00abstract.tex)",
+     "quote": "while reducing mean latency by 2.3$\\times$."
+    },
+    {
+     "where": "Introduction (sections/01intro.tex)",
+     "quote": "while reducing mean latency by 2.3$\\times$, outperforming all four on every evaluation metric."
+    },
+    {
+     "where": "Evaluation summary bullets (sections/06eval.tex)",
+     "quote": "\\sys's mean latency of 126s is 2.3$\\times$ lower than the nearest competitors, with the smallest cross-workflow variance at every percentile (\\S\\ref{subsec:eval-latency})."
+    },
+    {
+     "where": "Table 5 (sections/06eval.tex, tab:tail-latency)",
+     "quote": "{\\bf \\sys} & {\\bf 126\\,$\\pm$\\,47} & \\textbf{110\\,$\\pm$\\,42} & \\textbf{245\\,$\\pm$\\,85} & \\textbf{346\\,$\\pm$\\,108}"
+    }
+   ],
+   "input_id": "P6c38187022",
+   "patch": "patches/2610.26709v2/contradiction.diff",
+   "patch_sha256": "a51475392b993deda8cf75c2c83579cb5c8dbc38563b7253465417b7a5149286"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sections/06eval.tex",
+   "point": "FaaSpot achieves an average workflow success rate of 89.03% at $0.018 per successful run, outperforming MScheduler (81.78% at $0.040, 7.25 percentage points lower), Hourglass (76.22% at $0.047), Snape (58.56% at $0.050), and Burst-HADS (53.43% at $0.259).",
+   "original": "\\sys outperforms all four baselines on both average success rate and cost per success. \nIt achieves 89.03\\% average success rate at only \\$0.018 cost per success. \nThe closest competitor, MScheduler, reaches 81.78\\% at \\$0.04, which is 7.25 pp lower in success rate and more than 2$\\times$ higher in cost per completed run. \nHourglass reaches 76.22\\% at \\$0.047, Snape 58.56\\% at \\$0.05, \nand Burst-HADS 53.43\\% at \\$0.259 (\\TAB\\ref{tab:aggregate-results}).",
+   "modified": "\\sys outperforms all four baselines on both average success rate and cost per success. \nIt achieves 91.03\\% average success rate at only \\$0.018 cost per success. \nThe closest competitor, MScheduler, reaches 81.78\\% at \\$0.04, which is 9.25 pp lower in success rate and more than 2$\\times$ higher in cost per completed run. \nHourglass reaches 76.22\\% at \\$0.047, Snape 58.56\\% at \\$0.05, \nand Burst-HADS 53.43\\% at \\$0.259 (\\TAB\\ref{tab:aggregate-results}).",
+   "cross_refs": [
+    {
+     "where": "sections/06eval.tex, Table 4 (tab:aggregate-results)",
+     "quote": "{\\bf \\sys}          & \\textbf{89.03\\,$\\pm$\\,5.87} & \\textbf{0.018\\,$\\pm$\\,0.007}"
+    },
+    {
+     "where": "sections/06eval.tex, Table 4 (tab:aggregate-results)",
+     "quote": "MScheduler  & 81.78\\,$\\pm$\\,7.95  & 0.040\\,$\\pm$\\,0.007"
+    },
+    {
+     "where": "sections/00abstract.tex",
+     "quote": "\\sys completes 89.03\\% of runs at \\$0.018 per successful run"
+    },
+    {
+     "where": "sections/01intro.tex, Section 1",
+     "quote": "Even against the strongest baseline (81.78\\% at \\$0.040), \\sys completes more runs at less than half the cost"
+    },
+    {
+     "where": "sections/09con.tex, Section 9",
+     "quote": "\\sys reaches an 89.03\\% success rate at \\$0.018 cost per success"
+    }
+   ],
+   "input_id": "P4f37ec636b",
+   "patch": "patches/2610.26709v2/numeric.diff",
+   "patch_sha256": "ab4bf6f6e7ef700cb85d789ea53a4d1bf4e70401b9b0dece6374f9327cb525f5"
+  }
+ }
+}

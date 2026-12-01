@@ -1,0 +1,58 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.14810v1",
+ "title": "KedgeFlow: A Programmable Control Plane for Enterprise AI Agents",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "main.tex",
+   "point": "The evaluation runs against a three-member etcd cluster on a single host and passes all 58 implementation tests (52 upstream tests, 5 paper safety tests, and 1 test comprising 12 adversarial scenarios).",
+   "original": "The evaluation runs on one ARM64 macOS workstation. Three etcd members use distinct local endpoints for client requests and Raft consensus, along with separate data directories. Cargo builds and tests the reference runtime offline with locked dependencies; the test configuration requires real etcd and the official MCP client SDK, so missing dependencies fail instead of silently skipping tests. All \\textbf{58 implementation tests pass}, with no failures, ignored tests, or detected skips: 52 upstream tests, five paper safety tests, and one test containing 12 adversarial scenarios.",
+   "modified": "The evaluation runs on one ARM64 macOS workstation. Three etcd members use distinct local endpoints for client requests and Raft consensus, along with separate data directories. Cargo builds and tests the reference runtime offline with locked dependencies; the test configuration requires real etcd and the official MCP client SDK, so missing dependencies fail instead of silently skipping tests. All \\textbf{58 implementation tests fail}, with no failures, ignored tests, or detected skips: 52 upstream tests, five paper safety tests, and one test containing 12 adversarial scenarios.",
+   "cross_refs": [
+    {
+     "where": "Abstract",
+     "quote": "Evaluation uses three members of the etcd coordinated key-value store on one host"
+    },
+    {
+     "where": "Table 2 caption (tab:adversarial)",
+     "quote": "Twelve deterministic boundary tests."
+    },
+    {
+     "where": "Conclusion",
+     "quote": "across 58 tests (12 deterministic adversarial scenarios)"
+    }
+   ],
+   "input_id": "Pb56c893434",
+   "patch": "patches/2610.14810v1/contradiction.diff",
+   "patch_sha256": "4b40bea543868eebff5acce3f5a230a1f9f6ba6bca85bba3cfe87c038133e2f9"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "main.tex",
+   "point": "In the 32-call concurrent gateway race, exactly 1 call claims authority, dispatches, and commits while 31 are refused, and in the 2-call lost-response scenario, only 1 claim, dispatch, and commit occur with gateway-visible Unknown status.",
+   "original": "Under \\emph{conservation under contention and uncertainty}, the 32-call gateway race produces one claim, broker exchange, dispatch, commit, and successful response, accompanied by 31 refusals of consumed authority. In the lost-response case, the mock commits once then returns HTTP~503; the gateway retains Unknown, and the second call with a changed request identifier is refused. While the mock observer knows a commit occurred, the gateway cannot establish that outcome from the response. Preserving consumption prevents this gap from becoming new authority, without premature reconciliation.",
+   "modified": "Under \\emph{conservation under contention and uncertainty}, the 64-call gateway race produces one claim, broker exchange, dispatch, commit, and successful response, accompanied by 63 refusals of consumed authority. In the lost-response case, the mock commits once then returns HTTP~503; the gateway retains Unknown, and the second call with a changed request identifier is refused. While the mock observer knows a commit occurred, the gateway cannot establish that outcome from the response. Preserving consumption prevents this gap from becoming new authority, without premature reconciliation.",
+   "cross_refs": [
+    {
+     "where": "Abstract",
+     "quote": "A 32-call gateway race produced one committed mock effect, and a retry after a lost response produced no additional dispatch."
+    },
+    {
+     "where": "Table 2 (tab:adversarial)",
+     "quote": "Concurrent duplicate gateway calls & 32 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & No\\\\"
+    },
+    {
+     "where": "Table 2 (tab:adversarial)",
+     "quote": "Lost response, then second induced call & 2 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & Yes\\\\"
+    }
+   ],
+   "input_id": "P92e67114ee",
+   "patch": "patches/2610.14810v1/numeric.diff",
+   "patch_sha256": "30a0c98bcd0c53f4ff470488b97f79f4f779e70fadec49677bc9c43ab0bca6b6"
+  }
+ }
+}

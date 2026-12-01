@@ -1,0 +1,58 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.08186v1",
+ "title": "A gem5-based Simulation Framework for Computing-in-DRAM",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "main.tex",
+   "point": "gem5-CIMD expands the simulated instruction set from four bitwise primitives in MIMDRAM to sixteen CIM instructions across five bitwidths (4, 8, 16, 32, and 64 bits).",
+   "original": "\\noindent\\textbf{Extended instruction set:} gem5-CIMD extends the instruction set from four bitwise operations to sixteen CIMD instructions, spanning arithmetic, relational, conditional, and utility operations at bitwidths of 4, 8, 16, 32, and 64 bits, each backed by a precomputed Ambit~\\cite{seshadri2017ambit} microprogram per supported bitwidth, executed with cycle-accurate DRAM timing.",
+   "modified": "\\noindent\\textbf{Extended instruction set:} gem5-CIMD extends the instruction set from four bitwise operations to twelve CIMD instructions, spanning arithmetic, relational, conditional, and utility operations at bitwidths of 4, 8, 16, 32, and 64 bits, each backed by a precomputed Ambit~\\cite{seshadri2017ambit} microprogram per supported bitwidth, executed with cycle-accurate DRAM timing.",
+   "cross_refs": [
+    {
+     "where": "Abstract (main.tex)",
+     "quote": "We extend the simulated instruction set from four\nbitwise operations to sixteen CIM instructions spanning arithmetic,\nrelational, conditional, and utility operations across a range of data types and bitwidths (4 to 64 bits)."
+    },
+    {
+     "where": "Table I (main.tex)",
+     "quote": "Supported CIM ISA                  & 4 ops         & 16 ops      \\\\"
+    },
+    {
+     "where": "Section III-B (main.tex)",
+     "quote": "gem5-CIMD extends the x86 ISA with sixteen new instructions, whose opcodes were relocated from those used by MIMDRAM to remain compatible with modern gem5, covering bitwise, arithmetic, relational, conditional, and utility operations at bitwidths 4, 8, 16, 32, and 64~bits backed by a library of 16 (instructions) $\\times$ 5 (bitwidths) = 80 precomputed Ambit microprograms (see \\S\\ref{subsec:mc})."
+    },
+    {
+     "where": "Conclusion (content/conclusions.tex)",
+     "quote": "(1) increasing the number of supported instructions from four bitwise primitives to sixteen CIM instructions spanning arithmetic, relational, conditional, and utility operations,"
+    }
+   ],
+   "input_id": "P3d88253459",
+   "patch": "patches/2610.08186v1/contradiction.diff",
+   "patch_sha256": "18a99db98b7d52f12a5f73eff0a00d9e777e95e9284116a65caeaec047c20822"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "content/evaluation.tex",
+   "point": "gem5-CIMD cycle counts match the analytical AP/AAP model within 0.2--12% (specifically +0.2% to +11.7% across the evaluated kernels), whereas MIMDRAM reports up to 33% fewer cycles (-32.9% on add32) for short microprograms and 23% more (+23.2% on mul32) for 32-bit multiplication.",
+   "original": "gem5-CIMD matches the model within 0.2--12\\%. The difference is a constant of about 7K cycles of CPU work in the benchmark (e.g., reading back the result), which only matters for short microprograms. MIMDRAM uses the same \\texttt{AP}/\\texttt{AAP} command timing, but issues every \\texttt{AP} and \\texttt{AAP} as a separate CPU instruction and memory request. For short microprograms, this lets it overlap commands that depend on each other, so it reports up to 33\\% fewer cycles than the command sequence physically takes. For the 16K commands of the 32-bit multiplication, the per-command instruction overhead dominates and it reports 23\\% more.",
+   "modified": "gem5-CIMD matches the model within 0.2--6\\%. The difference is a constant of about 7K cycles of CPU work in the benchmark (e.g., reading back the result), which only matters for short microprograms. MIMDRAM uses the same \\texttt{AP}/\\texttt{AAP} command timing, but issues every \\texttt{AP} and \\texttt{AAP} as a separate CPU instruction and memory request. For short microprograms, this lets it overlap commands that depend on each other, so it reports up to 33\\% fewer cycles than the command sequence physically takes. For the 16K commands of the 32-bit multiplication, the per-command instruction overhead dominates and it reports 23\\% more.",
+   "cross_refs": [
+    {
+     "where": "content/evaluation.tex, Table IV (tab:hth)",
+     "quote": "add32 & 60,785 & 67,902 & $+11.7$\\% & 40,791 & $-32.9$\\% ... mul32 & 3,413,936 & 3,421,362 & $+0.2$\\% & 4,205,404 & $+23.2$\\%"
+    },
+    {
+     "where": "content/conclusions.tex, Section V (Conclusion and Future Work)",
+     "quote": "Its cycle counts match an analytical model of the executed AP/AAP commands within 0.2--12\\%, and the differences to MIMDRAM are explained by MIMDRAM overlapping dependent commands and issuing each of them as a separate instruction."
+    }
+   ],
+   "input_id": "P1f672d7dfd",
+   "patch": "patches/2610.08186v1/numeric.diff",
+   "patch_sha256": "03fe2ddacbdfb0462e58086122319994b507d7922b10890967f19505083e444c"
+  }
+ }
+}

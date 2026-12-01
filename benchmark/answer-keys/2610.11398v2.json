@@ -1,0 +1,62 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.11398v2",
+ "title": "MORDOR: Mitigating Overheads of Read Disturbance Preventive Operations via Elastic Refresh Scheduling",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sections/7_results.tex",
+   "point": "At N_RH = 125, MORDOR achieves up to 423.0% maximum speedup and 411.5% maximum DRAM energy reduction across the six evaluated mitigation techniques (averaging ~21.7% speedup and ~22.1% energy reduction across the four PRO-intensive techniques, and 14.5% speedup / 14.8% energy reduction across all six).",
+   "original": "First, we observe an average (maximum) speedup of \\leavevmode{50.8}\\% (\\leavevmode{423.0}\\%), \\leavevmode{22.8}\\% (\\leavevmode{72.9}\\%), \\leavevmode{10.5}\\% (\\leavevmode{108.7}\\%), \\leavevmode{2.7}\\% (\\leavevmode{35.3}\\%), \\leavevmode{0.0}\\% (\\leavevmode{1.2}\\%), and \\leavevmode{0.3}\\% (\\leavevmode{5.8}\\%) for Hydra, PARA, CoMeT, DAPPER, Graphene, and ABACuS, respectively, when using \\X{} at \\leavevmode{\\nrh{} 125}. \\leavevmode{W}e observe an average (maximum) energy consumption reduction of \\leavevmode{48.9}\\% (\\leavevmode{411.5}\\%), \\leavevmode{20.5}\\% (\\leavevmode{112.9}\\%), \\leavevmode{16.3}\\% (\\leavevmode{293.8}\\%), \\leavevmode{2.4}\\% (\\leavevmode{54.2}\\%), \\leavevmode{0.0}\\% (\\leavevmode{1.5}\\%), and \\leavevmode{0.4}\\% (\\leavevmode{5.6}\\%) for Hydra, PARA, CoMeT, DAPPER, Graphene, and ABACuS, respectively \\leavevmode{at \\leavevmode{\\nrh{}$=$125}}.",
+   "modified": "First, we observe an average (maximum) slowdown of \\leavevmode{50.8}\\% (\\leavevmode{423.0}\\%), \\leavevmode{22.8}\\% (\\leavevmode{72.9}\\%), \\leavevmode{10.5}\\% (\\leavevmode{108.7}\\%), \\leavevmode{2.7}\\% (\\leavevmode{35.3}\\%), \\leavevmode{0.0}\\% (\\leavevmode{1.2}\\%), and \\leavevmode{0.3}\\% (\\leavevmode{5.8}\\%) for Hydra, PARA, CoMeT, DAPPER, Graphene, and ABACuS, respectively, when using \\X{} at \\leavevmode{\\nrh{} 125}. \\leavevmode{W}e observe an average (maximum) energy consumption reduction of \\leavevmode{48.9}\\% (\\leavevmode{411.5}\\%), \\leavevmode{20.5}\\% (\\leavevmode{112.9}\\%), \\leavevmode{16.3}\\% (\\leavevmode{293.8}\\%), \\leavevmode{2.4}\\% (\\leavevmode{54.2}\\%), \\leavevmode{0.0}\\% (\\leavevmode{1.5}\\%), and \\leavevmode{0.4}\\% (\\leavevmode{5.6}\\%) for Hydra, PARA, CoMeT, DAPPER, Graphene, and ABACuS, respectively \\leavevmode{at \\leavevmode{\\nrh{}$=$125}}.",
+   "cross_refs": [
+    {
+     "where": "main.tex (Abstract)",
+     "quote": "Across 55 eight-core workloads, \\X{} provides an average (maximum) 21.7\\% ({423.0}\\%) speedup and a {22.1}\\% (\\leavevmode{411.5}\\%) DRAM energy reduction when integrated with {four} state-of-the-art read disturbance mitigation techniques"
+    },
+    {
+     "where": "sections/1_introduction.tex (Key Results)",
+     "quote": "The greatest benefits of \\X{} are observed at \\leavevmode{an \\nrh{} value} of 125 with an average speedup of \\leavevmode{14.5\\%} and a \\leavevmode{14.8\\%} reduction in energy consumption."
+    },
+    {
+     "where": "sections/7_results.tex (Figure 5 caption)",
+     "quote": "\\caption{\\leavevmode{Speedup and DRAM energy reduction from \\X{} compared to \\leavevmode{P}riority \\leavevmode{S}cheduling}}"
+    }
+   ],
+   "input_id": "Pe5891eb83e",
+   "patch": "patches/2610.11398v2/contradiction.diff",
+   "patch_sha256": "c1209315df52fb642ba32b4aa455dcbd9d0147698c8cdfaa9c874f3799ac3968"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sections/5_hardware_implementation.tex",
+   "point": "For a 32-entry PROQ (storing 30 bits per entry) and a 64-entry RAC, the PROQ requires 120 bytes and the RAC requires 50 bytes, yielding a total storage overhead of 170 bytes per memory channel (0.72 KB across 6 channels for the PROQ CAM).",
+   "original": "\\leavevmode{For a memory controller with a 32-entry request queue \\X{} can be implemented as follows.}\nEach entry of the PROQ stores the 24-bit address of the PRO along with 6 bits of ordering metadata for the request ordering given by the RAC. The total storage required by the PROQ is 120 bytes. For a 32-entry PROQ, we require a 64-entry RAC (which gives the ordering for 32 PROs in the PROQ and a 32-entry request queue). Two byte-sized pointers indicate the head and tail (oldest and youngest) entries of the RAC. Overall, the RAC requires a total of 50 bytes. The total storage required by \\X{} constitutes only 170 bytes.\nWe implement the PROQ using a content-addressable memory (CAM) array, since PROQ is often queried by the memory request scheduler to identify the next request to schedule.",
+   "modified": "\\leavevmode{For a memory controller with a 32-entry request queue \\X{} can be implemented as follows.}\nEach entry of the PROQ stores the 24-bit address of the PRO along with 6 bits of ordering metadata for the request ordering given by the RAC. The total storage required by the PROQ is 120 bytes. For a 32-entry PROQ, we require a 64-entry RAC (which gives the ordering for 32 PROs in the PROQ and a 32-entry request queue). Two byte-sized pointers indicate the head and tail (oldest and youngest) entries of the RAC. Overall, the RAC requires a total of 66 bytes. The total storage required by \\X{} constitutes only 186 bytes.\nWe implement the PROQ using a content-addressable memory (CAM) array, since PROQ is often queried by the memory request scheduler to identify the next request to schedule.",
+   "cross_refs": [
+    {
+     "where": "sections/1_introduction.tex (Section 1, Implementation)",
+     "quote": "To perform such queries quickly, we implement the PROQ as a small (120 bytes of storage) content-addressable memory. \\leavevmode{(2)~}A 50-byte Request Age Counter (RAC) indicates the relative age of demand memory requests and PROs enqueued in the memory controller."
+    },
+    {
+     "where": "sections/1_introduction.tex (Section 1, Key Results & Contributions)",
+     "quote": "This is achievable at a very small storage overhead of 170B."
+    },
+    {
+     "where": "sections/4_mechanism.tex (Section 4.2, Detailed Design)",
+     "quote": "The RAC can be implemented as a circular buffer of size 64 (enough to enumerate the requests in the request queue of 32 entries, and the 32 entries of the PROQ)."
+    },
+    {
+     "where": "sections/7_results.tex (Table 4, tab:mordor-hw-overhead)",
+     "quote": "\\textbf{32} & \\textbf{0.72} & \\textbf{0.058} & \\textbf{0.008}  & \\textbf{13.60} & \\textbf{145.14} & \\textbf{0.51}"
+    }
+   ],
+   "input_id": "Pbe4ba33bd4",
+   "patch": "patches/2610.11398v2/numeric.diff",
+   "patch_sha256": "1feae05c96e5882af9641f782db5b9f9176865480c8300b6e6bdc888aaf56120"
+  }
+ }
+}

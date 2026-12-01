@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -178,7 +178,7 @@
+ Jolt~\citep{jolt-paper-CHECKED} uses a different proof system and lets the developer choose the compiler for the guest.
+ For each bug, we built the reproducer for each zkVM with the buggy compiler and with the same compiler plus the upstream fix, and compared the two executions.
+ We found that many of the bugs carry over to zkVMs.
+-Of the \nDataset{} bugs, 48 make the guest commit a wrong output on SP1 and 46 on Jolt, and the zkVM would prove that output as readily as the correct one (\Cref{find:rq1}).
++Of the \nDataset{} bugs, 48 make the guest commit a wrong output on Jolt and 46 on SP1, and the zkVM would prove that output as readily as the correct one (\Cref{find:rq1}).
+ For most bugs that do not reproduce, the two compilers produce byte-identical guests, usually because the bug needs a feature that the zkVM's target lacks, such as an instruction-set extension (\Cref{find:rq1-why}).
+ 
+ For \rqtwo, we built 13 guest programs of \nRQTwoProjects{} open-source SP1 projects with the buggy and the fixed compiler of the bugs that reproduced on SP1 in \rqone.

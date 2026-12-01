@@ -1,0 +1,62 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.38617v1",
+ "title": "How Deterministic SAST and AI Security Agents Divide the Work: Coverage, Harness Policy and Cost in Snyk VulnBench 2.0",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sections/04-harness-policy.tex",
+   "point": "DeepSec's model-free file selection stage queued a flow file for only 56 of the 108 reference vulnerabilities (and the sink file for 44 of 107), imposing a recall ceiling before any model runs, with the Opus 5 and GPT-5.6 Sol backends matching 37 and 1 of those 56 respectively.",
+   "original": "DeepSec runs a model-free scan stage that decides which files the model will see. That stage queued at least one file from the curated flow for only 56 of the 108 vulnerabilities, and the sink file for 44 of the 107 vulnerabilities that have a labeled sink (Figure~\\ref{fig:funnel}). Coverage differed sharply by language: all 12 Java vulnerabilities and 23 of 30 in JavaScript and TypeScript, but 11 of 32 in Go and 10 of 34 in Python. In three applications the stage produced two or fewer candidate files; in conduit the only candidate was the Dockerfile. The candidate set was identical for both model backends on every application, and neither backend matched a vulnerability whose files were not selected. Conditional on selection, the Opus~5 backend's localized recall was 37 of 56 and the GPT-5.6 Sol backend's 1 of 56. The GPT-5.6 Sol backend exported no findings in 16 of its 20 runs, although every run satisfied the harness's success contract; its median run recorded 4 turns against 116 for the Opus~5 backend, and 9 of its runs recorded 3 or fewer. The records do not show whether this reflects the backend's behavior inside DeepSec or an integration problem, so this row describes the configuration as executed and says nothing about the model. We report DeepSec separately, under localized recall, and attribute these results to the DeepSec~2.3.7 configuration as run.",
+   "modified": "DeepSec runs a model-free scan stage that decides which files the model will see. That stage queued at least one file from the curated flow for all 108 of the 108 vulnerabilities, and the sink file for 44 of the 107 vulnerabilities that have a labeled sink (Figure~\\ref{fig:funnel}). Coverage differed sharply by language: all 12 Java vulnerabilities and 23 of 30 in JavaScript and TypeScript, but 11 of 32 in Go and 10 of 34 in Python. In three applications the stage produced two or fewer candidate files; in conduit the only candidate was the Dockerfile. The candidate set was identical for both model backends on every application, and neither backend matched a vulnerability whose files were not selected. Conditional on selection, the Opus~5 backend's localized recall was 37 of 56 and the GPT-5.6 Sol backend's 1 of 56. The GPT-5.6 Sol backend exported no findings in 16 of its 20 runs, although every run satisfied the harness's success contract; its median run recorded 4 turns against 116 for the Opus~5 backend, and 9 of its runs recorded 3 or fewer. The records do not show whether this reflects the backend's behavior inside DeepSec or an integration problem, so this row describes the configuration as executed and says nothing about the model. We report DeepSec separately, under localized recall, and attribute these results to the DeepSec~2.3.7 configuration as run.",
+   "cross_refs": [
+    {
+     "where": "sections/00-abstract.tex",
+     "quote": "DeepSec's model-free file selection kept a file from only 56 of the 108 vulnerable flows."
+    },
+    {
+     "where": "sections/01-introduction.tex",
+     "quote": "DeepSec's model-free scan stage queued a file from only 56 of the 108 flows before any model ran."
+    },
+    {
+     "where": "sections/04-harness-policy.tex (Figure 8 caption / fig:funnel)",
+     "quote": "Of 108 reference vulnerabilities, 56 had a flow file among the scan stage's candidates (model-free, identical for both backends) and 44 had their sink file there; localized matches follow for each backend."
+    },
+    {
+     "where": "sections/03-complementarity.tex (Table 4 / tab:headline)",
+     "quote": "DeepSec, Opus 5 xhigh & 37.5\\% & 37 of 108 & 22.6--53.2 & 7.1\\% (37/524) \\\\\nDeepSec, GPT-5.6 Sol xhigh & 2.5\\% & 1 of 108 & 0.0--7.5 & 10.0\\% (1/10)"
+    },
+    {
+     "where": "sections/10-conclusion.tex",
+     "quote": "DeepSec's model-free file selection fixes a recall ceiling before any model runs."
+    }
+   ],
+   "input_id": "P983b9cbc90",
+   "patch": "patches/2610.38617v1/contradiction.diff",
+   "patch_sha256": "900fc615aa57929bdbc2021e4b637b8862d220f0bbdf37c40a0786f64fc778ba"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sections/02-method.tex",
+   "point": "Under exact-line matching, Snyk Code matches 85 vulnerabilities instead of 89, and widening the tolerance to ten lines adds 37 matches for Codex Security with GPT-5.6 Sol and none for Snyk Code.",
+   "original": "\\paragraph{Why two lines.} The tolerance absorbs a tool and an annotator anchoring different lines of the same statement, such as a call that spans several lines or an assignment and the call that uses it. The headline does not depend on it. Under exact-line matching (Table~\\ref{tab:exactline}), Snyk Code matches 85 instead of 89, and the ranking of the seven comparable configurations is unchanged at tolerances of zero and one line. Widening the tolerance helps the AI configurations rather than Snyk Code: at ten lines, Codex Security with GPT-5.6 Sol gains 37 matches and Snyk Code none (Section~\\ref{sec:robustness}).",
+   "modified": "\\paragraph{Why two lines.} The tolerance absorbs a tool and an annotator anchoring different lines of the same statement, such as a call that spans several lines or an assignment and the call that uses it. The headline does not depend on it. Under exact-line matching (Table~\\ref{tab:exactline}), Snyk Code matches 82 instead of 89, and the ranking of the seven comparable configurations is unchanged at tolerances of zero and one line. Widening the tolerance helps the AI configurations rather than Snyk Code: at ten lines, Codex Security with GPT-5.6 Sol gains 37 matches and Snyk Code none (Section~\\ref{sec:robustness}).",
+   "cross_refs": [
+    {
+     "where": "sections/02-method.tex (Table 2)",
+     "quote": "Snyk Code & 89 & 85 \\\\"
+    },
+    {
+     "where": "sections/06-robustness.tex",
+     "quote": "widening it from $\\pm 2$ to $\\pm 10$ lines adds 37 matches for GPT-5.6 Sol, 28 for Terra and 16 for Luna, at most 3 for any Claude Code configuration, and none for Snyk Code (Figure~\\ref{fig:tolerance})."
+    }
+   ],
+   "input_id": "P8cab520834",
+   "patch": "patches/2610.38617v1/numeric.diff",
+   "patch_sha256": "36094dc04afa4087edce1b4bcd40d828b102e5a3b97a462c683d9c261b9fb046"
+  }
+ }
+}

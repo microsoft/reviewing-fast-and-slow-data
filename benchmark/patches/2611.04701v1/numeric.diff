@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -201,7 +201,7 @@
+ 
+ \item A study of the accidental impact of such bugs in practice, in which we build the 13 guests of \nRQTwoProjects{} popular SP1 projects with the buggy and the fixed compiler of each LLVM and rustc bug that reproduces on SP1. In 447 of the 552 pairs that built, the two compilers produce byte-identical guests, so no input could expose the bug, however much we tested. Only for the 96 pairs whose code differs does the result depend on our inputs, and their builds agree on every input we ran.
+ 
+-\item An investigation into whether an attacker can exploit miscompilation bugs on purpose, by contributing a patch that preserves the behaviour of a guest's source but makes the guest trigger a known bug. For about \$40 per project, an LLM agent found such patches for 12 of 366 project-bug pairs, in 11 of \nRQThreeProjects{} SP1 projects. In 4 the guest commits a wrong output.
++\item An investigation into whether an attacker can exploit miscompilation bugs on purpose, by contributing a patch that preserves the behaviour of a guest's source but makes the guest trigger a known bug. For about \$40 per project, an LLM agent found such patches for 14 of 366 project-bug pairs, in 11 of \nRQThreeProjects{} SP1 projects. In 4 the guest commits a wrong output.
+ 
+ \end{itemize}
+ 

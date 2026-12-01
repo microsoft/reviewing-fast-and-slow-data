@@ -1,0 +1,62 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.08430v1",
+ "title": "NeMo-DCR: Bit-Exact Delta-Compressed Refit for Scalable Agentic RL at Trillion-Parameter Scale",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "delta_compressed_refit.tex",
+   "point": "For the 120B model (247.2 GB checkpoint) at 3% and 5% change rates, NeMo-DCR refits across both transports take 22.6–49.7 s, achieving a 15.1–33.2× speedup over the 750 s full-checkpoint reference.",
+   "original": "Including delta construction and loader application, 120B refits on both transports take 22.6--49.7~s and are 15.1--33.2$\\times$ faster than the reference (Table~\\ref{tab:latency}). Before replication, compressed payloads including locations total 2.4--3.8\\% of the 247.2~GB checkpoint, 21--24\\% less than the uncompressed changed values alone, about \\mbox{3\\% or 5\\% of the checkpoint}.",
+   "modified": "Including delta construction and loader application, 120B refits on both transports take 22.6--49.7~s and are 15.1--33.2$\\times$ slower than the reference (Table~\\ref{tab:latency}). Before replication, compressed payloads including locations total 2.4--3.8\\% of the 247.2~GB checkpoint, 21--24\\% less than the uncompressed changed values alone, about \\mbox{3\\% or 5\\% of the checkpoint}.",
+   "cross_refs": [
+    {
+     "where": "Section 1 (Introduction)",
+     "quote": "A cross-cluster transfer of a 120B model's 247.2~GB checkpoint through object storage takes 750~s, and at the 1T scale of models like Kimi K2~\\cite{kimiteam2025kimik2}, such a transfer takes 87.5~min (Figure~\\ref{fig:densevsdelta})."
+    },
+    {
+     "where": "Figure 1 caption",
+     "quote": "\\sysname{} relay-tree refit at a 3\\% element change rate versus the transport-only full-checkpoint reference: 22.6~s instead of 750~s at 120B and 150~s instead of 87.5~min at 1T (\\S\\S~\\ref{sec:eval-latency} and~\\ref{sec:eval-scale})."
+    },
+    {
+     "where": "Table 4",
+     "quote": "Object storage & 3\\% & 24.5~s & 5.86~GB & 30.6$\\times$ \\\\ Relay tree   & 3\\% & 22.6~s & 5.82~GB & 33.2$\\times$ \\\\ Object storage & 5\\% & 49.7~s & 9.38~GB & 15.1$\\times$ \\\\ Relay tree   & 5\\% & 41.6~s & 9.35~GB & 18.0$\\times$ \\\\ \\midrule Reference & N/A & 750~s & 247.2~GB & 1$\\times$"
+    }
+   ],
+   "input_id": "P4fa359bd5c",
+   "patch": "patches/2610.08430v1/contradiction.diff",
+   "patch_sha256": "6820a5ecdf0721b2e54163a04aaecc0c03597e5dcdc7b13212edb23eb9676fef"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "delta_compressed_refit.tex",
+   "point": "Residual tasks account for 3.69% of the Qwen3-30B-A3B checkpoint and 3.01% of the 1,121 GB Nemotron-3-Ultra-550B-A55B checkpoint (corresponding to 96.3% and 97.0% affine coverage).",
+   "original": "\\parhead{Baseline memory.}The baseline uses host memory, not GPU memory. Beyond one copy of the source weights in the trackers, it holds the canonical tensors of residual tasks, which are 3.69\\% of the \\mbox{Qwen3-30B-A3B} checkpoint and 3.01\\% of the \\mbox{Nemotron-3-Ultra-550B-A55B} checkpoint. It thus totals about 1.04$\\times$ and 1.03$\\times$ the respective checkpoint. Balanced ownership spreads it across the training ranks: for the 1{,}121~GB \\mbox{Nemotron-3-Ultra-550B-A55B} checkpoint, each of the 32 training ranks of \\S~\\ref{sec:eval-setup} holds about 36~GB.",
+   "modified": "\\parhead{Baseline memory.}The baseline uses host memory, not GPU memory. Beyond one copy of the source weights in the trackers, it holds the canonical tensors of residual tasks, which are 4.82\\% of the \\mbox{Qwen3-30B-A3B} checkpoint and 3.01\\% of the \\mbox{Nemotron-3-Ultra-550B-A55B} checkpoint. It thus totals about 1.05$\\times$ and 1.03$\\times$ the respective checkpoint. Balanced ownership spreads it across the training ranks: for the 1{,}121~GB \\mbox{Nemotron-3-Ultra-550B-A55B} checkpoint, each of the 32 training ranks of \\S~\\ref{sec:eval-setup} holds about 36~GB.",
+   "cross_refs": [
+    {
+     "where": "Section 4 (\\ref{sec:bdt})",
+     "quote": "Affine mappings cover 96.3\\% of the weight bytes in the Qwen3-30B-A3B checkpoint and 97.0\\% in the \\mbox{Nemotron-3-Ultra-550B-A55B} checkpoint"
+    },
+    {
+     "where": "Table D.1 (tab:affinecoverage)",
+     "quote": "\\emph{Residual} & & 3.01\\%"
+    },
+    {
+     "where": "Table D.2 (tab:qwencoverage)",
+     "quote": "Attention Q/K/V & 144 & 1.65\\% \\\\ Embedding and output head & 2 & 2.04\\%"
+    },
+    {
+     "where": "Table C.1 (tab:latmodels)",
+     "quote": "550B & Nemotron-3-Ultra-550B-A55B & 1{,}121"
+    }
+   ],
+   "input_id": "P1a689f8b93",
+   "patch": "patches/2610.08430v1/numeric.diff",
+   "patch_sha256": "2fa9d45e66b7d4edaddcbe023d80507e92b4b6a61fb8c78d6766e17e8ae7a30d"
+  }
+ }
+}

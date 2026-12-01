@@ -1,0 +1,11 @@
+--- a/SCE-clean.tex
++++ b/SCE-clean.tex
+@@ -1739,7 +1739,7 @@
+ $\unit \triangleright (\lambda \elab{A}.\; e')$
+ (\rulerefx{Elab-Fun-sb}{Elab-Fun$_\sandbox$}). The box makes the
+ abstraction capture the empty environment.
+-Rule \rulerefx{Elab-Fun-sb}{Elab-Fun$_\sandbox$} ignores the ambient
++Rule \rulerefx{Elab-Fun-sb}{Elab-Fun$_\sandbox$} depends on the ambient
+ context, so a sandboxed functor elaborates the same way wherever it
+ occurs. A sandboxed client therefore compiles once and links in any
+ context:

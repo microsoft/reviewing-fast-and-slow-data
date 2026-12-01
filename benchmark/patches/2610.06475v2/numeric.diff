@@ -1,0 +1,11 @@
+--- a/sections/01_introduction.tex
++++ b/sections/01_introduction.tex
+@@ -114,7 +114,7 @@
+ We compare the performance and energy efficiency of each \titlename{}-based implementation against
+ (i)~a conventional DRAM system and (ii)~a dedicated custom implementation, using cycle-level simulations with Ramulator~2.0~\citeramulator{}, integrated with DRAMPower~\citedrampower{}.
+ We make three key observations from our comprehensive evaluation.
+-First, \titlename{}-based implementations of the four techniques and the composition of ChargeCache and MASA retain over 96\% of their respective custom implementations' performance benefits over the baseline.
++First, \titlename{}-based implementations of the four techniques and the composition of ChargeCache and MASA retain over 89\% of their respective custom implementations' performance benefits over the baseline.
+ Second, the \titlename{}-based composition of ChargeCache and MASA outperforms the individual \titlename{}-based implementations of ChargeCache and MASA, showing that \titlename{}'s flexibility can enable the benefits of multiple techniques without repeated modifications.
+ Third, \titlename{}'s flexibility incurs a \emph{small} DRAM energy consumption overhead of 3.2\% for PRADA and {<}1\% for MoPAC-C, MASA, and ChargeCache relative to their respective custom implementations.
+ 

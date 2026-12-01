@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -467,7 +467,7 @@
+ 
+ First, the parameters found in Section~\ref{sec:supp_solver_config} allow all solvers to solve the exact same problem: all solvers agree within tolerance. The only number $> 1e-8$ here is in the ``olf'' row (Open Load Flow), for the worst-case mismatch.
+ 
+-Open Load Flow's (the default solver of pypowsybl) worst-case mismatch is $1.75e-06$ because it does not use the $\|\cdot\|_\infty$ norm internally but the $\|\cdot\|_2$ norm; this is why some values can occasionally exceed $1e-8$, even though the mean mismatch is always well below the tolerance ($4.4e-10 \ll 1e-8$).
++Open Load Flow's (the default solver of pypowsybl) worst-case mismatch is $2.35e-06$ because it does not use the $\|\cdot\|_\infty$ norm internally but the $\|\cdot\|_2$ norm; this is why some values can occasionally exceed $1e-8$, even though the mean mismatch is always well below the tolerance ($4.4e-10 \ll 1e-8$).
+ 
+ PowerModels' convergence rate is relatively low compared to the others. This is why, in a real pipeline, the GENCO authors \citep{puech2026genco} preferred to use the more robust (but slower) mode of PowerModels to generate their data. We instead used the ``faster mode'' here, since our aim was not to generate data; had we needed to generate real power-flow data, we would have made the same choice as the GENCO authors and switched to the more robust Ipopt-based mode of PowerModels.
+ 

@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -497,7 +497,7 @@
+ multiple of $(1,-1)$ determined by its second input. Invertible
+ preceding layers let these inputs vary independently, and
+ invertible following layers preserve the independent differences.
+-The rank equals the number of affected butterflies, which halves
++The rank equals the number of affected butterflies, which doubles
+ at each successive layer.
+ 
+ For a replacement at twiddle index $k$, the difference map is

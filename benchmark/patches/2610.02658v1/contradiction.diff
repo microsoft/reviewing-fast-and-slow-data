@@ -1,0 +1,11 @@
+--- a/sec4-evaluation.tex
++++ b/sec4-evaluation.tex
+@@ -62,7 +62,7 @@
+ Sinking the column mask does not allow such a hoist and requires staging a zero tile in Dst, costing about 14\% at FP32.
+ At BF16, Dst allocation also changes and the subtraction runs on the FPU instead of the SFPU, holding the cost to about 1\%.
+ Moving the masks to DM removes mask construction and masked selection.
+-This change produces the largest step speedup, $3.19\times$ at BF16 and $1.93\times$ at FP32.
++This change produces the smallest step speedup, $3.19\times$ at BF16 and $1.93\times$ at FP32.
+ 
+ Moving the reciprocal to DM gains at most about 1\%, since the reciprocal is computed once per shard.
+ Compute-side row and column broadcasts provide further gains at BF16.

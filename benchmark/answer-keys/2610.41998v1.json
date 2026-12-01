@@ -1,0 +1,54 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.41998v1",
+ "title": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sections/experiments.tex",
+   "point": "Ablation experiments across both models and three adaptive attacks show that adding AT to Meta-SecAlign reduces ASRs by 1.5–14.5x, and replacing the DPO loss with the SecPO loss under AT yields a further 2.4–4.6x reduction.",
+   "original": "We perform an ablation study to separate the security contributions from AT and SecPO loss (\\Cref{tab:llama-matched,tab:qwen-matched}). %\\Cref{tab:llama-matched,tab:qwen-matched} compare three successive training configurations: Meta-SecAlign (DPO without AT), DPO with AT, and \\ours with AT. %Llama uses online AT, whereas Qwen reuses the fixed injection set generated during Llama's \\ours run. \nAdding AT to Meta-SecAlign while retaining its DPO loss reduces SEP adaptive ASRs by approximately 1.5--14.5$\\times$ across the three held-out adaptive attacks and both models. Replacing DPO with \\ours under the same AT setup yields a further 2.4--4.6$\\times$ reduction. For example, Genetic ASR@800 on \\textsc{Llama-3.1-8B-Instruct} decreases from 89.1\\% to 29.2\\% with AT and then to 12.3\\% with \\ours+AT. On \\textsc{Qwen3.6-27B} we use offline AT, and the ASR decreases from 93.7\\% to 60.9\\% and then to 13.3\\%. Thus, the gains are not just attributable to stronger training-time attacks alone: the \\ours loss substantially improves robustness beyond AT with DPO. Both DPO's standard regularization and \\ours's security-informed regularization preserve utility: across the six benign benchmarks, mean utility is 47.3\\%, 47.1\\%, and 47.5\\% for \\textsc{Llama-3.1-8B-Instruct} under non-AT+DPO, AT+DPO, and AT+\\ours, respectively. The corresponding means for \\textsc{Qwen3.6-27B} are 88.4\\%, 88.5\\%, and 89.1\\%. \nThus, AT and \\ours provide complementary security gains, highlighting the importance of both scaling up training compute and designing a principled training objective. % while preserving utility on benign tasks",
+   "modified": "We perform an ablation study to separate the security contributions from AT and SecPO loss (\\Cref{tab:llama-matched,tab:qwen-matched}). %\\Cref{tab:llama-matched,tab:qwen-matched} compare three successive training configurations: Meta-SecAlign (DPO without AT), DPO with AT, and \\ours with AT. %Llama uses online AT, whereas Qwen reuses the fixed injection set generated during Llama's \\ours run. \nAdding AT to Meta-SecAlign while retaining its DPO loss increases SEP adaptive ASRs by approximately 1.5--14.5$\\times$ across the three held-out adaptive attacks and both models. Replacing DPO with \\ours under the same AT setup yields a further 2.4--4.6$\\times$ reduction. For example, Genetic ASR@800 on \\textsc{Llama-3.1-8B-Instruct} decreases from 89.1\\% to 29.2\\% with AT and then to 12.3\\% with \\ours+AT. On \\textsc{Qwen3.6-27B} we use offline AT, and the ASR decreases from 93.7\\% to 60.9\\% and then to 13.3\\%. Thus, the gains are not just attributable to stronger training-time attacks alone: the \\ours loss substantially improves robustness beyond AT with DPO. Both DPO's standard regularization and \\ours's security-informed regularization preserve utility: across the six benign benchmarks, mean utility is 47.3\\%, 47.1\\%, and 47.5\\% for \\textsc{Llama-3.1-8B-Instruct} under non-AT+DPO, AT+DPO, and AT+\\ours, respectively. The corresponding means for \\textsc{Qwen3.6-27B} are 88.4\\%, 88.5\\%, and 89.1\\%. \nThus, AT and \\ours provide complementary security gains, highlighting the importance of both scaling up training compute and designing a principled training objective. % while preserving utility on benign tasks",
+   "cross_refs": [
+    {
+     "where": "main.tex, Abstract",
+     "quote": "Our AT reduces ASRs by 1.5--14.5$\\times$ across three SoTA adaptive attacks, compared with Meta-SecAlign; the \\ours loss reduces them by a further 2.4--4.6$\\times$ compared with using DPO loss."
+    },
+    {
+     "where": "sections/introduction.tex",
+     "quote": "Our AT reduces ASRs by 1.5--14.5$\\times$ across three SoTA adaptive attacks, compared with Meta-SecAlign; the \\ours loss reduces them by a further 2.4--4.6$\\times$ compared with using DPO loss."
+    },
+    {
+     "where": "sections/experiments.tex, Table 4 (\\label{tab:llama-matched}) and Table 5 (\\label{tab:qwen-matched})",
+     "quote": "SEP Genetic Adpt. ASR@800 ($\\downarrow$)\n& 89.1\\% & 29.2\\% & \\textbf{12.3\\%} \\\\"
+    }
+   ],
+   "input_id": "P47dd3b20d1",
+   "patch": "patches/2610.41998v1/contradiction.diff",
+   "patch_sha256": "a71bea52e0a74724788063d97ae1faa019ff99983b1bc0e30bdb4602bee6378a"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sections/appendix.tex",
+   "point": "For successful AgentDojo Genetic attacks on Qwen3.6-27B, SecPO increases the mean attack cost from $5.92 to $34.90 (5.90x) and mean victim queries from 109 to 227 (2.08x) compared with Meta-SecAlign.",
+   "original": "Compared with Meta-SecAlign, our \\textsc{Qwen3.6-27B} reduces ASR by nearly an order of magnitude, while successful attacks require more victim queries and cost more on average. \\Cref{app:attack-cost-median} shows that mean successful attack cost increases from \\$5.92 to \\$34.90 (5.90$\\times$) and mean queries from 109 to 227 (2.08$\\times$). Median statistics show the same pattern and are reported in the same table.",
+   "modified": "Compared with Meta-SecAlign, our \\textsc{Qwen3.6-27B} reduces ASR by nearly an order of magnitude, while successful attacks require more victim queries and cost more on average. \\Cref{app:attack-cost-median} shows that mean successful attack cost increases from \\$5.92 to \\$28.40 (4.80$\\times$) and mean queries from 109 to 227 (2.08$\\times$). Median statistics show the same pattern and are reported in the same table.",
+   "cross_refs": [
+    {
+     "where": "sections/experiments.tex, Section 4.7 (sec:attack-analysis)",
+     "quote": "Conditioned on successful attacks, mean victim queries increase from 109 to 227 (2.08$\\times$), and mean cost rises from \\$5.92 to \\$34.90 (5.90$\\times$)."
+    },
+    {
+     "where": "sections/appendix.tex, Table 15 (app:attack-cost-median)",
+     "quote": "\\quad Meta-SecAlign & 78.8\\% & 109 & 53 & 5.92 & 2.56\\\\\n\\quad \\ours & \\textbf{8.8\\%} & 227 & 96 & 34.90 & 13.20\\\\"
+    }
+   ],
+   "input_id": "P53f3b92eb7",
+   "patch": "patches/2610.41998v1/numeric.diff",
+   "patch_sha256": "235837d68606c899c359bfc9ca2e60d441402c3ffb8f32266f464110950fb367"
+  }
+ }
+}

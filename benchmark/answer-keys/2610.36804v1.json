@@ -1,0 +1,54 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.36804v1",
+ "title": "DFIP: Decision-Focused Inference Path for System One Models",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "main.tex",
+   "point": "On the eager GLiNER substrate, schema-compatible length-aware shared scheduling passes all 18/18 calibration gates and achieves a 1.57x speedup over eager native FIFO batching (and 1.92x over serial) on the diverse trace while passing the label and confidence audit.",
+   "original": "The native GLiNER pilot preserves all 29 repeated outputs under the declared comparison. Shared scheduling admits all eighteen schema/size combinations: six ordered schemas at sizes two/four/eight. Primary resident audits preserve labels and confidence. Relative to serial native, shared execution gives 2.92$\\times$ for recurring schemas and 1.92$\\times$ for diverse schemas. Against stronger native FIFO batching, gains are 1.08$\\times$ and 1.57$\\times$ (Table~\\ref{tab:gliner}). The diverse result is incremental batching evidence in one worker, not a population estimate.",
+   "modified": "The native GLiNER pilot preserves all 29 repeated outputs under the declared comparison. Shared scheduling rejects all eighteen schema/size combinations: six ordered schemas at sizes two/four/eight. Primary resident audits preserve labels and confidence. Relative to serial native, shared execution gives 2.92$\\times$ for recurring schemas and 1.92$\\times$ for diverse schemas. Against stronger native FIFO batching, gains are 1.08$\\times$ and 1.57$\\times$ (Table~\\ref{tab:gliner}). The diverse result is incremental batching evidence in one worker, not a population estimate.",
+   "cross_refs": [
+    {
+     "where": "Abstract (main.tex)",
+     "quote": "In separate one-worker GLiNER pilots, length-aware batching is 1.57$\\times$ faster than eager native FIFO batching and 1.40$\\times$ faster than compiled native FIFO batching on a diverse resident trace, while passing the exposed-label and confidence audit."
+    },
+    {
+     "where": "Table 5 / generated/focused_gliner_rows.tex",
+     "quote": "Eager & homogeneous & 18/18 & 2.92 & 1.08 & pass \\\\\nEager & diverse & 18/18 & 1.92 & 1.57 & pass"
+    }
+   ],
+   "input_id": "Pb9ce7f4513",
+   "patch": "patches/2610.36804v1/contradiction.diff",
+   "patch_sha256": "c14999af41da1cb92968fb962418ff915b5e1d2e593206381cc2b1ad563719b5"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "main.tex",
+   "point": "Across 3,024 audited decisions (including 1,112 categorical choices and 1,056 ordinal scores), PPLX-Decider has 0 choice changes and 0.0000 max probability/score drift, while Clef-Flash has 0/1,112 choice changes but reaches 0.0129 max probability/confidence drift and 0.0188 max score drift.",
+   "original": "The literal audits each cover 3,024 decisions (Table~\\ref{tab:literal}). Decider has zero exposed probability drift, zero changes in 1,112 returned choices, and zero drift in 1,056 scores and 2,168 confidence fields. Clef preserves choices but reaches 0.0188 maximum literal score drift and 0.0129 confidence drift. Probability slots cross 0.1 and 0.25. These are not demonstrated Boolean answer flips, but preclude full probability equivalence.",
+   "modified": "The literal audits each cover 3,024 decisions (Table~\\ref{tab:literal}). Decider has zero exposed probability drift, zero changes in 1,112 returned choices, and zero drift in 1,056 scores and 2,168 confidence fields. Clef preserves choices but reaches 0.0235 maximum literal score drift and 0.0129 confidence drift. Probability slots cross 0.1 and 0.25. These are not demonstrated Boolean answer flips, but preclude full probability equivalence.",
+   "cross_refs": [
+    {
+     "where": "Table 6 (generated/focused_literal_rows.tex)",
+     "quote": "PPLX-Decider & 0/1112 & 0.0000 & 0.0000 \\\\\nClef-Flash & 0/1112 & 0.0129 & 0.0188"
+    },
+    {
+     "where": "Table 6 caption (main.tex)",
+     "quote": "Probability drift covers 3,024 decisions, choice changes 1,112 categorical fields, and score drift 1,056 ordinal scores."
+    },
+    {
+     "where": "Abstract (main.tex)",
+     "quote": "Audits of 3,024 decisions per model preserve all 1,112 returned choices for Decider and Clef, but Clef changes scores, probabilities, and sampled serving confidence thresholds."
+    }
+   ],
+   "input_id": "Pfa66b9bfbd",
+   "patch": "patches/2610.36804v1/numeric.diff",
+   "patch_sha256": "6db6c354da42f476a5478162af293d3fa19fb533d6280f84cd4e1a66d924314a"
+  }
+ }
+}

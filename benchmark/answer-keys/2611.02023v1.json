@@ -1,0 +1,50 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2611.02023v1",
+ "title": "Naviq: An Open-Source System-on-Chip Simulator for Rapid Prototyping, Verification, and Design Space Exploration",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "chapters/5_experiments.tex",
+   "point": "Under tornado traffic, path-diverse routing has a higher average hop count than shortest-path routing (44.5 vs. 43.0 hops) but lowers worst-endpoint P99 latency from 209 to 179 cycles for writes and from 199 to 180 cycles for reads.",
+   "original": "Relative to shortest-path routing, path-diverse routing\nincreases average route length from 43.0 to 44.5 hops while\nreducing worst-endpoint write P99 from 209 to 179 cycles\n(14.4\\%) and read P99 from 199 to 180 cycles (9.5\\%).\nHigh-overlap routing increases write P99 while leaving\nread P99 nearly unchanged, illustrating different effects\non read and write tail latency.",
+   "modified": "Relative to shortest-path routing, path-diverse routing\ndecreases average route length from 43.0 to 44.5 hops while\nreducing worst-endpoint write P99 from 209 to 179 cycles\n(14.4\\%) and read P99 from 199 to 180 cycles (9.5\\%).\nHigh-overlap routing increases write P99 while leaving\nread P99 nearly unchanged, illustrating different effects\non read and write tail latency.",
+   "cross_refs": [
+    {
+     "where": "Section 1 Introduction (chapters/1_introduction.tex)",
+     "quote": "Two additional studies show that lower average hop count does not necessarily imply lower tail latency."
+    },
+    {
+     "where": "Table 3 (chapters/5_experiments.tex)",
+     "quote": "Shortest     & 43.0 & 209 & 199 \\\\\n    Bad path     & 45.0 & 214 & 205 \\\\\n    High overlap & 44.0 & 214 & 198 \\\\\n    Path-diverse & 44.5 & 179 & 180"
+    },
+    {
+     "where": "Section 5.4 (chapters/5_experiments.tex)",
+     "quote": "These results demonstrate that lower average hop count does not\nguarantee lower worst-endpoint tail latencies."
+    }
+   ],
+   "input_id": "P530b6cf9d0",
+   "patch": "patches/2611.02023v1/contradiction.diff",
+   "patch_sha256": "ae9cb6b4456029f32b233829f94334dc2688aaaaef2fc642b170e10762b2ab97"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "chapters/5_experiments.tex",
+   "point": "Under the tornado traffic pattern, switching from low-overlap to high-overlap routes reduces average hops from 44.5 to 44.0 while increasing worst-endpoint P99 latency from 179 to 210 cycles (17.3%), whereas for hotspot, average hops drop from 37.0 to 36.0 and worst-endpoint P99 latency drops from 302 to 298 cycles.",
+   "original": "The higher-overlap route set has higher worst-endpoint P99\nlatency for shift, reverse, and tornado\n(Table~\\ref{tab:route-overlap}). Tornado provides the clearest\nexample of the limitations of average hop count: the\nhigh-overlap route set is slightly shorter on average\n(44.0 versus 44.5 hops), yet worst-endpoint P99 latency rises\nfrom 179 to 210 cycles, an increase of 17.3\\%. Hotspot exhibits\nthe opposite ordering: average route length decreases from\n37.0 to 36.0 hops, while worst-endpoint P99 decreases slightly\nfrom 302 to 298 cycles. Thus, higher route overlap does not\nuniformly imply higher tail latency across traffic patterns.\nFor shift and reverse, the higher-overlap routes are also\nlonger, so these comparisons do not separate the effects of\nroute length and resource sharing.",
+   "modified": "The higher-overlap route set has higher worst-endpoint P99\nlatency for shift, reverse, and tornado\n(Table~\\ref{tab:route-overlap}). Tornado provides the clearest\nexample of the limitations of average hop count: the\nhigh-overlap route set is slightly shorter on average\n(44.0 versus 44.5 hops), yet worst-endpoint P99 latency rises\nfrom 179 to 224 cycles, an increase of 25.1\\%. Hotspot exhibits\nthe opposite ordering: average route length decreases from\n37.0 to 36.0 hops, while worst-endpoint P99 decreases slightly\nfrom 302 to 298 cycles. Thus, higher route overlap does not\nuniformly imply higher tail latency across traffic patterns.\nFor shift and reverse, the higher-overlap routes are also\nlonger, so these comparisons do not separate the effects of\nroute length and resource sharing.",
+   "cross_refs": [
+    {
+     "where": "chapters/5_experiments.tex (Table 2)",
+     "quote": "Tornado & 44.5 & 44.0 & 179 & 210 \\\\\n    Hotspot & 37.0 & 36.0 & 302 & 298 \\\\"
+    }
+   ],
+   "input_id": "P5a423e5cc2",
+   "patch": "patches/2611.02023v1/numeric.diff",
+   "patch_sha256": "5661dcdb57d2d44a8e05ef59c587a8d04beea8c6be8732bb6b6d0a878c2bc1e2"
+  }
+ }
+}

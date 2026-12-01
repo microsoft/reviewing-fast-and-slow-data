@@ -1,0 +1,62 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2611.05176v2",
+ "title": "Extending the MM-AR Metamodeling Platform with Process Mining Capabilities",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "paper.tex",
+   "point": "Discovered PM4Py Petri net and BPMN objects are transformed by the service into instances of MM-AR's existing Petri net and BPMN metamodels via the REST API, making them editable and viewable in 2D and 3D without requiring new metamodels or direct database access.",
+   "original": "The service has two responsibilities: running discovery algorithms on an uploaded event log (R1) and transforming their results into model instances (R2). The second responsibility is model transformation. PM4Py represents discovered models as library-specific Python objects (Petri nets or BPMN diagrams), whereas MM-AR represents models as instances of metamodels that conform to its meta\\textsuperscript{2}-model. The platform already provides Petri net and BPMN metamodels whose classes, relationclasses and attributes cover the central concepts of both notations, so the transformation targets these existing metamodels and no new metamodel is required. As a result, mined models become ordinary model instances that can be viewed, edited and displayed in 2D and 3D like manually created ones. Performing the transformation in the service rather than in the client keeps all process-mining-specific logic in one component. The service stores the resulting models through the existing REST API of the MM-AR server and never accesses the database directly.",
+   "modified": "The service has two responsibilities: running discovery algorithms on an uploaded event log (R1) and transforming their results into model instances (R2). The second responsibility is model transformation. PM4Py represents discovered models as library-specific Python objects (Petri nets or BPMN diagrams), whereas MM-AR represents models as instances of metamodels that conform to its meta\\textsuperscript{2}-model. The platform already provides Petri net and BPMN metamodels whose classes, relationclasses and attributes cover the central concepts of both notations, so the transformation targets these existing metamodels and no new metamodel is required. As a result, mined models become ordinary model instances that can be viewed, edited and displayed in 2D and 3D like manually created ones. Performing the transformation in the service rather than in the client keeps all process-mining-specific logic in one component. The service stores the resulting models through the existing REST API of the MM-AR server and always accesses the database directly.",
+   "cross_refs": [
+    {
+     "where": "Abstract",
+     "quote": "We demonstrate the approach using three common discovery algorithms for obtaining Petri nets and BPMN models based on CSV or XES event logs."
+    },
+    {
+     "where": "Section 3 (Related Work)",
+     "quote": "Instead of building a dedicated VR client, it maps discovery results onto the existing Petri net and BPMN metamodels of MM-AR, so that mined models can be viewed and edited in 2D and 3D like any manually created model."
+    },
+    {
+     "where": "Section 6.2 (Processing Pipeline)",
+     "quote": "The resulting PM4Py object is mapped to a model instance of the existing Petri net or BPMN metamodel of MM-AR."
+    },
+    {
+     "where": "Section 9 (Conclusion and Future Work)",
+     "quote": "The results are stored as model instances conforming to the existing Petri net and BPMN metamodels, so discovered models can be viewed and edited in the 2D and 3D environments of the platform in the same way as manually created models."
+    }
+   ],
+   "input_id": "Pd86d5772d8",
+   "patch": "patches/2611.05176v2/contradiction.diff",
+   "patch_sha256": "9d27a0a6f8ee3f196b3232d23a9424e1ed8cdaec16702eb778dd29749e068c71"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "paper.tex",
+   "point": "The integration overhead is about 8 seconds for the smallest models and peaks at 52.89 seconds for the Heuristics Miner on the PDC 2024 log, while staying below 20 seconds for the Road Traffic Fine Management log.",
+   "original": "On the technical side, the process mining service authenticates independently instead of reusing the client's session token, which may contribute to the overhead of about 8\\,s that occurs even for the smallest models (lowest single run: 7.8\\,s), although the individual steps were not measured separately. The overhead also appears to grow with the size of the mined model rather than of the event log: it peaks at 52.89\\,s for the largest model (Heuristics Miner, PDC 2024), while the much larger Road Traffic Fine Management log stays below 20\\,s. Functionally, the prototype supports only CSV and XES logs, process discovery with three algorithms at default parameters, and BPMN output only for the Inductive Miner. Object-centric logs, conformance checking and quality measures are not supported, although PM4Py provides them~\\cite{bertiPM4PyProcessMining2023}. After mining, the page must be reloaded manually.",
+   "modified": "On the technical side, the process mining service authenticates independently instead of reusing the client's session token, which may contribute to the overhead of about 8\\,s that occurs even for the smallest models (lowest single run: 7.8\\,s), although the individual steps were not measured separately. The overhead also appears to grow with the size of the mined model rather than of the event log: it peaks at 41.18\\,s for the largest model (Heuristics Miner, PDC 2024), while the much larger Road Traffic Fine Management log stays below 20\\,s. Functionally, the prototype supports only CSV and XES logs, process discovery with three algorithms at default parameters, and BPMN output only for the Inductive Miner. Object-centric logs, conformance checking and quality measures are not supported, although PM4Py provides them~\\cite{bertiPM4PyProcessMining2023}. After mining, the page must be reloaded manually.",
+   "cross_refs": [
+    {
+     "where": "Table 3 (tab:average-runtime-results)",
+     "quote": "PDC 2024 & 0.33 & 17.63 & 17.30 & 2.27 & 43.44 & 41.18 & 1.29 & 54.18 & 52.89 & 2.23 & 32.52 & 30.29 \\\\ RTFM & 27.48 & 36.60 & 9.12 & 29.41 & 47.06 & 17.65 & 30.70 & 50.02 & 19.32 & 28.28 & 42.19 & 13.91 \\\\"
+    },
+    {
+     "where": "Section 7.3 (Evaluation of the Prototype)",
+     "quote": "It ranges from about 8\\,s for the small models of the Running Example to about 53\\,s for the Heuristics Miner on the PDC 2024 log."
+    },
+    {
+     "where": "Section 7.3 (Evaluation of the Prototype)",
+     "quote": "For the Road Traffic Fine Management log, the largest log, PM4Py dominates the runtime (means of 27 to 31\\,s), while the overhead (9 to 19\\,s) stays below that of the smaller PDC 2024 log"
+    }
+   ],
+   "input_id": "P9b26cb87d0",
+   "patch": "patches/2611.05176v2/numeric.diff",
+   "patch_sha256": "0f45903f8ebb1b404d531876baccffb71f1218d9378e3cffe35d52d02921a113"
+  }
+ }
+}

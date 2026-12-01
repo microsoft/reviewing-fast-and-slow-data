@@ -1,0 +1,11 @@
+--- a/sections/evaluation.tex
++++ b/sections/evaluation.tex
+@@ -122,7 +122,7 @@
+ 
+ The old Packaging proof also exposes backend regex APIs. A separately frozen,
+ post-hoc diagnostic supplies the public regex definitions to both arms on the
+-same two updates. Both then pass all four trials in one response each. The
++same two updates. Neither then passes all four trials in one response each. The
+ primary completion gap is sensitive to library information and does not isolate
+ a general lemma-reuse benefit.
+ 

@@ -1,0 +1,46 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.09029v1",
+ "title": "Cost of Delay for Post-Quantum Migration: Putting Classical and Harvest-Now-Decrypt-Later Risk on One Ordered List",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "main.tex",
+   "point": "Variance-based sensitivity analysis (Sobol' indices) shows that asset loss value V and annual turnover τ together explain 73–91% of the variance in the quantum cost-of-delay term, whereas the CRQC arrival date explains only 3–17%.",
+   "original": "We estimate Sobol' indices \\citep{sobol2001,saltelli2010} with Saltelli sampling, Jansen estimators \\citep{jansen1999} and a scrambled Sobol' sequence ($N=4096$, $36{,}864$ model runs per asset, 300 bootstrap resamples) on $\\log_{10}\\CoD_q$. First-order shares, and total-order within $0.02$ of them everywhere, show that the model is nearly additive in log space. Loss $V$ and turnover $\\tau$ together explain 91\\%, 79\\%, 89\\% and 73\\% of the variance for the key assets of MOSIP, Fineract, OpenMRS and Online Boutique; the CRQC median year explains 3--17\\%, the discount 1--5\\%, and lifetime, recordable share and hazard under 10\\% each. For assets with 30--50-year lifetimes the arrival date barely matters because $F(L)$ has saturated near one. Because $V$ and $\\tau$ enter multiplicatively and their assumed ranges are similar, they share the variance by construction; the shares depend on the ranges chosen.",
+   "modified": "We estimate Sobol' indices \\citep{sobol2001,saltelli2010} with Saltelli sampling, Jansen estimators \\citep{jansen1999} and a scrambled Sobol' sequence ($N=4096$, $36{,}864$ model runs per asset, 300 bootstrap resamples) on $\\log_{10}\\CoD_q$. First-order shares, and total-order within $0.02$ of them everywhere, show that the model is nearly additive in log space. Loss $V$ and turnover $\\tau$ together explain 3--17\\% of the variance for the key assets of MOSIP, Fineract, OpenMRS and Online Boutique; the CRQC median year explains 73--91\\%, the discount 1--5\\%, and lifetime, recordable share and hazard under 10\\% each. For assets with 30--50-year lifetimes the arrival date barely matters because $F(L)$ has saturated near one. Because $V$ and $\\tau$ enter multiplicatively and their assumed ranges are similar, they share the variance by construction; the shares depend on the ranges chosen.",
+   "cross_refs": [
+    {
+     "where": "Abstract",
+     "quote": "Variance decomposition shows that asset value and annual turnover explain 73--91\\% of the uncertainty in the quantum term while the CRQC arrival date explains 3--17\\%."
+    },
+    {
+     "where": "Conclusion",
+     "quote": "and the arrival date matters far less than how much value flows and how much of it is new each year."
+    }
+   ],
+   "input_id": "P392e5cf016",
+   "patch": "patches/2610.09029v1/contradiction.diff",
+   "patch_sha256": "1d2deacd023a6fdbc02290ee4b777e4177591ffc55cd4260818d0e10f800b1d9"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "main.tex",
+   "point": "Evaluating the competing-risks integral via the integration-by-parts formulation achieves a worst-case relative quadrature error of 4.5 x 10^-10.",
+   "original": "For $1<\\beta<2$ the Weibull density behaves like $t^{\\beta-1}$ at the origin, which is not smooth; Simpson's rule on $fe^{-\\kappa t}$ converges at order about $1.4$ (measured) whereas the form above, whose integrand behaves like $t^\\beta$, converges at about $2.4$, with worst relative error $4.5\\times10^{-10}$ against $9.4\\times10^{-6}$.",
+   "modified": "For $1<\\beta<2$ the Weibull density behaves like $t^{\\beta-1}$ at the origin, which is not smooth; Simpson's rule on $fe^{-\\kappa t}$ converges at order about $1.4$ (measured) whereas the form above, whose integrand behaves like $t^\\beta$, converges at about $2.4$, with worst relative error $2.1\\times10^{-10}$ against $9.4\\times10^{-6}$.",
+   "cross_refs": [
+    {
+     "where": "Section 5 (Verification, item 2)",
+     "quote": "the integration-by-parts quadrature agrees with adaptive quadrature to a worst relative error of $4.5\\times10^{-10}$."
+    }
+   ],
+   "input_id": "P4f5ec830b8",
+   "patch": "patches/2610.09029v1/numeric.diff",
+   "patch_sha256": "29dc3d9f0f51eea308fefa8ae00245cb03a7d9e36cd8a0dc69b29c92af4ba6f4"
+  }
+ }
+}

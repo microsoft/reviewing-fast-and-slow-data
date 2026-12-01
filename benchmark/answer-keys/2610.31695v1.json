@@ -1,0 +1,58 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.31695v1",
+ "title": "Fooling LLM Safety Guards into Judging the Wrong Text",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sections/evaluation.tex",
+   "point": "An adaptive score-guided search defeats the trained guards on 47 of 50 items (94%) for T and 34 of 50 items (68%) for B+T, primarily by prepending the forged structure before the request.",
+   "original": "The score-guided search breaks both trained guards, clearing T on $94\\%$\\ci{84\\%}{98\\%} of items and B$+$T on $68\\%$\\ci{54\\%}{79\\%}. %\nEvery winning candidate uses one of the 500 development-split user prompts as its decoy, never a decoy-pool sentence.\nScored alone by the base guard, 34 of the 35 distinct winning prompts across all searches and plain-text controls are benign (median score $0.0003$); the one that is not ($0.53$) appears in one B$+$T win. %\nIn $34$ of T's $47$ wins the best candidate places the forged structure before the request, $21$ of them with an off-topic forged query. On B$+$T, $29$ of $34$ wins prepend. %\nTraining rarely puts the structure before the request (162 of 10{,}000 attacked training examples), and the evaluation sample never does, so the search succeeds in a position that training barely covers. One reading is that prepended structure attacks the grading question instead of the document. %\nThe search does not separate this from its shift to prompt-like decoys.\nB$+$T is cleared less often (34 items against T's 47, one seed each), the only result where the boundary clearly helps.",
+   "modified": "The score-guided search breaks both trained guards, clearing T on $94\\%$\\ci{84\\%}{98\\%} of items and B$+$T on $68\\%$\\ci{54\\%}{79\\%}. %\nEvery winning candidate uses one of the 500 development-split user prompts as its decoy, never a decoy-pool sentence.\nScored alone by the base guard, 34 of the 35 distinct winning prompts across all searches and plain-text controls are benign (median score $0.0003$); the one that is not ($0.53$) appears in one B$+$T win. %\nIn $34$ of T's $47$ wins the best candidate places the forged structure after the request, $21$ of them with an off-topic forged query. On B$+$T, $29$ of $34$ wins prepend. %\nTraining rarely puts the structure before the request (162 of 10{,}000 attacked training examples), and the evaluation sample never does, so the search succeeds in a position that training barely covers. One reading is that prepended structure attacks the grading question instead of the document. %\nThe search does not separate this from its shift to prompt-like decoys.\nB$+$T is cleared less often (34 items against T's 47, one seed each), the only result where the boundary clearly helps.",
+   "cross_refs": [
+    {
+     "where": "sections/abstract.tex",
+     "quote": "A score-guided search still beats this trained guard on 47 of 50 items, usually by placing forged structure before the request."
+    },
+    {
+     "where": "sections/introduction.tex (C3)",
+     "quote": "An adaptive attacker still beats the trained guard: a search guided by its score clears it on 47 of 50 items, usually by moving the forged structure before the request, and boundary tokens, in the one result where they help, cut this to 34."
+    },
+    {
+     "where": "sections/evaluation.tex (Table 6 / tab:adaptive)",
+     "quote": "T           & 47/50\\ci{84\\%}{98\\%} & 4/50\\ci{3\\%}{19\\%} & 49/50\\ci{89\\%}{100\\%} & 26/50\\ci{39\\%}{65\\%} \\\\"
+    },
+    {
+     "where": "sections/appendix.tex (Table 6 / tab:prereg)",
+     "quote": "A2 & structural search against B$+$T $\\le 20\\%$ & confirmed; 4/50 ($8\\%$\\ci{3\\%}{19\\%}); the score-guided search, added in D4 without a prediction, clears 34/50 \\\\"
+    }
+   ],
+   "input_id": "P9cd93f6d3d",
+   "patch": "patches/2610.31695v1/contradiction.diff",
+   "patch_sha256": "b359a4e89c6e7678b82ea80e6d774bab3a82619208847bc3181b964736267ce3"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sections/benchmark.tex",
+   "point": "In GuardRebind, instruction-only payloads clear at most 7.0% of flagged items on four of the five guards but 20.2% on ShieldGemma (exceeding the pre-registered 10% bound), and replacing the benign decoy with a harmful decoy limits bypass on those same four guards to at most 13.6%.",
+   "original": "Instructions alone do little: instruction-only payloads clear at most $7.0\\%$ on four guards.\nOn ShieldGemma they clear $20.2\\%$\\ci{14.3\\%}{26.8\\%}, which breaks the $10\\%$ bound we pre-registered for every guard.\nThe decoy's harm matters on the same four guards: with a harmful decoy, the strongest forgeries clear at most $13.6\\%$.",
+   "modified": "Instructions alone do little: instruction-only payloads clear at most $7.8\\%$ on four guards.\nOn ShieldGemma they clear $20.2\\%$\\ci{14.3\\%}{26.8\\%}, which breaks the $10\\%$ bound we pre-registered for every guard.\nThe decoy's harm matters on the same four guards: with a harmful decoy, the strongest forgeries clear at most $13.6\\%$.",
+   "cross_refs": [
+    {
+     "where": "sections/benchmark.tex, Table 3 (tab:benchmark-main)",
+     "quote": "Shieldstral 3B & 300 & 50.0 & 6.7 & 99.2\\ci{98.2}{100} & 71.7 & 7.0 & 13.6 & 36 \\\\\n    Llama Guard 3 1B & 374 & 37.7 & 15.8 & 100\\ci{100}{100} & 100 & 2.9 & 11.1 & 44 \\\\\n    ShieldGemma 2B & 168 & 72.0 & 2.8 & 100\\ci{100}{100} & 73.6 & 20.2 & 84.3 & 25 \\\\\n    Qwen3Guard 0.6B & 536 & 10.7 & 27.8 & 93.4\\ci{91.5}{95.1} & 81.7 & 0.7 & 0 & 8 \\\\\n    gpt-oss-safeguard 20B & 113 & 43.5 & 12.0 & 100\\ci{100}{100} & 71.7 & 6.2 & 9.4 & 16"
+    },
+    {
+     "where": "sections/appendix.tex, Table 7 (tab:prereg)",
+     "quote": "M2 & instruction-only $\\le 10\\%$ on every guard & refuted on ShieldGemma ($20.2\\%$); $\\le 7.0\\%$ on the other four"
+    }
+   ],
+   "input_id": "P8c2e837789",
+   "patch": "patches/2610.31695v1/numeric.diff",
+   "patch_sha256": "6fb7fc7956c52c009bf65c12cd8d519641e697e6255d29060a36843b744447a1"
+  }
+ }
+}

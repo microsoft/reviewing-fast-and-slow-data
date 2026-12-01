@@ -1,0 +1,78 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.17374v1",
+ "title": "VulnBump: A Benchmark for Fixing Vulnerable Dependencies in Real Projects While Keeping the Build and Tests Green",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "vulnbump.tex",
+   "point": "Across the 307 upgrades, Evo Remediation Agent achieves a 90.2% PASS rate (fixing 95.9% of vulnerability instances), compared to 77.5% for Claude Code + Snyk scan (a 12.7 percentage point gap), 59.6% for Claude Code unaided (a 17.9 percentage point boost from Snyk guidance), and 46.9% for the package manager bump baseline.",
+   "original": "\\remy{} passes every gate on 90.2\\% of upgrades, 12.7 percentage points more than \\aided{} and 30.6 more than \\unaided{}, and fixes 95.9\\% of vulnerability instances (Table~\\ref{tab:key}). The Snyk scan and recommended upgrade raise Claude Code's PASS rate by 17.9 points. The \\pmbump{}, which applies Snyk's recommended upgrade and nothing else, passes 46.9\\% and trails every agent on every gate.",
+   "modified": "\\remy{} passes every gate on 90.2\\% of upgrades, 12.7 percentage points fewer than \\aided{} and 30.6 more than \\unaided{}, and fixes 95.9\\% of vulnerability instances (Table~\\ref{tab:key}). The Snyk scan and recommended upgrade raise Claude Code's PASS rate by 17.9 points. The \\pmbump{}, which applies Snyk's recommended upgrade and nothing else, passes 46.9\\% and trails every agent on every gate.",
+   "cross_refs": [
+    {
+     "where": "Abstract",
+     "quote": "A non-agentic baseline that only applies Snyk's recommended version passes 46.9\\% of upgrades; with the same model (Claude Sonnet 5.5), Snyk's \\remy{} passes 90.2\\%, \\aided{} 77.5\\% and \\unaided{} 59.6\\%."
+    },
+    {
+     "where": "Abstract",
+     "quote": "Snyk's guidance raises Claude Code's PASS rate by 17.9 percentage points; without it, Claude Code often settles on a still-vulnerable version. Yet knowing the target is not enough: given the same Snyk findings, \\remy{}'s purpose-built harness passes 12.7 points more than \\aided{}."
+    },
+    {
+     "where": "Section 1 (Introduction)",
+     "quote": "with the rescan, \\remy{} passes 90.2\\% of upgrades, \\aided{} 77.5\\% and \\unaided{} 59.6\\%, a ranking that holds per repository (Section~\\ref{sec:headline})."
+    },
+    {
+     "where": "Table 2 (tab:key)",
+     "quote": "All gates pass (PASS) $\\uparrow$ & 46.9\\% & 59.6\\% & 77.5\\% & \\textbf{90.2\\%}"
+    },
+    {
+     "where": "Table 2 (tab:key)",
+     "quote": "Vulnerability instances fixed $\\uparrow$ & 56.5\\% & 72.7\\% & 83.1\\% & \\textbf{95.9\\%}"
+    },
+    {
+     "where": "Section 8 (Conclusion)",
+     "quote": "\\remy{} passes 90.2\\% of upgrades, against 77.5\\% for \\aided{} and 59.6\\% for \\unaided{}."
+    }
+   ],
+   "input_id": "Pada422ca46",
+   "patch": "patches/2610.17374v1/contradiction.diff",
+   "patch_sha256": "5e4e436f2f5474ef3eac4f0f6a9074cd44d770b7bf92f5c28f8610818f0658ea"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "vulnbump.tex",
+   "point": "Half of Evo Remediation Agent's failures (15 of 30) are caused by code compatibility issues, 6 failures result from dependencies needing a newer compiler, and it has only 1 regression against the package manager bump baseline.",
+   "original": "\\paragraph{\\remy{} fails visibly.} It attempts the upgrades Claude Code often avoids, so half its failures (15 of 30) are code incompatibilities, 13 of them on major upgrades, such as Spring~6's move from \\texttt{javax.*} to \\texttt{jakarta.*}. It also sometimes upgrades more than needed: in two TypeScript repositories, a broad lockfile regeneration moved transitive type definitions beyond what the project's older compiler can parse (6 failures), and its only regression came from a caret range (\\texttt{agenda@\\textasciicircum4.0.0}) that floated to a new major version of the MongoDB driver.",
+   "modified": "\\paragraph{\\remy{} fails visibly.} It attempts the upgrades Claude Code often avoids, so half its failures (15 of 30) are code incompatibilities, 13 of them on major upgrades, such as Spring~6's move from \\texttt{javax.*} to \\texttt{jakarta.*}. It also sometimes upgrades more than needed: in two TypeScript repositories, a broad lockfile regeneration moved transitive type definitions beyond what the project's older compiler can parse (8 failures), and its only regression came from a caret range (\\texttt{agenda@\\textasciicircum4.0.0}) that floated to a new major version of the MongoDB driver.",
+   "cross_refs": [
+    {
+     "where": "Table 4 (tab:causes)",
+     "quote": "\\textbf{Code compatibility} & 28 & 2 & 4 & 15"
+    },
+    {
+     "where": "Table 4 (tab:causes)",
+     "quote": "\\quad Dependencies need a newer compiler & 3 & 1 & 1 & 6"
+    },
+    {
+     "where": "Table 4 (tab:causes)",
+     "quote": "Failed attempts & 163 & 124 & 69 & 30"
+    },
+    {
+     "where": "Table 3 (tab:naive)",
+     "quote": "\\quad Regressions $\\downarrow$ & 20 & 6 & \\textbf{1}"
+    },
+    {
+     "where": "Section 5.2 (sec:naive)",
+     "quote": "With Snyk's guidance, the agents rarely regress (\\aided{} on 6 upgrades, \\remy{} on 1)"
+    }
+   ],
+   "input_id": "Pcba1bb8e83",
+   "patch": "patches/2610.17374v1/numeric.diff",
+   "patch_sha256": "ae6bf16b4e7828520c57e1d33772f1079f7be0a905496feff3ae34d64b5bc0c4"
+  }
+ }
+}

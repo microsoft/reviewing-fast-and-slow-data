@@ -1,0 +1,9 @@
+--- a/sec1-intro.tex
++++ b/sec1-intro.tex
+@@ -30,5 +30,5 @@
+ The compiler checks their applicability, applies the corresponding IR transformations, and lowers the result without handwritten low-level kernels.
+ 
+ We evaluate Gaussian elimination, five-point stencil, and symmetric rank-$k$ update using CUDA programs derived from benchmark suites, subject to the scope and target-independent canonicalization of Section~\ref{sec:bg-workload}; for each workload, all configurations share the same CUDA input and differ only in their annotation sets.
+-The best measured annotation sets yield $4.2\times$ at BF16 for \texttt{gaussian} and $2.1$--$2.2\times$ at FP32 for \texttt{gaussian} and \texttt{jacobi\_2d}, relative to the compiler's own default realizations, in which arithmetic runs on compute, data manipulation on DM, guards become compute-side masked selects, and all DM work uses a single lane.
++The best measured annotation sets yield $3.8\times$ at BF16 for \texttt{gaussian} and $2.1$--$2.2\times$ at FP32 for \texttt{gaussian} and \texttt{jacobi\_2d}, relative to the compiler's own default realizations, in which arithmetic runs on compute, data manipulation on DM, guards become compute-side masked selects, and all DM work uses a single lane.
+ The preferred per-core realization depends on the surrounding policies, arithmetic precision, and loop schedule.

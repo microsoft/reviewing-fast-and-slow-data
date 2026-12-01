@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -227,7 +227,7 @@
+ 
+ For a single replacement, the paper proves that the difference map has
+ rank equal to the number of butterflies sharing its twiddle, a count
+-that halves by layer. One replacement per layer attains rank 254 for
++that halves by layer. One replacement per layer attains rank 252 for
+ ML-KEM and 255 for ML-DSA on 256-coefficient inputs. ML-KEM omits the
+ final adjacent-coefficient layer used by ML-DSA. With the map and
+ difference known, this pattern determines every coefficient except the

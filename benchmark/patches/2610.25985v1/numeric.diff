@@ -1,0 +1,11 @@
+--- a/e25_rsi.tex
++++ b/e25_rsi.tex
+@@ -16,7 +16,7 @@
+ 
+ \paragraph{E25b: the loop moves, and it stops below supervised training.}
+ Every typed arm ends above its own anchor-only starting point. The peaks come before the last round:
+-at seed 0 the gate peaks at 30.48\% in round 4 and ends at 28.80\%, averaging 29.39\% over three
++at seed 0 the gate peaks at 30.48\% in round 4 and ends at 29.40\%, averaging 29.39\% over three
+ seeds. The induced graph grows from 1{,}015 to
+ 1{,}257 edges (Figure~\ref{fig:e25loop}). Full supervised training on the same fold reaches 32.15\%.
+ No arm closes that gap. The high-precision band also stays at half its width: accepted accuracy holds

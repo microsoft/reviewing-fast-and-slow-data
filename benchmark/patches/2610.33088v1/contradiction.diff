@@ -1,0 +1,11 @@
+--- a/sections/5_Results.tex
++++ b/sections/5_Results.tex
+@@ -106,7 +106,7 @@
+ %\textbf{Case study.} 
+ 
+ 
+-\textbf{RQ3. Do LLMs recognize infeasible specifications?} This study is conducted on G1 circuits. As shown, Opus~5.5 performs best by flagging 10-11 of the 12 infeasible specifications with almost no false alarms. Haiku~5.5 and GPT-6-luna at low effort flag frequently but also produce false alarms on feasible tasks. 
++\textbf{RQ3. Do LLMs recognize infeasible specifications?} This study is conducted on G1 circuits. As shown, Opus~5.5 performs best by flagging 10-11 of the 12 infeasible specifications with high false alarms. Haiku~5.5 and GPT-6-luna at low effort flag frequently but also produce false alarms on feasible tasks. 
+ Increasing reasoning effort did not improve infeasibility detection, which is consistent with findings in~\cite{kirichenko2025abstentionbench}.  Moreover, detection capability is not fully aligned with porting skill, since GPT-6.1-sol, the strongest GPT model, ports well but rarely flags an infeasible specification. It frequently returns designs that silently miss an unreachable limit.
+ 
+ \textbf{RQ4. More reasoning or simulation feedback?} Our studies show that more reasoning helps only the strongest models, while increasing token cost (Fig.~\ref{fig:levers}). 

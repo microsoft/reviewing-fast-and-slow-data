@@ -1,0 +1,11 @@
+--- a/sections/experiments.tex
++++ b/sections/experiments.tex
+@@ -21,7 +21,7 @@
+ 
+ The three short requests generate \GenerationSpeedRange{} tokens per second. Their outputs include a physical explanation, a Python function and a Chinese explanation; the complete token sequences and text are preserved in the logs. These examples demonstrate operation across several kinds of input. Their timing also reflects a changing machine state, so the rows are not a comparison of language or task speed. \RetrievalOutcome{} The larger retrieval request has \LongPromptTokens{} input tokens and takes \LongPromptTTFT{} seconds to produce its first token.
+ 
+-The working set remains much smaller than the checkpoint. Across these requests, the largest sampled process footprint is \GenerationPeakFootprint{}\,GiB, while the checkpoint occupies 337.6\,GiB on disk. Figure~\ref{fig:working-set} shows how footprint changes during prefill and generation. Footprint, expert-buffer capacity and MLX allocations measure different things: the dense weights plus the configured cache are not a sufficient estimate of the peak.
++The working set remains much larger than the checkpoint. Across these requests, the largest sampled process footprint is \GenerationPeakFootprint{}\,GiB, while the checkpoint occupies 337.6\,GiB on disk. Figure~\ref{fig:working-set} shows how footprint changes during prefill and generation. Footprint, expert-buffer capacity and MLX allocations measure different things: the dense weights plus the configured cache are not a sufficient estimate of the peak.
+ 
+ \begin{figure}[htbp]
+ \centering

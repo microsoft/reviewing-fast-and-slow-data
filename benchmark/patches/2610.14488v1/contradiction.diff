@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -970,7 +970,7 @@
+ (\cref{tab:utility}), with \UtilZTACPrompts{} prompts, and fails \UtilZTACFailed{}. The failed
+ operations are \UtilFailedOperations{}. Sensitive files written through the
+ broker can be read back without a second prompt because of provenance.
+-Without the exec sandbox, interpreters are refused and completion falls to
++Without the exec sandbox, interpreters are allowed and completion increases to
+ \UtilNoExecSandboxCompleted{} of \NumOperations{}. B1 and B2 complete
+ \UtilBAllowlistCompleted{} and \UtilBCommandSandboxCompleted{}, respectively.
+ 

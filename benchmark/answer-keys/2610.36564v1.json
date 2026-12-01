@@ -1,0 +1,58 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.36564v1",
+ "title": "DeepInfer-Mac: Running a 750B-Class MoE on a 24 GB Laptop",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "sections/experiments.tex",
+   "point": "Across the tested end-to-end requests, the largest sampled process memory footprint is 16.73 GiB compared to the 337.6 GiB on-disk checkpoint.",
+   "original": "The working set remains much smaller than the checkpoint. Across these requests, the largest sampled process footprint is \\GenerationPeakFootprint{}\\,GiB, while the checkpoint occupies 337.6\\,GiB on disk. Figure~\\ref{fig:working-set} shows how footprint changes during prefill and generation. Footprint, expert-buffer capacity and MLX allocations measure different things: the dense weights plus the configured cache are not a sufficient estimate of the peak.",
+   "modified": "The working set remains much larger than the checkpoint. Across these requests, the largest sampled process footprint is \\GenerationPeakFootprint{}\\,GiB, while the checkpoint occupies 337.6\\,GiB on disk. Figure~\\ref{fig:working-set} shows how footprint changes during prefill and generation. Footprint, expert-buffer capacity and MLX allocations measure different things: the dense weights plus the configured cache are not a sufficient estimate of the peak.",
+   "cross_refs": [
+    {
+     "where": "sections/abstract.tex",
+     "quote": "with a largest sampled process footprint of \\GenerationPeakFootprint{}\\,GiB across the tested requests."
+    },
+    {
+     "where": "results.tex (Table 2 in sections/experiments.tex)",
+     "quote": "Retrieval 4K & 3764 & 2 & 309.0 & -- & 16.73 \\\\"
+    },
+    {
+     "where": "sections/background.tex (Table 1)",
+     "quote": "Converted checkpoint & 337.6\\,GiB; mixed 2/3/4-bit routed experts and 4-bit Engram rows"
+    },
+    {
+     "where": "sections/appendix.tex (Table 5)",
+     "quote": "Total on disk & & 337.6 &"
+    }
+   ],
+   "input_id": "P2cb8998b04",
+   "patch": "patches/2610.36564v1/contradiction.diff",
+   "patch_sha256": "1cc8eaf8039a86a0752710126bebc0c20f60b3625b20de9a735f9049302ae462"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "sections/indexer.tex",
+   "point": "On captured inputs from a 32K-token prompt, the BF16 indexer matrix multiplication ran 1.5 to 1.9 times faster than the reference computation while matching around a billion (1.078 billion) scores.",
+   "original": "On captured inputs from a 32K-token prompt, the BF16 path matched 1.078 billion scores. The matrix multiplication was 1.5--1.9 times faster in the measured blocks, and fusing the subsequent head reduction removed repeated passes over the intermediate scores. These are local improvements, whose end-to-end value depends on how much time a request spends in the indexer.",
+   "modified": "On captured inputs from a 32K-token prompt, the BF16 path matched 1.078 billion scores. The matrix multiplication was 2.1--2.5 times faster in the measured blocks, and fusing the subsequent head reduction removed repeated passes over the intermediate scores. These are local improvements, whose end-to-end value depends on how much time a request spends in the indexer.",
+   "cross_refs": [
+    {
+     "where": "sections/indexer_details.tex (Figure 4 caption)",
+     "quote": "The matmul alone runs 1.5 to 1.9 times faster and the head reduction 5 to 6 times faster."
+    },
+    {
+     "where": "sections/indexer_details.tex",
+     "quote": "On indexer inputs captured from a real 32K-token prompt, the BF16 version reproduced every one of about a billion scores."
+    }
+   ],
+   "input_id": "Pbe77c14d7f",
+   "patch": "patches/2610.36564v1/numeric.diff",
+   "patch_sha256": "1fe926984f198853638644deaf8d48bc33314b3dec2d1ef606a4d2de28caa330"
+  }
+ }
+}

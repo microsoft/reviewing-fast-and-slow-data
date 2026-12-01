@@ -1,0 +1,50 @@
+{
+ "_generated": "authors' release builder (not released); reduced answer key: planted edit only",
+ "arxiv": "2610.27930v1",
+ "title": "Benchmarking CPU, GPU, and ML Power-Flow Solvers from 14 to 70,000 Buses",
+ "license": "http://creativecommons.org/licenses/by/4.0/",
+ "note": "The 'modified' paragraphs are NOT the authors' text: they are deliberately planted errors written by a model for this benchmark.",
+ "generator_model": "gemini-4-argon",
+ "variants": {
+  "contradiction": {
+   "error_type": "contradiction",
+   "file": "main.tex",
+   "point": "At 5 iterations, gpusim2grid achieves a worst-case KCL mismatch of 2.31e-10 across 9,000 scenarios on 15 grids, satisfying the 1e-8 tolerance.",
+   "original": "At 5 iterations, gpusim2grid is as precise as the reference CPU solver in all cases (9,000 scenarios $\\times$ 15 grids): worst-case KCL mismatch is $2.31\\times10^{-10}$, below the $10^{-8}$ tolerance (Table~\\ref{tab:kcl_9k}); all reported timings in the next sections use 5 iterations for gpusim2grid. All Newton-Raphson-based solvers solve the PF problem, independently validated by our evaluator (full per-solver results in Table~\\ref{tab:suppl_kcl9k_fll}, Section~\\ref{sec:supp_kcl_baselines}).",
+   "modified": "At 5 iterations, gpusim2grid is as precise as the reference CPU solver in all cases (9,000 scenarios $\\times$ 15 grids): worst-case KCL mismatch is $2.31\\times10^{-10}$, exceeding the $10^{-8}$ tolerance (Table~\\ref{tab:kcl_9k}); all reported timings in the next sections use 5 iterations for gpusim2grid. All Newton-Raphson-based solvers solve the PF problem, independently validated by our evaluator (full per-solver results in Table~\\ref{tab:suppl_kcl9k_fll}, Section~\\ref{sec:supp_kcl_baselines}).",
+   "cross_refs": [
+    {
+     "where": "Table 1 (\\ref{tab:kcl_9k})",
+     "quote": "\\textbf{gpusim2grid (5 iter)} & \\textbf{15 (70000)} & NA & \\textbf{8.91e-14} & \\textbf{2.31e-10}"
+    },
+    {
+     "where": "Table 1 caption (\\ref{tab:kcl_9k})",
+     "quote": "5 iterations is the lowest budget meeting the $10^{-8}$ tolerance used throughout."
+    },
+    {
+     "where": "Table 3 (\\ref{tab:suppl_kcl9k_fll}) and Section \\ref{sec:supp_kcl_baselines}",
+     "quote": "gpusim2grid (5 iter) & 15 (70000) & NA & 8.91e-14 & 2.31e-10"
+    }
+   ],
+   "input_id": "Pab44da34c8",
+   "patch": "patches/2610.27930v1/contradiction.diff",
+   "patch_sha256": "55cc6d53eb85374537d4ac0e0a269348181194f64e8eaa39bb576dd23a13bc13"
+  },
+  "numeric": {
+   "error_type": "numeric",
+   "file": "main.tex",
+   "point": "The Open Load Flow (olf) solver has a worst-case KCL mismatch of 1.75e-06 and a mean mismatch of 4.4e-10 across the 15 benchmarked grids.",
+   "original": "Open Load Flow's (the default solver of pypowsybl) worst-case mismatch is $1.75e-06$ because it does not use the $\\|\\cdot\\|_\\infty$ norm internally but the $\\|\\cdot\\|_2$ norm; this is why some values can occasionally exceed $1e-8$, even though the mean mismatch is always well below the tolerance ($4.4e-10 \\ll 1e-8$).",
+   "modified": "Open Load Flow's (the default solver of pypowsybl) worst-case mismatch is $2.35e-06$ because it does not use the $\\|\\cdot\\|_\\infty$ norm internally but the $\\|\\cdot\\|_2$ norm; this is why some values can occasionally exceed $1e-8$, even though the mean mismatch is always well below the tolerance ($4.4e-10 \\ll 1e-8$).",
+   "cross_refs": [
+    {
+     "where": "main.tex, Section 5.6, Table 3 (tab:suppl_kcl9k_fll)",
+     "quote": "olf          & 15 (70000)         & 100.00\\%            &        4.4e-10  &              1.75e-06 \\\\"
+    }
+   ],
+   "input_id": "P78d98405b2",
+   "patch": "patches/2610.27930v1/numeric.diff",
+   "patch_sha256": "d3dcc8dacafdddeeebbd1d08489126b267d26cc7d3ad5ab9c3bc5354387efd8b"
+  }
+ }
+}

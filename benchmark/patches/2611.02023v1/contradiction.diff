@@ -1,0 +1,11 @@
+--- a/chapters/5_experiments.tex
++++ b/chapters/5_experiments.tex
+@@ -196,7 +196,7 @@
+ 
+ 
+ Relative to shortest-path routing, path-diverse routing
+-increases average route length from 43.0 to 44.5 hops while
++decreases average route length from 43.0 to 44.5 hops while
+ reducing worst-endpoint write P99 from 209 to 179 cycles
+ (14.4\%) and read P99 from 199 to 180 cycles (9.5\%).
+ High-overlap routing increases write P99 while leaving

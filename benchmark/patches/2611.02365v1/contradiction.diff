@@ -1,0 +1,8 @@
+--- a/Sections/section1.tex
++++ b/Sections/section1.tex
+@@ -22,4 +22,4 @@
+ 
+ \textbf{(ii)} We design \textbf{Scene-Adaptive Early Sparsification}, which disrupts the traditional serial boundary between depth estimation and Gaussian materialization. With a small probe set, SAES evaluates per-tile feature and depth consistency and activates only the minimally sufficient generation path, pruning redundant Gaussian computations while the resulting impact on quality remains controllable.
+ 
+-\textbf{(iii)} We develop \textbf{SCARF}\footnote{The SCARF simulator, Chisel RTL implementation, and evaluation artifact are open source at \SCARFartifacturl{https://github.com/MAdrid1011/SCARF} and archived at \SCARFartifacturl{https://doi.org/10.5281/zenodo.22434931}.}, a \(27.8\,\text{mm}^2\) post-layout accelerator in 28 nm that integrates FSDR and SAES for depth-guided, cost-volume-based G-3DGS encoder inference. Evaluation shows a \(2.94\times\) geometric mean speedup with maximum peak signal-to-noise ratio (PSNR) degradation below 0.072\% and a \(34.5\times\) energy-efficiency improvement over the Jetson Orin NX edge GPU.
++\textbf{(iii)} We develop \textbf{SCARF}\footnote{The SCARF simulator, Chisel RTL implementation, and evaluation artifact are open source at \SCARFartifacturl{https://github.com/MAdrid1011/SCARF} and archived at \SCARFartifacturl{https://doi.org/10.5281/zenodo.22434931}.}, a \(27.8\,\text{mm}^2\) post-layout accelerator in 28 nm that integrates FSDR and SAES for depth-guided, cost-volume-based G-3DGS encoder inference. Evaluation shows a \(2.94\times\) geometric mean speedup with maximum peak signal-to-noise ratio (PSNR) degradation above 0.072\% and a \(34.5\times\) energy-efficiency improvement over the Jetson Orin NX edge GPU.

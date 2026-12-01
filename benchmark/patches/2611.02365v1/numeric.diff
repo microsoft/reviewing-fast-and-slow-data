@@ -1,0 +1,11 @@
+--- a/Sections/section6.tex
++++ b/Sections/section6.tex
+@@ -223,7 +223,7 @@
+ 
+ \paragraph{\textbf{Area Analysis}}
+ 
+-As shown in Table~\ref{tab:area_power}, SCARF occupies 27.8 mm$^2$ in 28 nm, with the area distribution directly reflecting the workload hierarchy. The MMCU dominates at 50.4\% (14.0 mm$^2$) because it serves as the shared compute substrate across S1 through S3. Concentrating compute into one $48\times48$ array avoids the duplication of stage-specific designs. The GGU Array accounts for 17.3\% (4.80 mm$^2$), sized to run its 32 geometry-conversion PEs concurrently with the MVU. The FSDR subsystem occupies only 0.08 mm$^2$ (0.3\%), including only its 32-entry CAM, confirming that semantic indexing imposes negligible silicon cost relative to the 41\% to 62\% DRAM traffic reduction it enables. On-chip buffers (1.26 mm$^2$, 4.5\%) sustain inter-stage data reuse, while the LPDDR4X PHY (3.50\,mm$^2$, 12.6\%) reflects the unavoidable fixed analog cost of high-speed I/O.
++As shown in Table~\ref{tab:area_power}, SCARF occupies 27.8 mm$^2$ in 28 nm, with the area distribution directly reflecting the workload hierarchy. The MMCU dominates at 56.1\% (15.6 mm$^2$) because it serves as the shared compute substrate across S1 through S3. Concentrating compute into one $48\times48$ array avoids the duplication of stage-specific designs. The GGU Array accounts for 17.3\% (4.80 mm$^2$), sized to run its 32 geometry-conversion PEs concurrently with the MVU. The FSDR subsystem occupies only 0.08 mm$^2$ (0.3\%), including only its 32-entry CAM, confirming that semantic indexing imposes negligible silicon cost relative to the 41\% to 62\% DRAM traffic reduction it enables. On-chip buffers (1.26 mm$^2$, 4.5\%) sustain inter-stage data reuse, while the LPDDR4X PHY (3.50\,mm$^2$, 12.6\%) reflects the unavoidable fixed analog cost of high-speed I/O.
+ 
+ \paragraph{\textbf{Power Analysis}}
+ 
