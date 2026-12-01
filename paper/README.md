@@ -10,7 +10,8 @@
 | `abstract.tex`, `related.tex`, `leadsfull-numbers.tex` | Parts of the paper read in by `main.tex` |
 | `refs.bib` | Bibliography |
 | `figures/submissions.pdf` | The submission-growth figure (Figure `fig:submissions`), already generated |
-| `FIGURE-SPEC.md` | How that figure and the introduction's growth numbers are computed from csconferences.org data |
+| `data/ml-submissions.csv` | Submissions per year to NeurIPS and ICLR, each with the official conference source (URL and quoted sentence) |
+| `FIGURE-SPEC.md` | How that figure and the introduction's submission numbers are computed from `data/ml-submissions.csv` |
 | `main.pdf` | The paper as built from these sources |
 
 ## Building the PDF
@@ -24,9 +25,7 @@ pdfTeX from TeX Live 2022.
 review: author names are hidden and the *Data Availability* section says the repository is
 withheld. Removing `anonymous` from the class options shows the repository URL in that section.
 
-The figure is included as a ready-made PDF, so building the paper does not need its input data.
-To regenerate it, follow `FIGURE-SPEC.md`; its input is downloaded from csconferences.org's
-repository and is not redistributed here because of its license.
+The figure is included as a ready-made PDF. To regenerate it, follow `FIGURE-SPEC.md`.
 
 ## Numbers in the paper
 

@@ -2,19 +2,21 @@
 
 > **Auto-generated** by the authors' release builder (not released).
 
-Total: **1.5 MB** in 130 files (excluding this report).
+Total: **2.1 MB** in 141 files (excluding this report).
 
 | Directory | Size |
 |---|---|
-| `.` | 20.5 KB |
+| `.` | 27.3 KB |
 | `benchmark` | 488.8 KB |
+| `paper` | 597.3 KB |
 | `scores` | 1.0 MB |
 
 | File | Size |
 |---|---|
-| `LICENSE-DATA.md` | 1.1 KB |
-| `README.md` | 5.7 KB |
+| `LICENSE-DATA.md` | 1.2 KB |
+| `README.md` | 7.2 KB |
 | `TABLES-SPEC.md` | 13.7 KB |
+| `TRANSPARENCY.md` | 5.2 KB |
 | `benchmark/BUILD.md` | 3.0 KB |
 | `benchmark/answer-keys/2610.02571v2.json` | 4.1 KB |
 | `benchmark/answer-keys/2610.02658v1.json` | 4.6 KB |
@@ -139,6 +141,16 @@ Total: **1.5 MB** in 130 files (excluding this report).
 | `benchmark/patches/2611.07634v1/contradiction.diff` | 1.0 KB |
 | `benchmark/patches/2611.07634v1/numeric.diff` | 871 B |
 | `benchmark/targets.json` | 33.3 KB |
+| `paper/FIGURE-SPEC.md` | 3.4 KB |
+| `paper/README.md` | 1.7 KB |
+| `paper/abstract.tex` | 1.3 KB |
+| `paper/data/ml-submissions.csv` | 4.7 KB |
+| `paper/figures/submissions.pdf` | 16.8 KB |
+| `paper/leadsfull-numbers.tex` | 3.0 KB |
+| `paper/main.pdf` | 501.8 KB |
+| `paper/main.tex` | 43.3 KB |
+| `paper/refs.bib` | 16.8 KB |
+| `paper/related.tex` | 4.4 KB |
 | `scores/grader-judgments.jsonl.gz` | 48.1 KB |
 | `scores/real-error-counts.json` | 14.3 KB |
 | `scores/run-metrics.json` | 979.7 KB |
@@ -624,12 +636,12 @@ Rules applied to every released text and JSON file (patches included, then verif
 
 Not released: code, model prompts, reviews, pair-check leads, FSR findings, grader explanations and every other model-written text except the planted edits; real-error key files and labels; source-code repository URLs of the papers.
 
-Exempt: the public specification citation `https://github.com/microsoft/universal-artifact-sdk` (requested citation; it names the hosting organisation).
+Exempt: the public specification citation `https://github.com/microsoft/universal-artifact-sdk` (requested citation; it names the hosting organisation), and this repository's URL in the paper's Data Availability section and the random XMP UUIDs of the PDFs (`paper/`). `paper/` is copied verbatim: the paper names its authors.
 
 Post-build grep over every file (gzip members decompressed) for the author name, user name, host name, organisation names, session trailers, home paths and UUIDs:
 
 - hits outside the exempt citation: **0**
-- hits of the exempt citation: 2
+- hits of the exempt citation: 5
 
 ```text
 (none)

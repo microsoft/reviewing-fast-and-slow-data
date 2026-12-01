@@ -7,8 +7,33 @@
 
 > **Auto-generated** by the authors' release builder. Regenerate; do not edit by hand.
 
-This release is data and documentation only: it contains no code, no model prompts and no reviews
-or other model-written text, apart from the planted errors that define the benchmark.
+## The project
+
+Submissions to machine-learning conferences have grown several-fold in a few years, and
+language-model reviewers are increasingly used to help. A paper often states the same fact more
+than once: for example, the abstract reports a 3.2× speedup and a results table shows 2.3×. Such
+disagreements are errors a careful reviewer should catch, and language-model reviewers vary
+widely in whether they notice them.
+
+The paper *Reviewing Fast and Slow to Help Keep Up with AI Generation* (submitted to ACM CAIS
+2027) presents FastSlow Review (FSR). Its cheap *pair check* finds statements in a paper that may
+disagree and hands them to a reviewer agent as leads:
+
+1. For each claim, it retrieves the few sentences most likely to state the same fact.
+2. A small local model asks whether each pair can both be true.
+3. A frontier model checks the surviving pairs in one call per paper.
+
+To measure this, we planted one known error into each of two copies of 40 recent arXiv systems
+papers: a contradiction between two statements, and a wrong number. Reviewers, with and without
+leads, were scored on whether they found the planted error and on how many real errors already in
+the unmodified papers they found. The papers form a development set of 20 and a held-out set of 20.
+
+## This repository
+
+This repository holds the benchmark and the scores behind every table and number in the paper. It
+is data and documentation only: it contains no code, no model prompts and no reviews or other
+model-written text, apart from the planted errors that define the benchmark. Where a result comes
+from a computation, a written specification describes it.
 
 ## What is here
 
@@ -24,15 +49,16 @@ or other model-written text, apart from the planted errors that define the bench
 | `scores/run-metrics.json` | Numbers derived from each of the 56 review arms, pair-check runs and FSR runs, per input: tokens, cost, time, review length, stage counts, lead counts, and whether a lead or finding quotes the planted change |
 | `scores/real-error-counts.json` | Real-error COUNTS per arm/run and labelling, key sizes, bootstrap intervals |
 | `TABLES-SPEC.md` | How every table and in-text number is computed from the files above, with the expected values |
+| `TRANSPARENCY.md` | Responsible AI transparency note: intended uses, evaluation, limitations |
 | `SIZE-REPORT.md` | Sizes, the check lines of our implementation of `TABLES-SPEC.md`, anonymity scrub report |
-| `paper/` | LaTeX sources and PDF of the paper, and `FIGURE-SPEC.md` for its one generated figure (see `paper/README.md`) |
+| `paper/` | LaTeX sources and PDF of the paper, the submission counts behind its first figure, and `FIGURE-SPEC.md` for its one generated figure (see `paper/README.md`) |
 
 Development set = 20 papers, held-out set = 20 papers, each as original + contradiction + numeric
 variant (60 PDFs per set, 40 planted errors).
 
 ## Rebuilding the inputs
 
-No paper, PDF or LaTeX source is redistributed. Download each paper's source from arXiv
+No benchmark paper, PDF or LaTeX source is redistributed. Download each paper's source from arXiv
 (`eprint_url` in `benchmark/papers.json`, check `eprint_sha256`), apply the patch for a variant, and
 build as described in `benchmark/BUILD.md`. Compare the SHA-256 of the extracted text with
 `text_sha256` (what the reviewers saw); PDF bytes may differ with another TeX installation.
