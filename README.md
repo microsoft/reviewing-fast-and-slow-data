@@ -26,7 +26,6 @@ or other model-written text, apart from the planted errors that define the bench
 | `TABLES-SPEC.md` | How every table and in-text number is computed from the files above, with the expected values |
 | `SIZE-REPORT.md` | Sizes, the check lines of our implementation of `TABLES-SPEC.md`, anonymity scrub report |
 | `paper/` | LaTeX sources and PDF of the paper, and `FIGURE-SPEC.md` for its one generated figure (see `paper/README.md`) |
-| `COMPLIANCE.md` | Description of the project and repository for compliance review |
 
 Development set = 20 papers, held-out set = 20 papers, each as original + contradiction + numeric
 variant (60 PDFs per set, 40 planted errors).
