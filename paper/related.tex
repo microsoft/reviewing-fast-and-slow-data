@@ -1,0 +1,58 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Finding errors in papers with language models.}
+\citet{liu2023reviewergpt} inserted one error into each of 13 short papers and found that GPT-4
+caught about half, establishing the plant-and-detect method we use. SPOT~\cite{son2025spot} pairs
+published papers with errors their authors confirmed and finds that current models recover few of
+them unaided. FLAWS~\cite{xi2025flaws} rewrites a claim-invalidating error into peer-reviewed papers
+and asks models to localize it; \citet{teo2026beyondimitation} argue that review benchmarks should
+measure verification rather than imitation of review text, plant logical contradictions into
+papers, and propose a multi-layer review framework. Our planting and grading prompts are adapted
+from theirs. Other work flags critical problems with reasoning models~\cite{zhang2025reasoningreview},
+probes whether models can name a paper's limitations~\cite{xu2025limitgen}, or predicts retraction
+risk~\cite{chen2025pubguard}; volunteer projects already run models over published papers to flag
+errors~\cite{gibney2025nature}. These studies ask how well a model finds errors. We ask what a
+cheap finder's output does to the reviewer that receives it, and we separate planted
+contradictions from number errors, grade unmodified copies as controls, and score the same reviews
+on errors the authors left in.
+
+\paragraph{Language models as reviewers.}
+GPT-4 feedback on papers overlaps with human reviewer comments about as much as two humans
+overlap~\cite{liang2024nejmai}. Multi-agent designs split long papers across specialists
+(MARG~\cite{darcy2024marg}), structure review into stages (DeepReview~\cite{zhu2025deepreview}),
+fine-tune small open models on reviews (OpenReviewer~\cite{idahl2024openreviewer}), or simulate the
+social dynamics of review (AgentReview~\cite{jin2024agentreview}); end-to-end research systems
+include an automated reviewer~\cite{lu2024aiscientist}. Our structured reviewer follows the
+specialist-and-critique pattern. At ICLR~2025, a randomized deployment gave reviewers model
+feedback on their own reviews, and those reviewers wrote longer, more specific
+reviews~\cite{thakkar2025iclrfeedback}. That study measures machine hints given to \emph{human}
+reviewers about review quality; we measure machine hints given to \emph{model} reviewers about the
+paper's content, and find that for some models the hints shorten the review.
+
+\paragraph{Claims, numbers and contradictions.}
+Scientific claim verification checks claims against retrieved abstracts~\cite{wadden2020scifact} or
+tables~\cite{lu2023scitab}; statcheck recomputes reported test statistics in psychology papers
+without any model~\cite{nuijten2016statcheck}. Document-level natural-language inference detects
+contradictions against a fixed set of hypotheses in contracts~\cite{koreeda2021contractnli}, and
+\citet{mundler2024selfcontradictory} detect a model's contradictions with its own earlier output.
+The \pc applies the same idea to statements a paper makes about itself, with retrieval choosing which
+pairs to compare and no fixed hypothesis set.
+
+\paragraph{Hints, context and judges.}
+Irrelevant context lowers model accuracy on reasoning problems~\cite{shi2023distracted}, and models
+use information in the middle of a long context less than at its ends~\cite{liu2024lostinmiddle}.
+These results concern what a model does with information; our result concerns how much work it does
+when handed a partial list of findings. Model judges are widely used~\cite{zheng2023mtbench} and
+prefer their own generations~\cite{panickssery2024selfpreference}, which we observe as well and
+address by requiring two judges from different families to agree.
+
+\paragraph{Cascades and artifact evaluation.}
+FrugalGPT routes queries through cheaper models before expensive ones~\cite{chen2023frugalgpt}; the
+\pc is a cascade in which retrieval and a local model narrow the question before one frontier call.
+Our pipeline follows ACM Artifact Review and Badging~\cite{acm2020artifactbadging} and NISO
+RP-31-2021~\cite{niso2021rp31}, and complements checklists~\cite{pineau2021reproducibility} and agent
+benchmarks that reproduce papers from their code~\cite{siegel2024corebench,starace2025paperbench}:
+those test whether results can be regenerated, while the \pc tests whether the paper agrees with
+itself. Planting errors to measure a detector is the logic of mutation
+testing~\cite{jiaharman2011mutation}.

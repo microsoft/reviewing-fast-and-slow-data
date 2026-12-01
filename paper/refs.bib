@@ -1,0 +1,389 @@
+% refs.bib — Related work for "automated review of research papers for internal
+% inconsistencies" (target: ACM CAIS 2027).
+% Every entry below was verified at the cited URL (arXiv abstract page, ACM/NISO
+% policy page, or publisher page) before inclusion. No invented citations.
+
+%% ---------------------------------------------------------------------
+%% (a) LLMs detecting errors in scientific papers
+%% ---------------------------------------------------------------------
+
+@misc{son2025spot,
+  title         = {When AI Co-Scientists Fail: {SPOT}---a Benchmark for Automated Verification of Scientific Research},
+  author        = {Son, Guijin and Hong, Jiwoo and Fan, Honglu and Nam, Heejeong and Ko, Hyunwoo and Lim, Seungwon and Song, Jinyeop and Choi, Jinha and Paulo, Gon{\c{c}}alo and Yu, Youngjae and Biderman, Stella},
+  year          = {2025},
+  eprint        = {2505.11855},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2505.11855}
+}
+
+@misc{liu2023reviewergpt,
+  title         = {{ReviewerGPT}? An Exploratory Study on Using Large Language Models for Paper Reviewing},
+  author        = {Liu, Ryan and Shah, Nihar B.},
+  year          = {2023},
+  eprint        = {2306.00622},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2306.00622}
+}
+
+@misc{xi2025flaws,
+  title         = {{FLAWS}: A Benchmark for Error Identification and Localization in Scientific Papers},
+  author        = {Xi, Sarina and Rao, Vishisht and Payan, Justin and Shah, Nihar B.},
+  year          = {2025},
+  eprint        = {2511.21843},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2511.21843}
+}
+
+@misc{zhang2025reasoningreview,
+  title         = {Reviewing Scientific Papers for Critical Problems With Reasoning {LLM}s: Baseline Approaches and Automatic Evaluation},
+  author        = {Zhang, Tianmai M. and Abernethy, Neil F.},
+  year          = {2025},
+  eprint        = {2505.23824},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2505.23824}
+}
+
+@misc{xu2025limitgen,
+  title         = {Can {LLM}s Identify Critical Limitations within Scientific Research? A Systematic Evaluation on {AI} Research Papers},
+  author        = {Xu, Zhijian and Zhao, Yilun and Patwardhan, Manasi and Vig, Lovekesh and Cohan, Arman},
+  year          = {2025},
+  eprint        = {2507.02694},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2507.02694}
+}
+
+@misc{chen2025pubguard,
+  title         = {Pub-Guard-{LLM}: Detecting Retracted Biomedical Articles with Reliable Explanations},
+  author        = {Chen, Lihu and Fu, Shuojie and Freedman, Gabriel and Zor, Cemre and Martin, Guy and Kinross, James and Vaghela, Uddhav and Serban, Ovidiu and Toni, Francesca},
+  year          = {2025},
+  eprint        = {2502.15429},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2502.15429}
+}
+
+@article{gibney2025nature,
+  title         = {{AI} Tools Are Spotting Errors in Research Papers: Inside a Growing Movement},
+  author        = {Gibney, Elizabeth},
+  year          = {2025},
+  journal       = {Nature},
+  note          = {News feature, 07 March 2025. Discusses the Black Spatula Project, a crowd/open-source effort using LLMs to flag errors in published papers.},
+  doi           = {10.1038/d41586-025-00648-5},
+  url           = {https://www.nature.com/articles/d41586-025-00648-5}
+}
+
+%% ---------------------------------------------------------------------
+%% (b) LLM-as-reviewer / automated peer review
+%% ---------------------------------------------------------------------
+
+@article{liang2024nejmai,
+  title         = {Can Large Language Models Provide Useful Feedback on Research Papers? A Large-Scale Empirical Analysis},
+  author        = {Liang, Weixin and Zhang, Yuhui and Cao, Hancheng and Wang, Binglu and Ding, Daisy and Yang, Xinyu and Vodrahalli, Kailas and He, Siyu and Smith, Daniel and Yin, Yian and McFarland, Daniel and Zou, James},
+  year          = {2024},
+  journal       = {NEJM AI},
+  volume        = {1},
+  number        = {8},
+  doi           = {10.1056/AIoa2400196},
+  eprint        = {2310.01783},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DL},
+  url           = {https://arxiv.org/abs/2310.01783}
+}
+
+@misc{darcy2024marg,
+  title         = {{MARG}: Multi-Agent Review Generation for Scientific Papers},
+  author        = {D'Arcy, Mike and Hope, Tom and Birnbaum, Larry and Downey, Doug},
+  year          = {2024},
+  eprint        = {2401.04259},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2401.04259}
+}
+
+@misc{lu2024aiscientist,
+  title         = {The {AI} Scientist: Towards Fully Automated Open-Ended Scientific Discovery},
+  author        = {Lu, Chris and Lu, Cong and Lange, Robert Tjarko and Foerster, Jakob and Clune, Jeff and Ha, David},
+  year          = {2024},
+  eprint        = {2408.06292},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2408.06292}
+}
+
+@inproceedings{jin2024agentreview,
+  title         = {{AgentReview}: Exploring Peer Review Dynamics with {LLM} Agents},
+  author        = {Jin, Yiqiao and Zhao, Qinlin and Wang, Yiyang and Chen, Hao and Zhu, Kaijie and Xiao, Yijia and Wang, Jindong},
+  year          = {2024},
+  booktitle     = {Proceedings of EMNLP 2024},
+  eprint        = {2406.12708},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2406.12708}
+}
+
+@misc{thakkar2025iclrfeedback,
+  title         = {Can {LLM} Feedback Enhance Review Quality? A Randomized Study of 20{K} Reviews at {ICLR} 2025},
+  author        = {Thakkar, Nitya and Yuksekgonul, Mert and Silberg, Jake and Garg, Animesh and Peng, Nanyun and Sha, Fei and Yu, Rose and Vondrick, Carl and Zou, James},
+  year          = {2025},
+  eprint        = {2504.09737},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2504.09737}
+}
+
+@inproceedings{zhu2025deepreview,
+  title         = {{DeepReview}: Improving {LLM}-based Paper Review with Human-like Deep Thinking Process},
+  author        = {Zhu, Minjun and Weng, Yixuan and Yang, Linyi and Zhang, Yue},
+  year          = {2025},
+  booktitle     = {Proceedings of ACL 2025},
+  eprint        = {2503.08569},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2503.08569}
+}
+
+@inproceedings{idahl2024openreviewer,
+  title         = {{OpenReviewer}: A Specialized Large Language Model for Generating Critical Scientific Paper Reviews},
+  author        = {Idahl, Maximilian and Ahmadi, Zahra},
+  year          = {2024},
+  booktitle     = {Proceedings of NAACL 2025 (System Demonstrations)},
+  eprint        = {2412.11948},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2412.11948}
+}
+
+@misc{teo2026beyondimitation,
+  title         = {Beyond Imitation: A Framework and Benchmark for {LLM}-Assisted Peer Review},
+  author        = {Teo, Rachel S. Y. and Yamada, Yutaro and Kotyan, Shashank and Imajuku, Yuki and Clanuwat, Tarin},
+  year          = {2026},
+  eprint        = {2610.11087},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  note          = {Sakana AI. Introduces a verification-centric, error-detection benchmark built by planting logical/contradiction errors into papers, and a Multi-Layered Review (MLR) framework; our error-planting and grading prompts are adapted from this paper's contradiction-rewrite and catch-judgment prompts.},
+  url           = {https://arxiv.org/abs/2610.11087}
+}
+
+%% ---------------------------------------------------------------------
+%% (c) Scientific claim verification and numerical/statistical consistency
+%% ---------------------------------------------------------------------
+
+@inproceedings{wadden2020scifact,
+  title         = {Fact or Fiction: Verifying Scientific Claims},
+  author        = {Wadden, David and Lin, Shanchuan and Lo, Kyle and Wang, Lucy Lu and van Zuylen, Madeleine and Cohan, Arman and Hajishirzi, Hannaneh},
+  year          = {2020},
+  booktitle     = {Proceedings of EMNLP 2020},
+  eprint        = {2004.14974},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2004.14974}
+}
+
+@misc{lu2023scitab,
+  title         = {{SCITAB}: A Challenging Benchmark for Compositional Reasoning and Claim Verification on Scientific Tables},
+  author        = {Lu, Xinyuan and Pan, Liangming and Liu, Qian and Nakov, Preslav and Kan, Min-Yen},
+  year          = {2023},
+  eprint        = {2305.13186},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2305.13186}
+}
+
+@article{nuijten2016statcheck,
+  title         = {The Prevalence of Statistical Reporting Errors in Psychology (1985--2013)},
+  author        = {Nuijten, Mich{\`e}le B. and Hartgerink, Chris H. J. and van Assen, Marcel A. L. M. and Epskamp, Sacha and Wicherts, Jelte M.},
+  year          = {2016},
+  journal       = {Behavior Research Methods},
+  volume        = {48},
+  number        = {4},
+  pages         = {1205--1226},
+  doi           = {10.3758/s13428-015-0664-2},
+  url           = {https://pmc.ncbi.nlm.nih.gov/articles/PMC5101263/}
+}
+
+@inproceedings{mundler2024selfcontradictory,
+  title         = {Self-contradictory Hallucinations of Large Language Models: Evaluation, Detection and Mitigation},
+  author        = {M{\"u}ndler, Niels and He, Jingxuan and Jenko, Slobodan and Vechev, Martin},
+  year          = {2024},
+  booktitle     = {Proceedings of ICLR 2024},
+  eprint        = {2305.15852},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2305.15852}
+}
+
+@inproceedings{koreeda2021contractnli,
+  title         = {{ContractNLI}: A Dataset for Document-level Natural Language Inference for Contracts},
+  author        = {Koreeda, Yuta and Manning, Christopher D.},
+  year          = {2021},
+  booktitle     = {Findings of EMNLP 2021},
+  eprint        = {2110.01799},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2110.01799}
+}
+
+%% ---------------------------------------------------------------------
+%% (d) Hint/anchoring effects on LLMs and agents; LLM-judge self-preference
+%% ---------------------------------------------------------------------
+
+@inproceedings{shi2023distracted,
+  title         = {Large Language Models Can Be Easily Distracted by Irrelevant Context},
+  author        = {Shi, Freda and Chen, Xinyun and Misra, Kanishka and Scales, Nathan and Dohan, David and Chi, Ed and Sch{\"a}rli, Nathanael and Zhou, Denny},
+  year          = {2023},
+  booktitle     = {Proceedings of ICML 2023},
+  eprint        = {2302.00093},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2302.00093}
+}
+
+@article{liu2024lostinmiddle,
+  title         = {Lost in the Middle: How Language Models Use Long Contexts},
+  author        = {Liu, Nelson F. and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy},
+  year          = {2024},
+  journal       = {Transactions of the Association for Computational Linguistics},
+  eprint        = {2307.03172},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2307.03172}
+}
+
+@misc{panickssery2024selfpreference,
+  title         = {{LLM} Evaluators Recognize and Favor Their Own Generations},
+  author        = {Panickssery, Arjun and Bowman, Samuel R. and Feng, Shi},
+  year          = {2024},
+  eprint        = {2404.13076},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2404.13076}
+}
+
+@inproceedings{zheng2023mtbench,
+  title         = {Judging {LLM}-as-a-Judge with {MT-Bench} and {Chatbot Arena}},
+  author        = {Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and Zhuang, Siyuan and Wu, Zhanghao and Zhuang, Yonghao and Lin, Zi and Li, Zhuohan and Li, Dacheng and Xing, Eric P. and Zhang, Hao and Gonzalez, Joseph E. and Stoica, Ion},
+  year          = {2023},
+  booktitle     = {Proceedings of NeurIPS 2023 (Datasets and Benchmarks Track)},
+  eprint        = {2306.05685},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2306.05685}
+}
+
+%% ---------------------------------------------------------------------
+%% (e) Cascades / cheap-model-first systems; retrieval
+%% ---------------------------------------------------------------------
+
+@misc{chen2023frugalgpt,
+  title         = {{FrugalGPT}: How to Use Large Language Models While Reducing Cost and Improving Performance},
+  author        = {Chen, Lingjiao and Zaharia, Matei and Zou, James},
+  year          = {2023},
+  eprint        = {2305.05176},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2305.05176}
+}
+
+@article{robertson2009bm25,
+  title         = {The Probabilistic Relevance Framework: {BM25} and Beyond},
+  author        = {Robertson, Stephen and Zaragoza, Hugo},
+  year          = {2009},
+  journal       = {Foundations and Trends in Information Retrieval},
+  volume        = {3},
+  number        = {4},
+  pages         = {333--389},
+  doi           = {10.1561/1500000019},
+  url           = {https://doi.org/10.1561/1500000019}
+}
+
+%% ---------------------------------------------------------------------
+%% (f) Artifact evaluation / reproducibility
+%% ---------------------------------------------------------------------
+
+@misc{acm2020artifactbadging,
+  title         = {Artifact Review and Badging},
+  author        = {{Association for Computing Machinery}},
+  year          = {2020},
+  howpublished  = {ACM Publications Policy, version 1.1, August 2020},
+  url           = {https://www.acm.org/publications/policies/artifact-review-and-badging-current}
+}
+
+@misc{niso2021rp31,
+  title         = {Reproducibility Badging and Definitions ({NISO RP-31-2021})},
+  author        = {{National Information Standards Organization}},
+  year          = {2021},
+  howpublished  = {NISO Recommended Practice RP-31-2021},
+  doi           = {10.3789/niso-rp-31-2021},
+  url           = {https://www.niso.org/publications/rp-31-2021-badging}
+}
+
+@article{pineau2021reproducibility,
+  title         = {Improving Reproducibility in Machine Learning Research (A Report from the {NeurIPS} 2019 Reproducibility Program)},
+  author        = {Pineau, Joelle and Vincent-Lamarre, Philippe and Sinha, Koustuv and Larivi{\`e}re, Vincent and Beygelzimer, Alina and d'Alch{\'e}-Buc, Florence and Fox, Emily and Larochelle, Hugo},
+  year          = {2021},
+  journal       = {Journal of Machine Learning Research},
+  volume        = {22},
+  number        = {164},
+  pages         = {1--20},
+  eprint        = {2003.12206},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://jmlr.org/papers/v22/20-303.html}
+}
+
+@misc{siegel2024corebench,
+  title         = {{CORE-Bench}: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark},
+  author        = {Siegel, Zachary S. and Kapoor, Sayash and Nadgir, Nitya and Stroebl, Benedikt and Narayanan, Arvind},
+  year          = {2024},
+  eprint        = {2409.11363},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2409.11363}
+}
+
+@misc{starace2025paperbench,
+  title         = {{PaperBench}: Evaluating {AI}'s Ability to Replicate {AI} Research},
+  author        = {Starace, Giulio and Jaffe, Oliver and Sherburn, Dane and Aung, James and Chan, Jun Shern and Maksin, Leon and Dias, Rachel and Mays, Evan and Kinsella, Benjamin and Thompson, Wyatt and Heidecke, Johannes and Glaese, Amelia and Patwardhan, Tejal},
+  year          = {2025},
+  eprint        = {2504.01848},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2504.01848}
+}
+
+%% ---------------------------------------------------------------------
+%% (g) Planted / injected-error methodology
+%% ---------------------------------------------------------------------
+
+@article{jiaharman2011mutation,
+  title         = {An Analysis and Survey of the Development of Mutation Testing},
+  author        = {Jia, Yue and Harman, Mark},
+  year          = {2011},
+  journal       = {IEEE Transactions on Software Engineering},
+  volume        = {37},
+  number        = {5},
+  pages         = {649--678},
+  doi           = {10.1109/TSE.2010.62},
+  url           = {https://ieeexplore.ieee.org/document/5487526}
+}
+
+@misc{berger2026csconferences,
+  title        = {csconferences.org: Computer Science Conference Publication Stats},
+  author       = {Berger, Emery D.},
+  year         = {2026},
+  howpublished = {\url{https://csconferences.org}},
+  note         = {Data from \url{https://github.com/emeryberger/csconferences}, commit 43a0cd6, accessed 2026-11-12}
+}
+
+@book{kahneman2011thinking,
+  title     = {Thinking, Fast and Slow},
+  author    = {Kahneman, Daniel},
+  publisher = {Farrar, Straus and Giroux},
+  address   = {New York},
+  year      = {2011}
+}

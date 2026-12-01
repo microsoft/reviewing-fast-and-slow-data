@@ -1,0 +1,16 @@
+\begin{abstract}
+Language-model reviewers vary widely in whether they notice that two statements in a paper
+disagree. We present \emph{FastSlow Review} (FSR), whose cheap \emph{pair check} finds such disagreements and hands
+them to a reviewer agent as leads. For each claim it retrieves the few sentences most likely to state
+the same fact, asks a small local model whether each pair can both be true, and sends the surviving
+pairs to a frontier model in one call per paper. On 40 errors planted into 20 recent systems papers,
+the pair check finds 24 and raises about one lead per two unmodified papers, many of them real
+errors, for about 500 GPU-seconds and one frontier call per paper. Leads lift weak reviewers
+several-fold (an open-weight 26B model from 3 to 22 caught errors) and bring \gptsol to 35 of 40 at
+40\% of Claude Opus's cost. They also changed how Claude reviewers worked: with leads, the reviewers
+read about half as much of the paper and found about half as many of the 172 real errors already
+present in the unmodified papers. Telling the reviewer to review the whole paper first and treat the
+leads as a supplement restored both: Claude reviewers then caught 37--40 planted errors and about as many
+real errors as without leads. Systems that pass tool output to agents should measure what that
+output changes beyond its target.
+\end{abstract}
