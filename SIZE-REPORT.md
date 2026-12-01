@@ -6,14 +6,14 @@ Total: **1.5 MB** in 130 files (excluding this report).
 
 | Directory | Size |
 |---|---|
-| `.` | 20.3 KB |
+| `.` | 20.5 KB |
 | `benchmark` | 488.8 KB |
 | `scores` | 1.0 MB |
 
 | File | Size |
 |---|---|
 | `LICENSE-DATA.md` | 1.1 KB |
-| `README.md` | 5.5 KB |
+| `README.md` | 5.7 KB |
 | `TABLES-SPEC.md` | 13.7 KB |
 | `benchmark/BUILD.md` | 3.0 KB |
 | `benchmark/answer-keys/2610.02571v2.json` | 4.1 KB |

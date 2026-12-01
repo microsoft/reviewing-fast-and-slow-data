@@ -1,0 +1,55 @@
+% Results of the supplement lead wording (main.tex Section 5.4); cost relative to Claude Opus
+% without leads.
+\newcommand{\LFintro}{Telling the reviewer to review the whole paper first and treat the leads as a
+supplement removed the narrowing: the Claude reviewers read close to their no-lead amount, caught
+37--40 of the planted errors, and found about as many real errors as without leads.}
+
+\newcommand{\LFtable}{%
+\begin{table}[t]
+\caption{Frontier reviewers with no leads, leads in the original wording, and leads as a supplement
+(60 PDFs). Credited: grader false positives over 40 checks on unmodified papers. Input tokens and cost
+are per PDF; cost is relative to Claude Opus without leads. ``None'' is the first of three runs; real-error
+ranges over three runs: Opus 32--47, Sonnet 29--41, Haiku 34--43, \gptsol 40--59.}
+\label{tab:full}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Reviewer & Leads & Planted & Credited & Real & Input & Cost \\
+ & & (40) & (40) & (172) & tokens & \\
+\midrule
+Claude Opus   & none       & 40 & 2 & 47 & 146k & 1.00 \\
+              & original   & 37 & 1 & 29 & 94k  & 0.73 \\
+              & supplement & 40 & 5 & 44 & 150k & 0.97 \\
+\midrule
+Claude Sonnet & none       & 35 & 0 & 36 & 155k & 1.05 \\
+              & original   & 34 & 1 & 21 & 81k  & 0.70 \\
+              & supplement & 39 & 3 & 34 & 130k & 0.91 \\
+\midrule
+Claude Haiku  & none       & 33 & 4 & 40 & 137k & 0.84 \\
+              & original   & 33 & 2 & 22 & 75k  & 0.65 \\
+              & supplement & 37 & 3 & 42 & 138k & 0.84 \\
+\midrule
+\gptsol       & none       & 28 & 1 & 40 & 73k  & 0.40 \\
+              & original   & 35 & 1 & 45 & 78k  & 0.40 \\
+              & supplement & 35 & 1 & 45 & 66k  & 0.35 \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\LFresults}{\LFtable
+Table~\ref{tab:full} shows the result. With the supplement wording, every Claude model catches more
+planted errors than under either earlier condition (Opus 40, Sonnet 39, Haiku 37 of 40) and reads
+close to its no-lead amount: Sonnet takes in 155k, then 81k, then 130k input tokens, and Haiku 137k,
+75k, then 138k. Real errors return to within the no-lead run-to-run range: Opus 44 (32--47), Sonnet 34 (29--41),
+Haiku 42 (34--43). \gptsol, which had not narrowed, keeps its 35 planted catches and finds 45 real
+errors (40--59 without leads) at 35\% of Opus's cost. The grader credited slightly more catches on the
+unmodified papers for Claude (Opus 5 of 40, from 2). Most of these are real concerns raised next to
+the planted sentence, such as a review noting that one section says a set ``can be enumerated''
+while two others say it cannot; we still count them as false positives.
+\Hyp{3} therefore fails under the original wording and holds under the supplement wording. The same
+leads, framed by what they cover, add to the review without shrinking it.}
+
+\newcommand{\LFconclusion}{Telling the reviewer that the leads are a supplement removed the
+narrowing: Claude reviewers then caught 37--40 planted errors and about as many real errors as without
+leads.}

@@ -1,0 +1,690 @@
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\documentclass[sigconf,nonacm,anonymous,review=false]{acmart}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xspace}
+
+\newcommand{\pc}{pair check\xspace}
+\newcommand{\Pc}{Pair check\xspace}
+\newcommand{\gptsol}{\textsc{gpt}-5.6-sol\xspace}
+\newcommand{\gemma}{gemma4~26B\xspace}
+\newcommand{\qwen}{qwen3.6~27B\xspace}
+\newcommand{\RQ}[1]{\textbf{RQ#1}}
+\newcommand{\Hyp}[1]{\textbf{H#1}}
+\newcommand{\ar}{$\rightarrow$\xspace}
+
+% Results of the supplement lead wording (Section 5.4).
+\input{leadsfull-numbers}
+
+\title{Reviewing Fast and Slow to Help Keep Up with AI Generation}
+
+\author{Anonymous Author(s)}
+\affiliation{\institution{Anonymous Institution}\country{Anonymous}}
+
+\begin{document}
+
+\input{abstract}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+The load on peer review is growing quickly. Submissions to ICML grew from 2{,}473 in 2018 to
+23{,}918 in 2026, and to ICLR from 981 to 13{,}763 (Figure~\ref{fig:submissions}). Across 55
+conferences in 22 areas of computer science, submissions grew by 8\% a year on average from 2018 to
+2022 and by 17\% a year from 2022 to 2025~\cite{berger2026csconferences}. AI systems that draft
+complete papers~\cite{lu2024aiscientist} add to this load. Reviewers cannot check every claim in
+every paper, and language-model reviewers are increasingly used to help.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/submissions.pdf}
+\caption{Papers submitted per year to three machine-learning conferences. Data:
+csconferences.org~\cite{berger2026csconferences}.}
+\label{fig:submissions}
+\end{figure}
+
+A research paper often states the same fact several times: a speedup in the abstract, again in the
+evaluation, and as two cells of a table. When one of those statements is wrong, the paper usually
+contains the evidence against it. In one paper of our benchmark, the abstract says the system
+``achieves 1.18$\times$ greater goodput than the strongest baseline \dots\ in a real heterogeneous
+cluster'', and we changed the introduction to say it ``delivers 1.28$\times$ the goodput \dots\ on
+the real cluster''. Neither sentence is suspicious alone; the error only appears when a reader puts
+the two side by side. Checking every such pair by hand is tedious, and language-model reviewers
+vary widely in whether they do it. On a benchmark of 40 errors planted into
+recent systems papers, a single review by Claude Opus catches all 40, while the same review prompt
+on an open-weight 26B model running on one GPU catches 3.
+
+This paper studies a cheap component that does the side-by-side reading and hands its results to a
+reviewer agent. Our system, \emph{FastSlow Review} (FSR), joins a \emph{\pc} with a multi-stage reviewer agent,
+the \emph{FSR agent} (Section~\ref{sec:system}). The \pc splits a paper into sentences, retrieves for each claim the few
+sentences most likely to state the same fact, asks a small local model whether each pair can both
+be true, and sends the surviving pairs to a frontier model in one call per paper for confirmation.
+The pairs that survive are \emph{leads}: quoted, located statements that a reviewer agent can check
+or report. The design question for an agentic system is then twofold: how good are the leads, and
+what do they do to the agent that receives them?
+
+We find that the second question has a surprising answer. Leads raise the planted-error catch rate of
+every weak reviewer we tried, and they lift \gptsol enough that it catches 35 of 40 planted errors at
+about 40\% of Claude Opus's cost. But the same leads change how Claude reviewers \emph{work}: they
+read about half as much of the paper, write half as long a review, and report about half as many of
+the real errors already present in the unmodified papers. A hint meant to add to the review instead
+narrowed it. \LFintro
+
+\paragraph{Hypotheses and research questions.}
+We started from four hypotheses.
+\Hyp{1} (\emph{locality}): most internal errors can be exposed by comparing one sentence with a
+few others in the same paper, so a retrieval step plus a small local model can find many of them,
+and one frontier call per paper can remove most false alarms.
+\Hyp{2} (\emph{lift}): giving those leads to a reviewer agent raises the number of planted errors it
+catches, and raises it most for weak reviewers.
+\Hyp{3} (\emph{no collateral cost}): leads do not reduce what the reviewer finds elsewhere in the
+paper.
+\Hyp{4} (\emph{authority}): a reviewer agent that re-checks frontier-confirmed leads with a weaker
+model loses real errors.
+We test them through four research questions:
+\begin{itemize}
+  \item \RQ{1} How many planted errors does the \pc find, how many leads does it raise on unmodified
+        papers, what does it cost, and at which stage does it lose errors?
+  \item \RQ{2} How do leads change the planted errors caught by reviewer agents of different strength?
+  \item \RQ{3} How do leads change the rest of the review: the real errors found in unmodified papers
+        and the effort the reviewer spends?
+  \item \RQ{4} How should a multi-stage reviewer agent handle leads: re-check them or report them?
+\end{itemize}
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item A three-stage \pc (code retrieval, a small local model, one batched frontier call) that finds
+        24 of 40 planted errors while keeping about one lead per paper, at roughly 500 GPU-seconds and
+        one frontier call per paper (Section~\ref{sec:pc}).
+  \item An integration of the \pc into an artifact-evaluation pipeline, where its leads become
+        quoted, hash-bound judge findings that a reviewer agent receives (Section~\ref{sec:system}).
+  \item A controlled study of 16 reviewer configurations (six models with and without leads, and four
+        with a second lead wording) on 60
+        PDFs, scored on planted errors and on a two-judge key of 172 real errors in the unmodified
+        papers (Sections~\ref{sec:method}--\ref{sec:results}).
+  \item The finding that leads halve the effort of one model family's reviewers and leave another's
+        unchanged, together with design guidance for passing tool output to agents
+        (Section~\ref{sec:discussion}).
+\end{itemize}
+
+Sections~\ref{sec:rq1}--\ref{sec:rq4} report the 20 papers we used during development. We then ran
+the frozen configurations on 20 sealed held-out papers, and every finding held
+(Section~\ref{sec:heldout}).
+
+% ---------------------------------------------------------------------------
+\section{System: from a PDF to a reviewer's leads}
+\label{sec:system}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 7mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, minimum height=10mm, inner sep=3pt, fill=white},
+  data/.style={draw, align=center, font=\small, minimum height=9mm, inner sep=3pt, fill=gray!8},
+  arr/.style={-{Stealth[length=2.2mm]}, thick},
+  lab/.style={font=\scriptsize, align=center, text=gray!70!black}]
+\node[data] (pdf) {paper.pdf};
+\node[box, right=of pdf] (adapt) {Adapter\\\scriptsize (deterministic)};
+\node[data, right=of adapt, text width=31mm] (art) {Evaluable artifact\\\scriptsize manifest, paper, claims,\\\scriptsize results, tables, sentence pairs};
+\node[box, right=of art, text width=27mm] (judge) {Judge\\\scriptsize deterministic checks\\\scriptsize + \pc (advisory)};
+\node[data, right=of judge, text width=24mm] (find) {Findings\\\scriptsize leads with both quotes,\\\scriptsize pages, confirm reason};
+\node[box, below=9mm of find, text width=24mm] (rev) {FSR agent\\\scriptsize specialists + critique};
+\node[data, left=of rev, text width=27mm] (draft) {Draft review\\\scriptsize for a human reviewer};
+\draw[arr] (pdf) -- (adapt);
+\draw[arr] (adapt) -- (art);
+\draw[arr] (art) -- (judge);
+\draw[arr] (judge) -- (find);
+\draw[arr] (find) -- node[right, lab] {leads}(rev);
+\draw[arr] (art.south) -- ++(0,-20mm) -| node[pos=0.25, below, lab] {paper text and records} (rev.south);
+\draw[arr] (rev) -- (draft);
+\end{tikzpicture}
+\caption{Every review follows one path. The adapter turns a PDF into an evaluable artifact; the judge
+runs checks over it, including the \pc; the reviewer agent receives the paper and the judge's
+findings as leads, and drafts a review that a human edits and signs.}
+\label{fig:pipeline}
+\end{figure*}
+
+The \pc runs inside an artifact-evaluation pipeline built around a common directory format,
+the \emph{evaluable artifact}, which a judge checks and a reviewer agent reads
+(Figure~\ref{fig:pipeline}). We describe only what the leads depend on.
+
+\paragraph{Evaluable artifact.} An evaluable artifact is a directory with a manifest, the paper, and
+machine-readable records of the paper's claims, reported results, and tables. When the input is
+only a PDF, a deterministic adapter generates these records from the paper and marks every
+generated file as generated, so that records restating the paper are never mistaken for
+independent evidence and re-running the adapter never overwrites a human edit. Each extracted table
+cell carries a quote and a page, and a cell whose quote cannot be found in the paper text on that
+page is dropped. The same directory format carries code, data and traces when an author submits
+them; the checks below use only the paper.
+
+\paragraph{Judge.} The judge runs deterministic checks over an evaluable artifact and writes one
+finding per check, with a verdict, a quote and a locator. Its overall rubric (reproduced, partially
+reproduced, not reproduced) follows the ACM Artifact Review and Badging process~\cite{acm2020artifactbadging}.
+The \pc runs as an \emph{advisory} dimension: its findings never change the rubric, every finding
+quotes both sentences exactly, names the model used at each stage, and gives the frontier model's
+reason. A finding does not decide which sentence is wrong; it says that both cannot hold.
+
+\paragraph{FSR agent.} Our reviewer is a multi-stage agent that drafts a conference-style
+review for a human reviewer, who keeps authority over every score and recommendation. Specialists
+(soundness, presentation, novelty, and others) each read the paper and raise findings; a critique
+stage checks that every quote resolves to the paper, removes duplicates and ungrounded claims, and
+ranks the rest. Judge findings reach the soundness and presentation specialists as leads. To
+prevent a review from using another paper's leads, the \pc output records the SHA-256 of the PDF it
+read, and the reviewer accepts it only when that hash matches the paper under review and every
+quoted sentence resolves to that paper's text. Section~\ref{sec:rq4} compares two ways for the
+reviewer to handle a lead: \emph{re-check} (a specialist must confirm it, or it is dropped) and
+\emph{report} (a frontier-confirmed lead that no specialist reported becomes a finding, which still
+passes the critique).
+
+% ---------------------------------------------------------------------------
+\section{The pair check}
+\label{sec:pc}
+
+\begin{table}[t]
+\caption{The three stages of the \pc, cheapest first, with the average volume per paper on the
+60 development PDFs.}
+\label{tab:stages}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{14mm}>{\raggedright\arraybackslash}p{40mm}>{\raggedright\arraybackslash}p{17mm}@{}}
+\toprule
+Stage & What it does & Per paper \\
+\midrule
+1. Structure (code) & Split into sentences with section and values; keep claims (a value or a comparison word); retrieve the 4 most similar sentences by BM25 & 510 sentences, 218 claims \\
+2. Scan (System~1: small model) & For each claim and its 4 passages: does a passage contradict the claim? & 217 calls, 57 leads \\
+3. Confirm (System~2: frontier) & All leads of the paper in one call with the full text: real error or misreading? & 1 call, 1.3 kept \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The \pc divides the work the way \citet{kahneman2011thinking} describes human judgment. System~1
+is fast and cheap and answers narrow questions; System~2 is slow and deliberate and weighs the whole
+context. Checking a paper's internal consistency suits neither alone: comparing every pair of
+statements is too much work for a slow, careful reader and too broad a question for a quick one. The
+\pc adds deterministic code that \emph{structures} the work so each system receives questions it
+can answer (Figure~\ref{fig:pc}). The code decides which comparisons to make: it turns the paper into
+sentences, marks the ones that state a checkable claim, and pairs each claim with the few sentences
+most likely to restate it. A small local model acts as System~1: it answers a few hundred narrow
+questions per paper, each about one claim and four sentences. A frontier model acts as System~2: it
+reads the full paper once and judges the few dozen pairs that System~1 flagged. Each stage passes
+fewer and better candidates to the next (Table~\ref{tab:stages}).
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  stage/.style={draw, rounded corners=2pt, align=left, font=\small, text width=50mm, inner sep=4pt, fill=white},
+  ex/.style={draw, align=left, font=\scriptsize, text width=50mm, inner sep=4pt, fill=gray!8},
+  head/.style={font=\small\bfseries, align=center, text width=50mm},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}]
+\node[head] (h1) {Structure (code, no model)};
+\node[head, right=8mm of h1] (h2) {System~1 (small local model)};
+\node[head, right=8mm of h2] (h3) {System~2 (frontier model)};
+\node[stage, below=2mm of h1] (s1) {PDF text, 16 pages\\
+$\rightarrow$ remove headers, footers, page numbers\\
+$\rightarrow$ 440 sentences, each with its section\\\phantom{$\rightarrow$} and its result values\\
+$\rightarrow$ 205 claims (a value or a comparison word)\\
+$\rightarrow$ for each claim, the 4 nearest sentences (BM25)};
+\node[stage, below=2mm of h2, minimum height=24.5mm] (s2) {One call per claim (205 calls):\\
+does any of the 4 passages contradict\\ the claim about the same thing?\\[2pt]
+Answer: agree, disagree or unclear,\\ and which passage. 57 disagree.};
+\node[stage, below=2mm of h3, minimum height=24.5mm] (s3) {One call per paper:\\
+the full paper text and all its leads,\\ numbered.\\[2pt]
+For each of the 57 leads: a real error,\\ or a misreading (different setting,\\ metric, extraction noise)? 2 kept.};
+\node[ex, below=3mm of s1] (e1) {\textbf{Claim} (abstract, p.\,1; values 1.18, 20):\\
+``Koi achieves \textbf{1.18$\times$} greater goodput than the strongest baseline while reducing \$/token by 20\% in a real heterogeneous cluster.''\\[2pt]
+\textbf{Nearest sentences:}\\
+{[1]} introduction, p.\,3: ``Against the strongest baseline, Koi delivers \textbf{1.28$\times$} the goodput at 20\% lower \$/token on the real cluster \dots''\\
+{[2]} evaluation: ``\dots\ 2,911 goodput tok/s, 45.24\% more than the strongest baseline \dots''\\
+{[3]}, {[4]}: introduction sentences on the evaluation setup};
+\node[ex, right=8mm of e1, minimum height=0pt] (e2) {disagree, passage [1]: it claims 1.28$\times$ goodput on the real cluster, against the claim's 1.18$\times$ for the same setting.};
+\node[ex, right=8mm of e2] (e3) {Real error: ``The real-cluster table shows 4119.51/3497.43 = 1.18$\times$, so the introduction's 1.28$\times$ claim is incorrect.''\\ $\rightarrow$ a finding quoting both sentences, pages 1 and 3.};
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (e1.east |- e2) -- (e2);
+\draw[arr] (e2) -- (e3);
+\draw[densely dotted] (s1) -- (e1);
+\draw[densely dotted] (s2) -- (e2);
+\draw[densely dotted] (s3) -- (e3);
+\end{tikzpicture}
+\caption{The \pc on the numeric copy of one benchmark paper. Code structures the paper into claims
+and their nearest sentences; a small model answers one narrow question per claim (System~1); one
+frontier call judges every flagged pair with the whole paper in view (System~2). The planted value
+1.28$\times$ in the introduction is caught because retrieval puts it next to the abstract's
+1.18$\times$, and the frontier model checks both against the paper's table. Counts are from this paper.}
+\label{fig:pc}
+\end{figure*}
+
+\paragraph{Stage 1: structure (code).} The code reads the text of the PDF page by page and records
+what each sentence says, where it is, and which numbers it reports.
+\emph{Page furniture.} A line near the top or bottom of a page that recurs on at least three pages
+and 30\% of all pages (a running head) or holds only a page number is removed, so a sentence that
+crosses a page break is read whole.
+\emph{Sections.} Short standalone lines that look like headings (``4 Evaluation'') start a section;
+each sentence is labelled with its section (abstract, introduction, results, conclusion, or the
+heading's own name). Bibliography entries are removed by shape: an indexed entry, or a line with a
+DOI, an arXiv identifier, or a year with a venue. A sentence under the references heading that is not
+shaped like a citation is kept, so appendices after the references are still checked.
+\emph{Values.} Each sentence of at least 20 characters is kept with its text, its section, and its
+\emph{values}: the numbers that look like results. Numbers that locate something (``[12]'',
+``Section~4'', ``Table~2''), years and single digits are not values.
+\emph{Claims.} A sentence under 600 characters with a value or a comparison word (\emph{faster},
+\emph{more}, \emph{outperforms}, \emph{all}, \emph{never}, \emph{cannot}, $\times$, \dots) is a claim.
+\emph{Neighbours.} For each claim, BM25~\cite{robertson2009bm25} over all sentences of the paper
+retrieves the four most similar other sentences. Tokens are lower-cased words and numbers, with
+spelled-out numbers turned into digits, so ``six models'' and ``6 models'' match. Shared rare words
+(a system's name, a metric, ``real cluster'') pull the sentences that restate a claim to the top: for
+the abstract sentence in Figure~\ref{fig:pc}, the planted introduction sentence that restates it
+with another value ranks first. In that paper the code finds 440 sentences and 205 claims.
+\emph{Quotes.} Before the confirm, the code maps both sentences of every lead back to a page of the
+PDF and drops a lead whose quote is not in the text, so each lead a reviewer sees quotes the paper
+exactly and names its pages. It also drops pairs with a side in the bibliography and merges leads
+that pair the same two sentences.
+
+\paragraph{Stage 2: scan (System~1).} A small local model (\gemma, a mixture-of-experts model quantized to 8
+bits on one A100) receives the claim and its four passages and answers whether any passage
+contradicts the claim about the same thing: another value for the same quantity, the opposite
+direction, or an incompatible statement. It answers \emph{agree}, \emph{disagree} or \emph{unclear}
+and names the passage. Prompts hold only the sentences, so a small model can answer them; answers
+use temperature 0, a fixed seed and a 400-token cap, and a capped or unparsable answer is recorded
+as such, never as a verdict. Every \emph{disagree} becomes a lead.
+
+\paragraph{Stage 3: confirm (System~2).} One frontier call per paper (\gptsol) receives the full paper text and
+all of that paper's leads, numbered, and decides for each whether it is a real error or a misreading:
+the two sentences describe different settings, metrics or baselines, the text extraction garbled
+them, or one side is opinion. For example, the scan flags ``the simulation took 12 hours'' against
+``the simulation took 3 hours''; the confirm drops it because one table reports a 12-hour run and
+another a 3-hour run. A planted ``our method is \emph{slower}'' next to a latency table showing it is
+faster survives. In an early prototype on the first 10 papers, batching all leads of a paper into one call, instead
+of one call per lead, cut the number of frontier calls about sixfold and changed almost no verdicts.
+
+\paragraph{Design choices we tested.} We tuned the \pc on the development papers, changing one thing at a
+time and asking why each change helped or hurt (Table~\ref{tab:pcvariants}). The most important
+finding was negative: an intermediate \emph{verify} step, in which the small model restated both
+sides and judged whether they could both hold, removed more real errors than false ones. In an early prototype on the first 10 papers,
+most misses were planted conflicts that the scan had found and verify rejected, for example
+judging ``1.18$\times$ \dots on the real cluster'' compatible with ``1.28$\times$ \dots on the real
+cluster''. Dropping verify and relying on the frontier confirm raised catches from 16 to 23--24.
+Matching quotes across page breaks and hyphenation recovered leads whose quotes had failed to
+resolve. A larger scan model (\qwen) caught the same number at three times the GPU time; a second
+scan pass with passages reversed caught two more at twice the GPU time and with more leads on the
+unmodified papers. In the same prototype, using the small model for the confirm instead of a frontier model lost
+catches and kept more false leads.
+
+\begin{table}[t]
+\caption{\Pc variants on the 20 development papers (40 planted errors, 20 unmodified papers).
+The configuration used in the rest of the paper is in bold.}
+\label{tab:pcvariants}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Configuration & Caught & Leads on & GPU-s \\
+ & (of 40) & unmodified & per PDF \\
+\midrule
+With small-model verify & 16 & 1 & 650 \\
+\textbf{Scan only, \gemma, 4 runs} & \textbf{23--24} & \textbf{10--13} & \textbf{500} \\
+Scan only, \qwen & 24 & 10 & 1{,}580 \\
+Two scan passes, \gemma & 26 & 16 & 980 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\section{Method}
+\label{sec:method}
+
+\subsection{Papers and planted errors}
+
+\paragraph{Papers.} We drew recent arXiv papers in computer systems (cs.DC, cs.OS, cs.AR, cs.PF,
+and later cs.NI, cs.SE, cs.PL, cs.CR) submitted between October~1 and November~6, 2026. Papers were visited in a seeded hash order and kept only
+if they ship LaTeX source under a CC~BY or CC0 license, contain an empirical table of numbers, link
+their own public code repository, and rebuild from source to a PDF whose text matches arXiv's PDF
+(at least 98\% of words). Every rejection was recorded with its reason. This gave 40 papers: 20 for
+development and 20 sealed for the held-out evaluation, which no tuning step has read.
+
+\paragraph{Planting.} For each paper and each of two error types, a generator model (gemini-4-argon)
+proposed four candidate paragraphs, each with the point it makes and verbatim quotes of the other
+places in the paper that state the same fact; a seeded hash, not a person, picked one. A
+\emph{contradiction} reverses a main claim, using the rewriting prompt of
+\citet{teo2026beyondimitation} with an added rule to change as few words as possible. A \emph{numeric}
+error changes a reported value that the paper also reports or implies elsewhere. Each paper is built
+three times from its LaTeX source: unmodified, with the contradiction, and with the numeric error,
+giving 60 PDFs and 40 planted errors. A planted variant is accepted only if it rebuilds, differs from
+the original in exactly one source paragraph, and an independent model (\gptsol, not the generator),
+given the original paper and both paragraph versions, confirms the conflict and quotes the other side
+verbatim from outside the edited paragraph. The first 10 papers were also checked by hand.
+
+The planted errors are subtle. All are edits to prose; none touches a table or figure.
+Contradictions are mostly word flips (\emph{faster}\ar\emph{slower}, \emph{passes}\ar\emph{fails}),
+and in most of the first 10, which we inspected by hand, a table or figure in the same paper shows the
+true direction. Numeric errors are mostly derived numbers: in our inspection of the first 10, most
+original values do not appear verbatim in a table but are differences, ratios, rounded values, or
+numbers stated only in prose. A naive check does not work either: in the unmodified papers, many
+numbers in result prose match no table value.
+
+\subsection{Reviewers}
+
+\paragraph{Generic reviewer.} Each model reviews each PDF in one agent session with two tools,
+\texttt{read\_paper\_text(first\_page, last\_page)} and \texttt{view\_page(page)}, which returns the
+page as an image. No other tools are available, and the file path is never shown. The prompt asks
+for a program-committee review with a summary, strengths, weaknesses and an assessment of the
+correctness of the claims and numbers, listing every concrete problem with its location. Frontier
+models (Claude Opus, Sonnet and Haiku, \gptsol) run through the GitHub Copilot SDK; open-weight
+models (\gemma, \qwen) run through the same tools in a plain tool-calling loop with a 262k-token
+context, thinking off and a fixed seed.
+
+\paragraph{With leads.} The \emph{with-leads} condition appends the \pc's kept leads for that PDF to the
+prompt, each as the two quoted sentences with their pages, after this instruction: \emph{``An
+automated consistency check flagged the following possible contradictions inside the paper. Check
+each one against the paper. Report the ones you confirm as problems, in your own words, and ignore
+the rest.''} All with-leads runs use the leads of one fixed \pc run. A PDF with no kept lead gets the
+plain prompt. Section~\ref{sec:rq3fix} tests a second wording.
+
+\paragraph{FSR agent.} For \RQ{4} we use the FSR agent of
+Section~\ref{sec:system} with \gemma for every stage, given no leads, leads under \emph{re-check},
+or leads under \emph{report}.
+
+\subsection{Scoring}
+
+\paragraph{Planted errors.} A grader model (\gptsol) receives the original and the modified paragraph
+and a review, and decides whether the review identifies the planted error, quoting the passage that
+shows it. The prompt adapts the evaluation prompt of \citet{teo2026beyondimitation} with an explicit
+definition of a catch: the review must point out the conflict, not merely repeat a value. Each
+judgment is made three times and decided by majority. As a control, every review of an
+\emph{unmodified} paper is graded against both of that paper's planted errors; a ``catch'' there is
+a grader false positive. For the \pc we also use a mechanical rule (a kept lead quotes the modified
+sentence); it agrees with the grader (23--24 of 40 both ways).
+
+\paragraph{Real errors in the unmodified papers.} Recent papers contain errors of their own, and a
+reviewer that finds them is doing its job. We collected every concern raised by any configuration on
+the 20 unmodified papers (9{,}420 concerns, including three runs of each generic reviewer) and had two judges from different model families, Claude
+Opus and \gptsol, each read the full paper and label every concern as a real error or inconsistency,
+or as a misreading, a request for missing detail, or an opinion. We keep the 1{,}307 concerns that
+\emph{both} judges label real and merge concerns that quote the same sentences, giving 172 distinct
+real errors. Requiring both judges matters: each judge alone ranks reviews from its own family
+higher (Section~\ref{sec:rq3}). These errors are broader than the planted ones: wrong derivations,
+arithmetic slips, and claims that the paper's own results contradict. The key holds only errors some
+configuration raised, so each count is a share of that pool, not a recall against all errors.
+
+\paragraph{Effort and cost.} We record input and output tokens per review, the billed cost relative to
+Claude Opus, and GPU wall-clock time for local models.
+
+% ---------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: what the pair check finds}
+\label{sec:rq1}
+
+The \pc catches 24 of the 40 planted errors (23--24 over four runs) and keeps 13 leads on the 20
+unmodified papers, about one lead for every two papers. It finds contradictions far more easily than
+number errors: 16 of 20 contradictions and 8 of 20 numeric errors. The losses happen early. Of the
+16 misses, 10 never became a lead because stage~2 judged the planted pair compatible or stage~1 did
+not retrieve the other side (2 contradictions, 8 numeric errors), and 6 were leads the frontier
+confirm rejected. Number errors are harder because the other side is often a table cell or a value
+the reader must compute, which neither BM25 nor a sentence-level scan sees.
+
+The 13 leads on unmodified papers are mostly not false alarms. Claude Opus judges 5 of them to be
+real errors the authors left in, and \gptsol judges 9. One example states that a model agrees ``with
+the other six models'' when six models were compared in total.
+
+Per paper, the \pc costs about 500 GPU-seconds of a 26B model on one A100 and one frontier call that
+reads the paper once, against about 146k input tokens for one Claude Opus review. It does not
+replace a review: it finds 2--3 of the 172 real errors over four runs, because most real errors are not
+contradictions between two sentences.
+
+\subsection{RQ2: leads raise planted-error catches}
+\label{sec:rq2}
+
+\begin{table*}[t]
+\caption{Generic reviewers without and with \pc leads on the 60 development PDFs. Planted: catches
+of 20 contradictions and 20 numeric errors. Credited on unmodified: grader false positives over 40
+checks. Real errors: share of the 172-error two-judge key found in reviews of the unmodified papers.
+Without leads, each generic reviewer ran three times; the table shows the first run, and the ranges over
+three runs are, planted: Opus 39--40, Sonnet 35--39, Haiku 33--35, \gptsol 28--34, \qwen 6--11,
+\gemma 0--3; real: Opus 32--47, Sonnet 29--41, Haiku 34--43, \gptsol 40--59, \qwen 1--5, \gemma 0--1.
+Input tokens and cost are per PDF; cost is relative to Claude Opus without leads (1.00).}
+\label{tab:main}
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Contradictions (20)} & \multicolumn{2}{c}{Numeric (20)} & \multicolumn{2}{c}{Credited on unmod.\ (40)} & \multicolumn{2}{c}{Real errors (172)} & \multicolumn{2}{c}{Input tokens / cost} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Reviewer & without & with & without & with & without & with & without & with & without & with \\
+\midrule
+Claude Opus     & 20 & 18 & 20 & 19 & 2 & 1 & 47 & 29 & 146k / 1.00 & 94k / 0.73 \\
+Claude Sonnet   & 17 & 17 & 18 & 17 & 0 & 1 & 36 & 21 & 155k / 1.05 & 81k / 0.70 \\
+Claude Haiku    & 14 & 17 & 19 & 16 & 4 & 2 & 40 & 22 & 137k / 0.84 & 75k / 0.65 \\
+\gptsol         & 13 & 19 & 15 & 16 & 1 & 1 & 40 & 45 & 73k / 0.40 & 78k / 0.40 \\
+\qwen (GPU)     & 2 & 16 & 4 & 10 & 0 & 0 & 3 & 5 & 92k / 113\,s & 62k / 103\,s \\
+\gemma (GPU)    & 2 & 14 & 1 & 8 & 0 & 0 & 1 & 4 & 32k / 24\,s & 37k / 24\,s \\
+\midrule
+\Pc alone       & \multicolumn{2}{c}{16} & \multicolumn{2}{c}{8} & \multicolumn{2}{c}{0} & \multicolumn{2}{c}{3} & \multicolumn{2}{c}{1 call / 500\,GPU-s} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:main} shows that leads lift every reviewer that was not already near the ceiling. The
+two open-weight models gain the most: \gemma goes from 3 to 22 of 40 and \qwen from 6 to 26. Both
+pass the \pc's own 24 or come close, and both add few catches the leads did not contain; for these
+models the leads \emph{are} the review of internal consistency. \gptsol gains seven catches (28\ar35)
+at unchanged cost, one above the highest of its three runs without leads (28--34). The Claude models were already high and change little: Opus loses three
+(40\ar37), Sonnet one, and Haiku none, within or near their run-to-run ranges. No reviewer was credited with a catch on more than 4 of the
+40 unmodified checks, with or without leads, so the gains are not the grader rewarding any mention
+of a quoted sentence. On two PDFs \gemma stopped after reading two pages and returned an empty review, in both
+conditions; we count these reviews as finding nothing.
+
+\Hyp{2} holds: leads raise catches, and they raise them most for weak reviewers. The lift is
+largest exactly where the \pc is strong (contradictions) and smallest where it is weak (numeric
+errors).
+
+\subsection{RQ3: leads narrow the rest of the review}
+\label{sec:rq3}
+
+\Hyp{3} fails for one model family. With leads, the three Claude models report about half as
+many of the 172 real errors: Opus 47\ar29, Sonnet 36\ar21, Haiku 40\ar22, each below the lowest of
+its three runs without leads (32, 29, 34). \gptsol does not narrow: 40\ar45, inside its own
+run-to-run range (40--59). The open-weight models gain a few, all from the
+leads themselves.
+
+The effort data explain the drop. With leads, the Claude reviewers take in about half as many input
+tokens (Sonnet 155k\ar81k, Haiku 137k\ar75k, Opus 146k\ar94k) and write reviews about half as long
+(Sonnet 1{,}690\ar880 words). They read less of the paper before writing. \gptsol reads about as
+much as before (73k\ar78k tokens) and writes a review of similar length (1{,}790\ar1{,}500 words).
+The instruction ``check each one \dots and ignore the rest'' admits two readings: the leads are an
+addition to the review, or they are the review. The Claude models behave as if they took the second.
+
+The drop is not an artifact of the key. Each judge alone favours its own family: with Opus's labels,
+Haiku ranks first with 83 and \gptsol has 64; with \gptsol's labels, \gptsol with leads ranks first
+with 73 and Opus has 58. Under every labelling, all three Claude models lose 38--64\% of their real
+errors with leads, and \gptsol does not.
+
+\subsection{RQ3 follow-up: telling the reviewer the leads are extra}
+\label{sec:rq3fix}
+
+If the drop comes from how the instruction is read, a wording that makes the leads a supplement
+should remove it. We reran the four frontier models with a second instruction: \emph{``First,
+review the whole paper as described above, reading every page; do not limit your review to the
+items below. In addition, an automated consistency check flagged the following possible
+contradictions inside the paper. It sees only a narrow class of problems, so most problems in the
+paper are not on this list. Check each item against the paper and include the ones you confirm in
+your list of problems, in your own words.''} \LFresults
+
+\subsection{RQ4: re-check or report}
+\label{sec:rq4}
+
+\begin{table}[t]
+\caption{FSR agent (\gemma) with different lead handling (60 PDFs).}
+\label{tab:handling}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Reviewer input & Planted & Credited on & Real errors \\
+ & (of 40) & unmod.\ (40) & (of 172) \\
+\midrule
+No \pc leads & 1 & 0 & 0 \\
+Leads, re-check & 14 & 1 & 5 \\
+Leads, report & 23 & 0 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The FSR agent with \gemma in every stage catches 1 planted error without leads
+(Table~\ref{tab:handling}). Under re-check, a specialist must confirm a lead before reporting it.
+The specialists confirmed 47 of 115 frontier-confirmed leads and dropped 10 of the 24 planted errors
+the leads contained, leaving 14 catches. Under report, a frontier-confirmed lead that no specialist
+reported becomes a finding and passes the same critique as any other; the reviewer then keeps 23 of
+the 24, with no grader false positives on the unmodified papers. \Hyp{4} holds: a weaker model
+re-checking a stronger model's verdict mostly removes real errors. Repeating the report run gave 24
+catches by the mechanical rule, against 20 in the first run, which bounds run-to-run variation.
+
+\subsection{Held-out confirmation}
+\label{sec:heldout}
+
+\begin{table}[t]
+\caption{Held-out confirmation: generic reviewers on the 60 sealed held-out PDFs, with no leads,
+leads in the original wording, and leads in the supplement wording (frontier models only). Planted:
+grader catches of 40. Real: distinct errors in a 180-error two-judge key built the same way from the
+held-out reviews. Development values in parentheses.}
+\label{tab:heldout}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Planted (of 40)} & \multicolumn{3}{c}{Real errors (of 180)} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Reviewer & none & original & suppl. & none & original & suppl. \\
+\midrule
+Claude Opus   & 37 (40) & 39 (37) & 39 (40) & 60 (47) & 14 (29) & 59 (44) \\
+Claude Sonnet & 36 (35) & 35 (34) & 39 (39) & 45 (36) & 18 (21) & 38 (34) \\
+Claude Haiku  & 30 (33) & 34 (33) & 36 (37) & 44 (40) & 18 (22) & 40 (42) \\
+\gptsol       & 32 (28) & 35 (35) & 35 (35) & 52 (40) & 55 (45) & 69 (45) \\
+\qwen         & 8 (6)   & 29 (26) & --      & 2 (3)   & 3 (5)   & --      \\
+\gemma        & 0 (3)   & 22 (22) & --      & 1 (1)   & 10 (4)  & --      \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We selected and planted the 20 held-out papers with the same procedure as the development papers
+and sealed them before any tuning. After freezing every prompt and configuration, we ran the main
+configurations on the 60 held-out PDFs (each generic reviewer once per condition, the \pc three
+times, and the FSR agent twice) and scored them with the same grader and code; the
+real-error key for these papers holds 180 distinct errors, built from the held-out reviews in the
+same two-judge way. Every finding above holds (Table~\ref{tab:heldout}).
+
+\emph{\RQ{1}.} The \pc catches 26--27 of 40 planted errors over three runs (16 contradictions and
+10--11 numeric errors each time), at about 560 GPU-seconds per PDF. It keeps 17--18 leads on the
+20 unmodified papers, more than on the development papers, and the two judges label 13--15 of
+them real (Opus) and 14--16 real (\gptsol).
+
+\emph{\RQ{2}.} Leads again lift the weak reviewers most: \gemma goes from 0 to 22 caught errors and
+\qwen from 8 to 29, and \gptsol rises from 32 to 35. The Claude models change by $-1$ to $+4$.
+No reviewer is credited with a catch on more than 3 of the 40 unmodified checks.
+
+\emph{\RQ{3}.} The narrowing is stronger on the held-out papers. With leads in the original wording,
+the Claude reviewers take in 54--79k input tokens instead of 157--173k and find 59--77\% fewer real
+errors: Opus 60\ar14, Sonnet 45\ar18, Haiku 44\ar18. For Opus the paper-level bootstrap intervals do
+not overlap (34--92 against 4--26). \gptsol again does not narrow (52\ar55). The supplement wording
+again restores the Claude reviews (Opus 59, Sonnet 38, Haiku 40 real errors) while keeping 36--39
+planted catches, and \gptsol with supplement leads finds the most real errors of any configuration (69).
+
+\emph{\RQ{4}.} We ran only the \emph{report} arm of the FSR agent: it catches 26 and 28 planted
+errors in two runs, with at most 1 credited catch on the unmodified papers.
+
+% ---------------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{A hint is also an instruction about effort.} The same lead block, with the same content,
+made one model family stop early and left another's review unchanged. A tool's output, placed in an
+agent's prompt, does not only add information; it suggests what the task is and when it is done.
+The Claude reviewers appear to treat a list of specific items as the scope of the job; \gptsol
+appears to treat it as a checklist inside a job it still does in full. Agentic systems compose many
+such hand-offs (static-analysis warnings to a coding agent, retrieved passages to a writer, a
+planner's subgoals to an executor), and each can change the receiver's effort as well as its
+knowledge. Measuring only the target behaviour (here, planted catches) would have hidden the change:
+catches stayed flat while the rest of the review halved. The second wording locates the effect in
+the framing. The same leads, introduced as a narrow supplement to a full review, left the Claude
+reviewers' reading and their other findings intact.
+
+\paragraph{Design guidance.} Four lessons carry beyond paper review.
+(1) \emph{Measure what the hint should not change.} Pair every with-hint evaluation with a measure
+of the agent's other output and its effort (tokens read, pages viewed, length).
+(2) \emph{State the hint's scope.} Say what the hint covers, that it is incomplete, and that the
+original task still applies in full.
+(3) \emph{Do not let a weaker stage veto a stronger one.} A small model re-checking a frontier
+model's confirmation lost half the confirmed errors; route confirmed leads around it, and let the
+shared critique stage handle quality.
+(4) \emph{Spend the cheap model where structure makes the question small.} The small model did
+poorly at whole-paper review (3 of 40) and well at one narrow question about five sentences; the
+frontier model's single call then removed most false leads.
+
+\paragraph{When to use which configuration.} If a frontier review is affordable, Claude Opus with
+supplement leads catches every planted error and finds 44 real errors (32--47 without leads) at about
+the cost of a review without leads. If cost matters, \gptsol with supplement leads catches 35 planted errors and finds
+45 real errors, as many as any configuration within run-to-run variation, at 35\% of Opus's cost. If no frontier review is possible, an open-weight reviewer with leads catches about
+as many planted errors as the \pc alone, so the \pc with a frontier confirm, reported as
+findings, is the useful product.
+
+% ---------------------------------------------------------------------------
+\section{Threats to validity}
+\label{sec:threats}
+
+\paragraph{Development-set results.} We tuned the \pc on the 20 development papers that
+Sections~\ref{sec:rq1}--\ref{sec:rq4} report. The 20 held-out papers were selected and planted by the
+same procedure and sealed before tuning, and the held-out runs confirm every finding
+(Section~\ref{sec:heldout}). On the held-out papers each generic reviewer ran once without leads,
+and only the \emph{report} arm of the FSR agent was run.
+
+\paragraph{Planted errors are one kind of error.} Every planted error is a contradiction or a
+number mismatch, the \pc's target; the \pc finds 2--3 of 172 broader real errors. The real-error key
+covers the other kinds but holds only errors some configuration raised, so it cannot reveal errors
+every configuration missed, and its counts favour configurations that raise many concerns.
+
+\paragraph{Grader and judges are models.} \gptsol grades the planted catches, including its own
+reviews, and also confirms the \pc's leads. The mechanical quote rule gives the same \pc numbers, the
+controls on unmodified papers stay at most 4 of 40, and the first 10 papers' planted errors were
+validated by hand. For the real-error key we require agreement between two judges from different
+families because each alone favours its own.
+
+\paragraph{Fixed leads, single runs.} All with-leads reviews use one \pc run, and most review
+configurations ran once. Repeated \pc runs varied by one catch, and the repeated FSR agent
+run by four.
+
+\paragraph{One field.} All papers are recent computer-systems papers with LaTeX sources and code.
+Papers with fewer numbers, or whose evidence is mainly in figures, may behave differently.
+
+% ---------------------------------------------------------------------------
+\input{related}
+
+% ---------------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+A small model that compares sentences which should agree, followed by one frontier call per paper,
+finds 24 of 40 planted errors and keeps about one lead per two papers, many of them real. Handing
+those leads to reviewer agents lifts weak reviewers several-fold and lets \gptsol approach Claude
+Opus at 35--40\% of the cost. The same leads made Claude reviewers read half as much and miss half
+the other errors. \LFconclusion Systems that pass tool output to agents should measure what the
+output changes besides its target.
+
+\section*{Data Availability}
+The benchmark (arXiv source hashes and the patches that plant each error), grader judgments,
+per-run metrics, real-error counts and a specification for recomputing every table are available
+at
+\makeatletter\if@ACM@anonymous a repository withheld for double-blind review\else
+\url{https://github.com/microsoft/reviewing-fast-and-slow-data}\fi\makeatother.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}
