@@ -6,7 +6,8 @@
 The benchmark is derived from 40 arXiv papers released under CC BY 4.0 (the license of each
 paper is listed in `benchmark/papers.json` and in its answer key). This release contains **no
 copy of the papers**: only identifiers, hashes, and short excerpts in the answer keys, targets and
-patches (the edited paragraph with diff context and the cross-referenced passages).
+patches (the edited paragraph with diff context and the cross-referenced passages), and a few
+quoted in the slides (attributed in `slides/README.md`).
 
 * Attribution: each derived file names its source paper (arXiv id with version, title, URL).
   The original authors hold the copyright of the quoted passages; quoting under CC BY requires this

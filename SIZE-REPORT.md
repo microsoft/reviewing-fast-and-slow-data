@@ -2,19 +2,20 @@
 
 > **Auto-generated** by the authors' release builder (not released).
 
-Total: **2.1 MB** in 141 files (excluding this report).
+Total: **8.2 MB** in 144 files (excluding this report).
 
 | Directory | Size |
 |---|---|
-| `.` | 27.3 KB |
+| `.` | 27.5 KB |
 | `benchmark` | 488.8 KB |
 | `paper` | 597.3 KB |
 | `scores` | 1.0 MB |
+| `slides` | 6.0 MB |
 
 | File | Size |
 |---|---|
-| `LICENSE-DATA.md` | 1.2 KB |
-| `README.md` | 7.2 KB |
+| `LICENSE-DATA.md` | 1.3 KB |
+| `README.md` | 7.4 KB |
 | `TABLES-SPEC.md` | 13.7 KB |
 | `TRANSPARENCY.md` | 5.2 KB |
 | `benchmark/BUILD.md` | 3.0 KB |
@@ -154,6 +155,9 @@ Total: **2.1 MB** in 141 files (excluding this report).
 | `scores/grader-judgments.jsonl.gz` | 48.1 KB |
 | `scores/real-error-counts.json` | 14.3 KB |
 | `scores/run-metrics.json` | 979.7 KB |
+| `slides/README.md` | 1.1 KB |
+| `slides/reviewing-fast-and-slow-slides.pdf` | 2.2 MB |
+| `slides/reviewing-fast-and-slow-slides.pptx` | 3.9 MB |
 
 ## Verification against the paper
 
