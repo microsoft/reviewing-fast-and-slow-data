@@ -2,15 +2,15 @@
 
 > **Auto-generated** by the authors' release builder (not released).
 
-Total: **8.2 MB** in 144 files (excluding this report).
+Total: **8.2 MB** in 145 files (excluding this report).
 
 | Directory | Size |
 |---|---|
-| `.` | 27.5 KB |
+| `.` | 27.6 KB |
 | `benchmark` | 488.8 KB |
 | `paper` | 597.3 KB |
 | `scores` | 1.0 MB |
-| `slides` | 6.0 MB |
+| `slides` | 6.1 MB |
 
 | File | Size |
 |---|---|
@@ -155,7 +155,8 @@ Total: **8.2 MB** in 144 files (excluding this report).
 | `scores/grader-judgments.jsonl.gz` | 48.1 KB |
 | `scores/real-error-counts.json` | 14.3 KB |
 | `scores/run-metrics.json` | 979.7 KB |
-| `slides/README.md` | 1.1 KB |
+| `slides/README.md` | 1.4 KB |
+| `slides/research-overview-reviewing-fast-and-slow.pdf` | 64.2 KB |
 | `slides/reviewing-fast-and-slow-slides.pdf` | 2.2 MB |
 | `slides/reviewing-fast-and-slow-slides.pptx` | 3.9 MB |
 
@@ -640,12 +641,12 @@ Rules applied to every released text and JSON file (patches included, then verif
 
 Not released: code, model prompts, reviews, pair-check leads, FSR findings, grader explanations and every other model-written text except the planted edits; real-error key files and labels; source-code repository URLs of the papers.
 
-Exempt: the public specification citation `https://github.com/microsoft/universal-artifact-sdk` (requested citation; it names the hosting organisation), and this repository's URL in the paper's Data Availability section and the random XMP UUIDs of the PDFs (`paper/`). `paper/` is copied verbatim: the paper names its authors.
+Exempt: the public specification citation `https://github.com/microsoft/universal-artifact-sdk` (requested citation; it names the hosting organisation), and this repository's URL in the paper's Data Availability section and the random XMP UUIDs of the PDFs (`paper/`). `paper/` is copied verbatim: the paper names its authors. The research overview excerpt (`slides/`) also names its author; its links to this repository and its title metadata are exempt.
 
 Post-build grep over every file (gzip members decompressed) for the author name, user name, host name, organisation names, session trailers, home paths and UUIDs:
 
 - hits outside the exempt citation: **0**
-- hits of the exempt citation: 5
+- hits of the exempt citation: 14
 
 ```text
 (none)
