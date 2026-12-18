@@ -17,3 +17,8 @@ Quoted passages (CC BY 4.0; the original authors hold the copyright):
   **planted** edits, not the authors' text.
 * Slides 4 and 17 quote, without naming the paper, the real error that the paper's Section 5.1 also
   quotes.
+
+`research-overview-reviewing-fast-and-slow.pdf` is five slides from a December 2026 overview of
+the first author's research projects: the Universal Artifact SDK and this paper. Its numbers match the paper
+(the results chart reports the held-out papers). Its slide 3 quotes the same *Koi* passages as slides
+8 and 9 above; the "1.28×" is our **planted** error.
