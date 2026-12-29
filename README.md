@@ -52,7 +52,7 @@ from a computation, a written specification describes it.
 | `TRANSPARENCY.md` | Responsible AI transparency note: intended uses, evaluation, limitations |
 | `SIZE-REPORT.md` | Sizes, the check lines of our implementation of `TABLES-SPEC.md`, anonymity scrub report |
 | `paper/` | LaTeX sources and PDF of the paper, the submission counts behind its first figure, and `FIGURE-SPEC.md` for its one generated figure (see `paper/README.md`) |
-| `slides/` | The talk on the paper as PDF and PowerPoint, with attribution of the passages it quotes (`slides/README.md`) |
+| `slides/` | The talk on the paper as PDF and PowerPoint, a five-slide excerpt from a research overview, and attribution of the passages they quote (`slides/README.md`) |
 
 Development set = 20 papers, held-out set = 20 papers, each as original + contradiction + numeric
 variant (60 PDFs per set, 40 planted errors).
